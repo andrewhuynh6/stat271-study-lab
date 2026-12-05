@@ -54,7 +54,7 @@ sub{top:.3em}
 .hat::before{content:"^"; position:absolute; left:0; right:0; top:-.42em; text-align:center; font-size:.8em; line-height:1}
 body{
   margin:0; background:var(--bg); color:var(--ink);
-  font-family:var(--font-b); font-size:15px; line-height:1.55;
+  font-family:var(--font-b); font-size:17px; line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-block:24px 64px;
@@ -110,9 +110,9 @@ button{font-family:inherit}
 .card{background:var(--surface); border:1px solid var(--line); border-radius:12px; min-width:0}
 .q-card{padding:16px 18px}
 .q-meta{font-family:var(--font-m); font-size:11px; letter-spacing:.7px; text-transform:uppercase; color:var(--accent); margin-bottom:6px}
-.q-text{font-family:var(--font-d); font-size:19px; font-weight:500; line-height:1.45; white-space:pre-line}
+.q-text{font-family:var(--font-d); font-size:22px; font-weight:500; line-height:1.45; white-space:pre-line}
 .pills{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px}
-.pill{font-family:var(--font-m); font-size:13.5px; color:var(--accent); background:rgba(var(--accent-rgb),.09); border:1px solid var(--line); border-radius:6px; padding:2px 9px}
+.pill{font-family:var(--font-m); font-size:15px; color:var(--accent); background:rgba(var(--accent-rgb),.09); border:1px solid var(--line); border-radius:6px; padding:2px 9px}
 .viz{overflow:hidden}
 .viz canvas{display:block; width:100%}
 .actions{display:flex; flex-wrap:wrap; gap:8px}
@@ -130,7 +130,7 @@ button{font-family:inherit}
 .btn.ghost:hover{border-color:var(--accent); color:var(--accent); filter:none}
 
 .steps-card{overflow:hidden}
-.steps-head{display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-bottom:1px solid var(--line); font-family:var(--font-d); font-weight:600; font-size:14px; color:var(--ink-2)}
+.steps-head{display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-bottom:1px solid var(--line); font-family:var(--font-d); font-weight:600; font-size:16px; color:var(--ink-2)}
 .steps-head span:last-child{font-family:var(--font-m); font-size:12px; color:var(--ink-3); font-weight:500}
 .step{display:flex; gap:13px; padding:14px 18px; border-bottom:1px solid var(--line); min-width:0}
 .step:last-child{border-bottom:none}
@@ -141,21 +141,21 @@ button{font-family:inherit}
   border:1.5px solid var(--line); color:var(--ink-3);
 }
 .step-b{min-width:0; flex:1}
-.step h4{font-size:16px; font-weight:600; color:var(--ink-3)}
+.step h4{font-size:18px; font-weight:600; color:var(--ink-3)}
 .step-x{display:none; margin-top:4px}
 .step.on h4{color:var(--ink)}
 .step.on .step-x{display:block}
 .step.on .step-n{background:var(--accent); border-color:var(--accent); color:#fff}
 :root[data-theme="dark"] .step.on .step-n{color:#0a0f24}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .step.on .step-n{color:#0a0f24}}
-.step-x p{font-size:15.5px; color:var(--ink-2); line-height:1.55}
+.step-x p{font-size:17px; color:var(--ink-2); line-height:1.55}
 .formula{
-  margin-top:7px; font-family:var(--font-m); font-size:14px; line-height:1.6; color:var(--accent);
+  margin-top:7px; font-family:var(--font-m); font-size:16px; line-height:1.6; color:var(--accent);
   background:var(--surface-2); border:1px solid var(--line); border-radius:7px; padding:7px 11px;
   white-space:pre-wrap; overflow-x:auto;
 }
 .ans{
-  margin-top:8px; font-family:var(--font-m); font-size:15.5px; font-weight:600; line-height:1.5;
+  margin-top:8px; font-family:var(--font-m); font-size:17px; font-weight:600; line-height:1.5;
   border-radius:8px; padding:8px 12px; border:1px solid; white-space:pre-wrap;
 }
 .ans.good{color:var(--good); background:rgba(var(--good-rgb),.09); border-color:rgba(var(--good-rgb),.3)}
