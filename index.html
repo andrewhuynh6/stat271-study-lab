@@ -1743,7 +1743,7 @@ function genMle(){
     var ssq=sum(dat.map(function(v){return (v-mu)*(v-mu);})),lv=ssq/n;
     var ll3=function(v){return -n/2*Math.log(v)-ssq/(2*v);};
     name='N('+mu+', σ²) with μ known';
-    steps=[S('Likelihood','','L(σ²) = (2πσ²)^(−n/2) exp(−Σ(xᵢ−μ)²/(2σ²))'),S('Log-likelihood','','ℓ = −(n/2)ln(2πσ²) − Σ(xᵢ−μ)²/(2σ²)'),S('Differentiate in σ² and set to zero','','∂ℓ/∂σ² = −n/(2σ²) + Σ(xᵢ−μ)²/(2σ⁴) = 0   ⇒   σ̂² = Σ(xᵢ−μ)²/n'),S('Evaluate and note the bias','With μ known this estimator is unbiased. If μ were replaced by x̄, dividing by n would be biased low and S² (divide by n−1) is the fix.','σ̂² = '+ssq+'/'+n,'σ̂² = '+fx(lv,4))];
+    steps=[S('Likelihood','','L(σ²) = (2πσ²)^(−n/2) exp(−Σ(xᵢ−μ)²/(2σ²))'),S('Log-likelihood','','ℓ = −(n/2)ln(2πσ²) − Σ(xᵢ−μ)²/(2σ²)'),S('Differentiate in σ² and set to zero','','∂ℓ/∂σ² = −n/(2σ²) + Σ(xᵢ−μ)²/(2σ⁴) = 0   ⇒   σ̂² = Σ(xᵢ−μ)²/n'),S('Evaluate','Plug in the data.','σ̂² = '+ssq+'/'+n,'σ̂² = '+fx(lv,4)),S('Check unbiasedness','Each term E[(Xᵢ−μ)²] = Var(Xᵢ) = σ² because μ is known. Sum n terms, divide by n.','E[σ̂²] = (1/n) · Σ E[(Xᵢ−μ)²] = (1/n) · nσ² = σ²   ✓ unbiased\n\nIf μ were unknown and replaced by x̄, dividing by n gives a biased estimator. Use S² (divide by n−1) instead.')];
     cfg={x0:lv*0.3,x1:lv*2.6,rel:function(v){return Math.exp(ll3(v)-ll3(lv));},mle:lv,mleLabel:'σ̂² = '+fx(lv,2),ylab:'L(σ²) / L(σ̂²)',th:3,extra:[]};
   } else if(kind==='unif'){
     n=pick([4,5]);dat=[];for(var u=0;u<n;u++)dat.push(rnd(1,12));var mx=Math.max.apply(null,dat),xbu=sum(dat)/n,mom=2*xbu,cor=rd((n+1)/n*mx,3);
