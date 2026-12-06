@@ -1745,6 +1745,8 @@ function genMle(){
     name='N('+mu+', σ²) with μ known';
     steps=[S('Likelihood','','L(σ²) = (2πσ²)^(−n/2) exp(−Σ(xᵢ−μ)²/(2σ²))'),S('Log-likelihood','','ℓ = −(n/2)ln(2πσ²) − Σ(xᵢ−μ)²/(2σ²)'),S('Differentiate in σ² and set to zero','','∂ℓ/∂σ² = −n/(2σ²) + Σ(xᵢ−μ)²/(2σ⁴) = 0   ⇒   σ̂² = Σ(xᵢ−μ)²/n'),S('Evaluate','Plug in the data.','σ̂² = '+ssq+'/'+n,'σ̂² = '+fx(lv,4)),S('Check unbiasedness','Each term E[(Xᵢ−μ)²] = Var(Xᵢ) = σ² because μ is known. Sum n terms, divide by n.','E[σ̂²] = (1/n) · Σ E[(Xᵢ−μ)²] = (1/n) · nσ² = σ²   ✓ unbiased\n\nIf μ were unknown and replaced by x̄, dividing by n gives a biased estimator. Use S² (divide by n−1) instead.')];
     cfg={x0:lv*0.3,x1:lv*2.6,rel:function(v){return Math.exp(ll3(v)-ll3(lv));},mle:lv,mleLabel:'σ̂² = '+fx(lv,2),ylab:'L(σ²) / L(σ̂²)',th:3,extra:[]};
+    text='Let X₁, …, X'+n+' be a random sample from N('+mu+', σ²) with μ = '+mu+' known. Observed values: '+dat.join(', ')+'. Find the MLE of σ² and determine whether it is unbiased.';
+    pills=['n = '+n,'μ = '+mu,'data: '+dat.join(', ')];
   } else if(kind==='unif'){
     n=pick([4,5]);dat=[];for(var u=0;u<n;u++)dat.push(rnd(1,12));var mx=Math.max.apply(null,dat),xbu=sum(dat)/n,mom=2*xbu,cor=rd((n+1)/n*mx,3);
     name='Uniform[0, θ]';
@@ -1758,8 +1760,8 @@ function genMle(){
   }
   return {
     story:'You drew these numbers from '+name+': '+dat.join(', ')+'. Maximum likelihood means: try different settings of the distribution and pick the one that would make exactly these numbers the most likely to show up.',
-    text:'A random sample from '+name+' is '+dat.join(', ')+'. Find the maximum likelihood estimate.',
-    pills:['n = '+dat.length,'data: '+dat.join(', ')],
+    text:text||('A random sample from '+name+' is '+dat.join(', ')+'. Find the maximum likelihood estimate.'),
+    pills:pills||['n = '+dat.length,'data: '+dat.join(', ')],
     steps:steps,
     draw:function(ctx,W,H,s,C){drawLik(ctx,W,H,s,C,cfg);}
   };
