@@ -3403,14 +3403,132 @@ function genSvd(){
 }
 
 /* ================= ASSIGNMENT (REPLACE QUIZ 3): exact questions ================= */
-function drawNote(ctx,W,H,s,C,title,lines){
-  T(ctx,title,W/2,34,C.ink,18,'center',800);
-  var y=78,sh=lines.filter(function(l){return s>=l[0];});
-  if(!sh.length){T(ctx,'Press Start to reveal the answers step by step.',W/2,H/2,C.ink3,15,'center',600);return;}
-  sh.forEach(function(l){T(ctx,l[1],W/2,y,l[2]?C[l[2]]:C.accent,18,'center',700);y+=Math.min(44,(H-110)/Math.max(sh.length,1));});
+function asgQ(title,text,steps,drawFn){
+  return function(){return {story:'This is the exact question from the assignment. Work it on paper first, then step through the solution.',text:text,pills:['Assignment · '+title],steps:steps,draw:drawFn};};
 }
-function asgQ(title,text,steps,notes){
-  return function(){return {story:'This is the exact question from the assignment. Work it on paper first, then step through the solution.',text:text,pills:['Assignment · '+title],steps:steps,draw:function(ctx,W,H,s,C){drawNote(ctx,W,H,s,C,title,notes);}};};
+/* ---- diagrams for the assignment questions ---- */
+function bpmf(k,n,p){return Math.exp(lgamma(n+1)-lgamma(k+1)-lgamma(n-k+1)+k*Math.log(p)+(n-k)*Math.log(1-p));}
+var thetaFmt=function(v){return v===0?'0':v===1?'θ':nz(v)+'θ';};
+function dAQ1(ctx,W,H,s,C){
+  drawDensity(ctx,W,H,s,C,{x0:0,x1:1,ymax:3,ticks:[0,0.25,0.5,0.75,1],tickFmt:thetaFmt,
+    curves:[{f:function(y){return 1-Math.pow(1-y,3);},color:'sky',lw:2,dash:[5,4],from:1},{f:function(y){return 3*Math.pow(1-y,2);},color:'accent',from:2}],
+    shades:[{f:function(y){return 3*Math.pow(1-y,2);},a:0,b:1,color:'accent',alpha:.14,from:2}],
+    vlines:[{x:0.25,label:'E(Y) = θ/4',color:'good',from:3}],
+    label:{text:'Var(Y) = 3θ²/80',from:5},sub:{text:'dashed: CDF F(y)   solid: pdf f(y)',from:1},title:'Y = min of 3 uniforms on [0, θ]'});
+}
+function dAQ2(ctx,W,H,s,C){
+  var n=6,ssq=24,mle=ssq/n,ll=function(v){return -n/2*Math.log(v)-ssq/(2*v);};
+  drawLik(ctx,W,H,s,C,{x0:1.2,x1:10.5,rel:function(v){return Math.exp(ll(v)-ll(mle));},mle:mle,mleLabel:'σ̂² = Σ(xᵢ−μ)²/n',ylab:'L(σ²) / L(σ̂²)   example: n = 6, Σ(xᵢ−μ)² = 24',th:4,extra:[]});
+}
+function dAQ3(ctx,W,H,s,C){
+  var n=5;
+  drawDensity(ctx,W,H,s,C,{x0:-4,x1:4,ymax:normPDF(0,0,Math.sqrt(1/n)),
+    curves:[{f:function(x){return normPDF(x,0,1);},color:'sky',lw:2,from:1},{f:function(x){return normPDF(x,0,Math.sqrt(1/n));},color:'good',lw:2,from:1},{f:function(x){return normPDF(x,0,Math.sqrt((n+1)/n));},color:'accent',from:3}],
+    vlines:[{x:0,label:'mean 0 (μ cancels)',color:'warn',from:2}],
+    label:{text:'N(0, (n+1)/n)',from:3},sub:{text:'blue: Xₙ₊₁   green: X̄ₙ   orange: difference',from:1},title:'drawn with n = 5, centered at μ'});
+}
+function dAQ4(ctx,W,H,s,C){
+  if(s<3){
+    var P=plot(W,H,{x0:0.4,x1:3.6,y1:0.62,t:48});
+    axisX(ctx,P,C,[1,2,3]);
+    bars(ctx,P,[1,2,3],[0.2,0.5,0.3],function(){return C.a('accent',.8);});
+    [[1,0.2],[2,0.5],[3,0.3]].forEach(function(b){T(ctx,String(b[1]),P.X(b[0]),P.Y(b[1])-6,C.ink,12,'center',700);});
+    if(s>=1)vline(ctx,P,2.1,C.warn,'μ = 2.1',{top:P.t+2});
+    T(ctx,'population: number of eyes X',P.l+2,18,C.ink3,11.5);
+    if(s>=2)T(ctx,'σ = 0.7',W-P.r-2,18,C.accent,14,'right',600);
+    return;
+  }
+  var sd=0.07,zt=[-3,-2,-1,0,1,2,3].map(function(z){return {x:2.1+z*sd,label:String(z)};});
+  drawDensity(ctx,W,H,s,C,{x0:1.85,x1:2.35,ymax:normPDF(2.1,2.1,sd),ticks:[1.9,2,2.1,2.2,2.3],
+    curves:[{f:function(x){return normPDF(x,2.1,sd);},color:'accent',from:3}],
+    shades:[{f:function(x){return normPDF(x,2.1,sd);},a:2.24,b:2.4,color:'bad',alpha:.4,from:5}],
+    vlines:[{x:2.1,label:'μ = 2.1',color:'warn',from:3},{x:2.24,label:'2.24',color:'bad',from:4}],
+    zrow:{from:4,name:'z',ticks:zt},label:{text:'P(X̄ > 2.24) ≈ 0.0228',from:5,color:'bad'},
+    sub:{text:'n = 5: too small, CLT not reliable',from:6,color:'warn'},title:'X̄ ≈ N(2.1, 0.07²), n = 100'});
+}
+function dAQ5(ctx,W,H,s,C){
+  var f=function(x){return Math.exp(-x/8)/8;};
+  drawDensity(ctx,W,H,s,C,{x0:0,x1:40,ymax:0.125,ticks:[0,8,16,24,32,40],
+    curves:[{f:f,color:'sky',from:0}],
+    shades:[{f:f,a:0,b:2,color:'warn',alpha:.3,from:4},{f:f,a:14,b:40,color:'warn',alpha:.3,from:4},{f:f,a:16,b:40,color:'bad',alpha:.45,from:5}],
+    vlines:[{x:8,label:'μ = 8',color:'good',from:1},{x:16,label:'16',color:'bad',from:1},{x:2,label:'8−6',color:'warn',from:3,align:'right'},{x:14,label:'8+6',color:'warn',from:3,align:'left'}],
+    label:{text:'exact P(X ≥ 16) = e⁻² ≈ 0.1353',from:5,color:'bad'},
+    sub:{text:s>=3?'Markov ≤ 0.5    Chebyshev ≤ 0.25':'Markov bound ≤ 0.5',from:2},title:'case (c): Exponential with mean 8'});
+}
+function dAQ6(ctx,W,H,s,C){
+  var ph=s<=1?1:s;
+  if(ph===1){drawPmf(ctx,W,H,s,C,{xs:[0,1,2,3,4,5,6,7,8],pmf:function(k){return ppmf(k,2);},inR:function(k){return k===0;},th:{hi:1,label:1,ov:99,vl:99,shade:99},label:'P(N = 0) = e⁻² ≈ 0.1353',title:'(a) Poisson(2): arrivals in 30 minutes'});return;}
+  if(ph===2){drawPmf(ctx,W,H,s,C,{xs:[0,1,2,3,4,5,6,7,8,9,10,11,12],pmf:function(k){return ppmf(k,4);},inR:function(k){return k>=3;},th:{hi:2,label:2,ov:99,vl:99,shade:99},label:'P(N ≥ 3) ≈ 0.7619',title:'(b) Poisson(4): arrivals in one hour'});return;}
+  if(ph===3){drawPmf(ctx,W,H,s,C,{xs:[0,1,2,3,4,5,6],pmf:function(k){return bpmf(k,6,0.5);},inR:function(k){return k===2;},th:{hi:3,label:3,ov:99,vl:99,shade:99},label:'P = 15/64 ≈ 0.2344',title:'(c) first-hour count ~ Binomial(6, 1/2)'});return;}
+  var f=function(t){return 4*Math.exp(-4*t);};
+  drawDensity(ctx,W,H,s,C,{x0:0,x1:1.5,ymax:4,ticks:[0,0.25,0.5,0.75,1,1.25,1.5],
+    curves:[{f:f,color:'accent',from:0}],shades:[{f:f,a:0,b:0.25,color:'bad',alpha:.4,from:0}],
+    vlines:[{x:0.25,label:'0.25 h',color:'bad',from:0}],label:{text:'P(T ≤ 0.25) = 1 − e⁻¹ ≈ 0.6321',from:0,color:'bad'},title:'(d) T ~ Exponential(4 per hour)'});
+}
+function dAQ7(ctx,W,H,s,C){
+  var side=Math.min(H-116,W*(s>=4?0.40:0.62)),L=44,Tp=46,X=function(v){return L+v*side;},Y=function(v){return Tp+side-v*side;};
+  ctx.save();ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.strokeRect(X(0),Y(1),side,side);ctx.restore();
+  T(ctx,'x₁',X(1),Y(0)+16,C.ink3,12,'right',600);T(ctx,'x₂',X(0)-6,Y(1)+4,C.ink3,12,'right',600);
+  T(ctx,'0',X(0),Y(0)+16,C.ink3,11,'center');T(ctx,'1',X(1),Y(0)+16,C.ink3,11,'center');
+  if(s<4)T(ctx,'(X₁, X₂) is uniform on the unit square',L,22,C.ink3,11.5);
+  if(s>=1){
+    var xs=s>=3?1.4:0.7,pts;
+    if(xs<=1)pts=[[0,0],[xs,0],[0,xs]];else pts=[[0,0],[1,0],[1,xs-1],[xs-1,1],[0,1]];
+    ctx.save();ctx.beginPath();pts.forEach(function(p,i){if(i)ctx.lineTo(X(p[0]),Y(p[1]));else ctx.moveTo(X(p[0]),Y(p[1]));});ctx.closePath();ctx.fillStyle=C.a('accent',.38);ctx.fill();ctx.restore();
+    var a=Math.min(xs,1),b=xs-a;
+    ctx.save();ctx.strokeStyle=C.bad;ctx.lineWidth=2.2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X(a),Y(b));ctx.lineTo(X(b),Y(a));ctx.stroke();ctx.restore();
+    T(ctx,'dashed line: x₁ + x₂ = '+xs,L,Y(0)+34,C.bad,12,'left',600);
+    T(ctx,s>=3?'area = 1 − (2 − x)²/2':'area = x²/2',L,Y(0)+52,C.accent,13,'left',700);
+  }
+  if(s>=4){
+    var P=plot(W,H,{x0:0,x1:2,y1:1.2,l:Math.round(L+side+60),r:18,t:46,b:34});
+    axisX(ctx,P,C,[0,0.5,1,1.5,2]);
+    var f=function(x){return x<=1?x:2-x;};
+    shade(ctx,P,f,0,2,C.a('accent',.2));curve(ctx,P,f,0,2,C.accent,2.6);
+    vline(ctx,P,1,C.warn,'x = 1',{top:P.t+2});
+    T(ctx,s>=5?'f(x) = x  or  2 − x':'pdf of X = X₁ + X₂',W-18,22,s>=5?C.accent:C.ink3,13,'right',600);
+  }
+}
+function dAQ8(ctx,W,H,s,C){
+  var g=function(x){return x<1?0:x<3?100:300;};
+  drawDensity(ctx,W,H,s,C,{x0:0,x1:4,ymax:300,ticks:[0,1,2,3,4],
+    curves:[{f:g,color:'accent',from:0}],
+    shades:[{f:g,a:1,b:3,color:'sky',alpha:.35,from:2},{f:g,a:3,b:4,color:'bad',alpha:.35,from:2}],
+    vlines:[{x:1,label:'x = 1',color:'warn',from:1},{x:3,label:'x = 3',color:'warn',from:1}],
+    label:{text:'E[g(X)] = $125',from:3,color:'good'},sub:{text:'payout g: $0, $100, $300   f(x) = 1/4',from:1},title:'warranty payout g(X) on [0, 4]'});
+}
+function dAQ9(ctx,W,H,s,C){
+  drawDensity(ctx,W,H,s,C,{x0:-4.5,x1:4.5,ymax:tpdf(0,4),ticks:[-4,-2,0,2,4],
+    curves:[{f:function(x){return tpdf(x,4);},color:'sky',from:0}],
+    shades:[{f:function(x){return tpdf(x,4);},a:1.533,b:5,color:'bad',alpha:.4,from:5}],
+    vlines:[{x:0,label:'H₀',color:'ink3',from:0,dash:[2,3]},{x:1.759,label:'t = 1.759',color:'good',from:4},{x:1.533,label:'1.533',color:'bad',from:5,align:'right'}],
+    label:{text:'t ≥ 1.533: reject H₀',from:6,color:'bad'},title:'t with 4 df under H₀'});
+}
+function dAQ10(ctx,W,H,s,C){
+  var f=function(x){return fPDF(x,2,33);};
+  drawDensity(ctx,W,H,s,C,{x0:0,x1:6,ymax:1,ticks:[0,1,2,3,4,5,6],
+    curves:[{f:f,color:'sky',from:0}],
+    shades:[{f:f,a:3.28,b:6,color:'bad',alpha:.4,from:6}],
+    vlines:[{x:2.33,label:'F = 2.33',color:'good',from:5},{x:3.28,label:'3.28',color:'bad',from:6,align:'left'}],
+    label:{text:'F < 3.28: fail to reject',from:6,color:'warn'},title:'F with (2, 33) df under H₀'});
+}
+function dAQ11(ctx,W,H,s,C){
+  var f=function(y){return y>=0.2&&y<=0.6?2.5:0;};
+  drawDensity(ctx,W,H,s,C,{x0:0,x1:0.8,ymax:2.5,ticks:[0,0.2,0.4,0.6,0.8],
+    curves:[{f:f,color:'accent',from:0}],
+    shades:[{f:f,a:0.2,b:0.6,color:'accent',alpha:.2,from:0}],
+    vlines:[{x:0.4,label:'E(Y) = 0.4',color:'good',from:1}],
+    sub:{text:'Var(Y) = 0.16/12 = 1/75',from:4},label:{text:'Var(X) = 31/75 ≈ 0.4133',from:5,color:'good'},title:'Y ~ U(0.2, 0.6): density 2.5'});
+}
+function dAQ12(ctx,W,H,s,C){
+  var b=s>=4,c1=b?47.97:48.04,c2=b?52.03:51.96,a0=b?5:2,b0=b?6:3;
+  var h0=function(x){return normPDF(x,50,1);},h1=function(x){return normPDF(x,54,1);};
+  drawDensity(ctx,W,H,s,C,{x0:45,x1:58,ymax:0.4,ticks:[46,48,50,52,54,56,58],
+    curves:[{f:h0,color:'sky',from:0},{f:h1,color:'good',from:0}],
+    shades:[{f:h0,a:45,b:c1,color:'bad',alpha:.45,from:a0},{f:h0,a:c2,b:58,color:'bad',alpha:.45,from:a0},{f:h1,a:c1,b:c2,color:'warn',alpha:.45,from:b0}],
+    vlines:[{x:50,label:'μ₀ = 50',color:'ink3',from:0,dash:[2,3]},{x:54,label:'μ₁ = 54',color:'ink3',from:0,dash:[2,3]},{x:c1,label:nz(c1),color:'bad',from:b?4:1,align:'right'},{x:c2,label:nz(c2),color:'bad',from:b?4:1,align:'left'}],
+    label:{text:s>=b0?(b?'β ≈ 0.028':'β ≈ 0.0207'):'α = 0.05',from:a0,color:s>=b0?'warn':'bad'},
+    sub:{text:'red = α    yellow = β',from:a0},title:b?'(b) σ unknown: t cutoff 2.030, df = 35':'(a) σ known: z cutoff 1.96'});
 }
 var genAQ1=asgQ('Q1: min of three uniforms',
   'For X₁, X₂, X₃ ∼ i.i.d. U[0, θ], let Y = min(X₁, X₂, X₃). Derive the pdf of Y, then find E(Y) and Var(Y).',
@@ -3419,7 +3537,7 @@ var genAQ1=asgQ('Q1: min of three uniforms',
    S('E(Y)','Substitute u = y/θ so the integral becomes a Beta function: B(a,b) = (a−1)!(b−1)!/(a+b−1)!.','$$E(Y)=\\int_0^\\theta y\\,\\frac{3}{\\theta}\\left(1-\\frac y\\theta\\right)^2dy=3\\theta\\int_0^1u(1-u)^2du=3\\theta\\,B(2,3)=3\\theta\\cdot\\frac{1!\\,2!}{4!}=\\frac{\\theta}{4}','E(Y) = θ/4'),
    S('E(Y²)','Same substitution, now with u².','$$E(Y^2)=3\\theta^2\\int_0^1u^2(1-u)^2du=3\\theta^2B(3,3)=3\\theta^2\\cdot\\frac{2!\\,2!}{5!}=\\frac{\\theta^2}{10}'),
    S('Var(Y)','Var(Y) = E(Y²) − [E(Y)]².','$$\\operatorname{Var}(Y)=\\frac{\\theta^2}{10}-\\frac{\\theta^2}{16}=\\frac{8\\theta^2-5\\theta^2}{80}=\\frac{3\\theta^2}{80}','E(Y) = θ/4,   Var(Y) = 3θ²/80')],
-  [[2,'f(y) = (3/θ)(1 − y/θ)²'],[3,'E(Y) = θ/4'],[5,'Var(Y) = 3θ²/80']]);
+  dAQ1);
 var genAQ2=asgQ('Q2: MLE of σ², μ known',
   'Let X₁, …, Xₙ be a sample from a N(μ, σ²) population. Determine the maximum likelihood estimator of σ² when μ is known. Is it an unbiased estimator?',
   [S('Write down the pdf','For X ~ N(μ, σ²), σ² is the unknown parameter and μ is a known constant.','$$f(x;\\,\\sigma^2)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\dfrac{(x-\\mu)^2}{2\\sigma^2}}'),
@@ -3427,14 +3545,14 @@ var genAQ2=asgQ('Q2: MLE of σ², μ known',
    S('Log-likelihood','Take ln. The product becomes a sum and the maximum does not move.','$$\\ell(\\sigma^2)=-\\frac{n}{2}\\ln(2\\pi)-\\frac{n}{2}\\ln(\\sigma^2)-\\frac{\\sum(x_i-\\mu)^2}{2\\sigma^2}'),
    S('Differentiate in σ² and set to zero','Let v = σ².','$$\\begin{aligned}\\frac{d\\ell}{dv}&=-\\frac{n}{2v}+\\frac{\\sum(x_i-\\mu)^2}{2v^2}=0\\\\[6pt]\\Rightarrow\\quad&\\sum(x_i-\\mu)^2=n\\,v\\\\[4pt]\\Rightarrow\\quad&\\hat{\\sigma}^2=\\frac{\\sum(x_i-\\mu)^2}{n}\\end{aligned}','σ̂² = Σ(Xᵢ − μ)² / n'),
    S('Check unbiasedness','Each E[(Xᵢ−μ)²] = Var(Xᵢ) = σ² because μ is a known constant.','$$\\begin{aligned}E[\\hat{\\sigma}^2]&=\\frac{1}{n}\\sum_{i=1}^{n}E[(X_i-\\mu)^2]\\\\[4pt]&=\\frac{1}{n}\\cdot n\\sigma^2=\\sigma^2\\quad\\checkmark\\end{aligned}','Yes, unbiased.')],
-  [[4,'σ̂² = Σ(Xᵢ − μ)² / n'],[5,'E[σ̂²] = σ²: unbiased']]);
+  dAQ2);
 var genAQ3=asgQ('Q3: prediction error',
   'If X₁, …, Xₙ, X_(n+1) is a random sample from a Normal population having unknown mean μ and variance 1. Let X̄_n = (1/n) Σ_(i=1)^n Xᵢ be the average of the first n of them. (i) What is the distribution of X_(n+1) − X̄_n? (ii) What is E[(X_(n+1) − X̄_n)²]?',
   [S('Each piece is normal','X_(n+1) is not part of X̄_n, so the two are independent. A difference of independent normals is normal.','$$X_{n+1}\\sim N(\\mu,1),\\qquad\\bar X_n\\sim N\\!\\left(\\mu,\\tfrac1n\\right)'),
    S('Mean of the difference','The unknown μ cancels.','$$E(X_{n+1}-\\bar X_n)=\\mu-\\mu=0'),
    S('Variance of the difference','Variances add for independent variables, even when you subtract them.','$$\\operatorname{Var}(X_{n+1}-\\bar X_n)=1+\\frac1n=\\frac{n+1}{n}','(i)  X_(n+1) − X̄_n ~ N(0, (n+1)/n)'),
    S('E of the square','For a variable W with mean 0, E[W²] = Var(W) + [E(W)]² = Var(W).','$$E\\big[(X_{n+1}-\\bar X_n)^2\\big]=\\frac{n+1}{n}','(ii)  E[(X_(n+1) − X̄_n)²] = (n+1)/n')],
-  [[3,'N(0, (n+1)/n)'],[4,'E[(X_(n+1) − X̄_n)²] = (n+1)/n']]);
+  dAQ3);
 var genAQ4=asgQ('Q4: Xylosian eyes (CLT)',
   'An astrobiology team visits planet Xylos. Xylosians can have 1, 2, or 3 eyes. The population distribution for the number of eyes X of a randomly selected Xylosian is: P(X=1) = 0.2, P(X=2) = 0.5, P(X=3) = 0.3. (a) Calculate the population mean (μ) and population standard deviation (σ). Show your work. (b) The team takes a random sample of n = 100 Xylosians. Describe the sampling distribution of X̄ (shape, mean, standard error, and why it is valid). (c) What is the approximate probability that X̄ > 2.24? (d) If n = 5 instead, could you still use the same method from (c)? Briefly explain why or why not.',
   [S('(a) Mean','μ = Σ x·P(X = x).','μ = 1(0.2) + 2(0.5) + 3(0.3) = 0.2 + 1.0 + 0.9','μ = 2.1'),
@@ -3443,7 +3561,7 @@ var genAQ4=asgQ('Q4: Xylosian eyes (CLT)',
    S('(c) Standardize','z = (x̄ − μ)/SE.','z = (2.24 − 2.1)/0.07 = 0.14/0.07 = 2'),
    S('(c) Read the table','P(X̄ > 2.24) = P(Z > 2) = 1 − Φ(2).','1 − 0.9772','P ≈ 0.0228'),
    S('(d) n = 5','The population is discrete and lopsided, not normal. With n = 5 the CLT has not kicked in, so X̄ is not close enough to normal and the z-table answer cannot be trusted.','CLT: X̄ ≈ N(μ, σ²/n) only when n is large (rule of thumb n ≥ 30)','No: n = 5 is too small for the normal approximation.','warn')],
-  [[1,'μ = 2.1'],[2,'σ = 0.7'],[3,'X̄ ≈ N(2.1, 0.07²)'],[5,'P(X̄ > 2.24) ≈ 0.0228'],[6,'n = 5: CLT not reliable','warn']]);
+  dAQ4);
 var genAQ5=asgQ('Q5: wait times (Markov, Chebyshev)',
   'Customer service wait times. The daily average wait time is μ = 8 min, σ = 3 min (X ≥ 0). (a) Find an upper bound for P(X ≥ 16). (b) Find an upper bound for P(|X − 8| ≥ 6). (c) Suppose X ~ Exponential with mean 8. Calculate the exact probability P(X ≥ 16). Comment on how the exact probability compares to the Markov bound in (a).',
   [S('(a) Which inequality?','X ≥ 0 and we want a one-sided tail from the mean alone, so use Markov.','','','good','','$$\\text{Markov: }P(X\\ge a)\\le\\frac{E(X)}{a}'),
@@ -3452,14 +3570,14 @@ var genAQ5=asgQ('Q5: wait times (Markov, Chebyshev)',
    S('(b) Find k and plug in','The distance 6 equals kσ = 3k, so k = 2.','$$k=\\frac{6}{3}=2\\quad\\Rightarrow\\quad\\frac{1}{k^2}=\\frac{1}{4}','P(|X − 8| ≥ 6) ≤ 0.25','good','','$$k=\\frac{d}{\\sigma}'),
    S('(c) Exact probability','Exponential with mean 8 has rate 1/8, and P(X ≥ a) = e^(−a/8).','$$P(X\\ge16)=e^{-16/8}=e^{-2}','P(X ≥ 16) ≈ 0.1353','good','','$$P(X\\ge a)=e^{-a/\\text{mean}}'),
    S('(c) Compare','The Markov bound 0.5 is true but about 3.7 times too big. Markov only uses the mean, so it is loose when you know the full distribution.','$$0.1353\\le0.5','The exact value is far below the bound.','warn','','$$\\text{Markov: }P(X\\ge a)\\le\\frac{E(X)}{a}')],
-  [[2,'(a) ≤ 0.5'],[4,'(b) ≤ 0.25'],[5,'(c) exact = e⁻² ≈ 0.1353'],[6,'Markov bound is loose','warn']]);
+  dAQ5);
 var genAQ6=asgQ('Q6: Emergency Room arrivals (Poisson)',
   'Emergency Room Arrivals. Patients arrive as a Poisson process at λ = 4 patients/hour. (a) P(no arrivals in a 30-minute period)? (b) P(at least 3 arrivals between 2:00 PM and 3:00 PM)? (c) Given 6 patients arrived between 2:00 PM and 4:00 PM, P(2 of them arrived in the first hour)? (d) Let T = waiting time (hours) until the next patient after 4:00 PM. State the distribution of T and find P(T ≤ 0.25).',
   [S('(a) Rescale the rate','30 minutes is 0.5 hour, so the count is Poisson with mean λt.','N ~ Poisson(4 × 0.5 = 2)\nP(N = 0) = e^(−2)·2⁰/0!','P ≈ 0.1353','good','','$$N\\sim\\text{Poisson}(\\lambda t),\\quad P(N=k)=\\frac{e^{-\\lambda t}(\\lambda t)^{k}}{k!}'),
    S('(b) At least 3 in one hour','N ~ Poisson(4). Use the complement.','P(N ≥ 3) = 1 − [P(0) + P(1) + P(2)]\n= 1 − e^(−4)(1 + 4 + 8) = 1 − 13e^(−4)','P ≈ 0.7619','good','','$$P(N\\ge k)=1-\\sum_{j=0}^{k-1}\\frac{e^{-\\lambda t}(\\lambda t)^{j}}{j!}'),
    S('(c) Condition on the total','Given 6 arrivals in 2 hours, each arrival is equally likely to fall in either hour, independently. So the count in the first hour is Binomial(6, 1/2).','P = C(6,2)(1/2)²(1/2)⁴ = 15/64','P ≈ 0.2344','good','','$$\\text{Binomial: }P(X=k)=\\binom{n}{k}p^{k}(1-p)^{n-k}'),
    S('(d) Waiting time','Time to the next arrival in a Poisson process is Exponential with the same rate.','T ~ Exponential(λ = 4 per hour)\nP(T ≤ 0.25) = 1 − e^(−4·0.25) = 1 − e^(−1)','P ≈ 0.6321','good','','$$T\\sim\\text{Exp}(\\lambda):\\ P(T\\le t)=1-e^{-\\lambda t}')],
-  [[1,'(a) e⁻² ≈ 0.1353'],[2,'(b) 1 − 13e⁻⁴ ≈ 0.7619'],[3,'(c) 15/64 ≈ 0.2344'],[4,'(d) T ~ Exp(4), P ≈ 0.6321']]);
+  dAQ6);
 var genAQ7=asgQ('Q7: sum of two uniforms',
   'Let X₁ and X₂ be independent U[0, 1]. Find the CDF and pdf of X = X₁ + X₂.',
   [S('Picture the event','(X₁, X₂) is uniform on the unit square, so F(x) = P(X₁ + X₂ ≤ x) is the area of the part of the square under the line x₁ + x₂ = x.','F(x) = area{(x₁, x₂) in [0,1]² : x₁ + x₂ ≤ x}'),
@@ -3467,13 +3585,13 @@ var genAQ7=asgQ('Q7: sum of two uniforms',
    S('Case 1 < x ≤ 2','Easier through the complement: the missing corner is a triangle with legs 2 − x.','F(x) = 1 − (2 − x)²/2'),
    S('CDF in full','F is 0 below 0 and 1 above 2.','$$F(x)=\\begin{cases}0&x<0\\\\[2pt]x^2/2&0\\le x\\le1\\\\[2pt]1-(2-x)^2/2&1<x\\le2\\\\[2pt]1&x>2\\end{cases}'),
    S('Differentiate for the pdf','','$$f(x)=\\begin{cases}x&0\\le x\\le1\\\\[2pt]2-x&1<x\\le2\\\\[2pt]0&\\text{otherwise}\\end{cases}','A triangle-shaped pdf peaking at x = 1.')],
-  [[2,'F(x) = x²/2  on [0, 1]'],[3,'F(x) = 1 − (2 − x)²/2  on (1, 2]'],[5,'f(x) = x or 2 − x (triangle)']]);
+  dAQ7);
 var genAQ8=asgQ('Q8: warranty payout E[g(X)]',
   'Device Warranty Payout. X ~ Uniform[0, 4] with f(x) = 1/4 for 0 ≤ x ≤ 4. The warranty payout g(X) is: $0 if 0 ≤ X < 1; $100 if 1 ≤ X < 3; $300 if 3 ≤ X ≤ 4. Calculate E[g(X)].',
   [S('Which formula?','g(X) is a function of X, so use the law of the unconscious statistician (LOTUS), splitting the integral where g changes.','$$E[g(X)]=\\int g(x)f(x)\\,dx'),
    S('Split at 1 and 3','','$$E[g(X)]=\\int_0^1 0\\cdot\\tfrac14\\,dx+\\int_1^3 100\\cdot\\tfrac14\\,dx+\\int_3^4 300\\cdot\\tfrac14\\,dx'),
    S('Evaluate each piece','Each piece is payout × width × 1/4.','0 + 100(2)(1/4) + 300(1)(1/4) = 0 + 50 + 75','E[g(X)] = $125')],
-  [[2,'LOTUS with 3 pieces'],[3,'E[g(X)] = $125']]);
+  dAQ8);
 var genAQ9=asgQ('Q9: battery lifetime (t test)',
   'A manufacturer claims battery lifetime has mean > 520 hours. Five batteries yielded lifetimes: 500, 510, 580, 620, 650. (Σxᵢ = 2860, Σxᵢ² = 1,653,400.) Do these lifetimes support the claim? Use α = 10%.',
   [S('Hypotheses','The claim goes in the alternative, since we need evidence for it. σ is unknown and n = 5, so use a one-sample t test.','H₀: μ = 520   vs   H₁: μ > 520'),
@@ -3482,7 +3600,7 @@ var genAQ9=asgQ('Q9: battery lifetime (t test)',
    S('Test statistic','','$$t=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}=\\frac{572-520}{66.11/\\sqrt5}=\\frac{52}{29.56}','t ≈ 1.759'),
    S('Critical value','One-sided, α = 0.10, df = n − 1 = 4. Reject H₀ if t > t_(0.10, 4).','t_(0.10, 4) = 1.533'),
    S('Decision','1.759 > 1.533, so t falls in the rejection region. (p-value is between 0.05 and 0.10.)','Reject H₀ if t > t_(0.10, 4) = 1.533   →   1.759 > 1.533','Reject H₀: at α = 10% the data support the claim that mean lifetime exceeds 520 hours.')],
-  [[2,'x̄ = 572'],[3,'s ≈ 66.11'],[4,'t ≈ 1.759'],[5,'critical value 1.533'],[6,'Reject H₀: supports the claim']]);
+  dAQ9);
 var genAQ10=asgQ('Q10: three steroids (ANOVA)',
   'An ER physician tested three inhaled steroids (A, B, C) on 12 patients each to clear a mild asthmatic attack. Steroid A: X̄ = 32, S² = 145. Steroid B: X̄ = 40, S² = 138. Steroid C: X̄ = 30, S² = 150. Test the hypothesis that the mean time to clear is the same for all three steroids. Use α = 5%.',
   [S('Hypotheses','Three group means, so one-way ANOVA with k = 3 groups, nᵢ = 12 each, N = 36.','H₀: μ_A = μ_B = μ_C   vs   H₁: at least one mean differs'),
@@ -3491,7 +3609,7 @@ var genAQ10=asgQ('Q10: three steroids (ANOVA)',
    S('Within-group (error)','SSW = Σ (nᵢ − 1)Sᵢ², df = N − k = 33.','SSW = 11(145 + 138 + 150) = 11(433) = 4763\nMSW = 4763/33','MSW ≈ 144.33'),
    S('F statistic','','F = MSB/MSW = 336/144.33','F ≈ 2.33'),
    S('Critical value and decision','F_(0.05) with df (2, 33) is about 3.28 (table: 3.32 at df 2,30). 2.33 < 3.28, so F is not in the rejection region. The p-value is about 0.11.','Reject H₀ if F > F_(0.05; 2, 33) ≈ 3.28   →   2.33 < 3.28','Fail to reject H₀: no significant difference between the three steroids at α = 5%.')],
-  [[2,'x̄̄ = 34'],[3,'MSB = 336'],[4,'MSW ≈ 144.33'],[5,'F ≈ 2.33'],[6,'F < 3.28: fail to reject H₀']]);
+  dAQ10);
 var genAQ11=asgQ('Q11: two-step process (iterated E and Var)',
   'A two-step process: first Y ~ U(0.2, 0.6) is selected; then X | Y = y ~ Poisson(y). (a) Find E(X) using the law of iterated expectations. (b) Find Var(X) using the variance decomposition formula.',
   [S('(a) Law of iterated expectations','Condition on Y. For a Poisson, the mean is its parameter, so E(X | Y) = Y.','E(X) = E[E(X | Y)] = E(Y) = (0.2 + 0.6)/2','E(X) = 0.4','good','','$$E(X)=E\\big[E(X\\mid Y)\\big],\\quad X\\mid Y\\sim\\text{Poisson}(Y)\\Rightarrow E(X\\mid Y)=Y'),
@@ -3499,7 +3617,7 @@ var genAQ11=asgQ('Q11: two-step process (iterated E and Var)',
    S('(b) First term','','E[Var(X | Y)] = E(Y) = 0.4'),
    S('(b) Second term','Var of a uniform is (b − a)²/12.','Var[E(X | Y)] = Var(Y) = (0.6 − 0.2)²/12 = 0.16/12 = 1/75'),
    S('(b) Add','','Var(X) = 0.4 + 1/75 = 31/75','Var(X) ≈ 0.4133')],
-  [[1,'(a) E(X) = 0.4'],[3,'E[Var(X|Y)] = 0.4'],[4,'Var[E(X|Y)] = 1/75'],[5,'(b) Var(X) = 31/75 ≈ 0.4133']]);
+  dAQ11);
 var genAQ12=asgQ('Q12: Type I and Type II errors',
   'Consider n = 36 from a normal distribution, with a 5% two-sided test H₀: μ = 50 vs Hₐ: μ = 54. Calculate the Type I and Type II errors for each case: (a) Population variance σ² = 36 (known). (b) Population variance unknown; sample variance s² = 36.',
   [S('(a) Setup','σ = 6, so the standard error of X̄ is 6/√36 = 1. Reject H₀ when |X̄ − 50| > 1.96.','Reject if X̄ < 48.04 or X̄ > 51.96'),
@@ -3508,7 +3626,7 @@ var genAQ12=asgQ('Q12: Type I and Type II errors',
    S('(b) Setup','σ unknown, so use the t cutoff with df = 35: t_(0.025, 35) = 2.030. Take s = 6, so SE = 1.','Reject if X̄ < 47.97 or X̄ > 52.03'),
    S('(b) Type I error','The t cutoff is chosen to keep the level at 5%.','α = P(|T| > t_(0.025, 35)) = 0.05','α = 0.05'),
    S('(b) Type II error','Under μ = 54 the statistic is shifted by (54 − 50)/1 = 4. Fail to reject needs T < 2.030, so shift the cutoff by −4. (The exact value uses a noncentral t; this shift is the standard hand approximation.)','β ≈ P(t_35 < 2.030 − 4) = P(t_35 < −1.97)','β ≈ 0.028 (a bit larger than in (a), since t has heavier tails)')],
-  [[2,'(a) α = 0.05'],[3,'(a) β ≈ 0.0207'],[5,'(b) α = 0.05'],[6,'(b) β ≈ 0.028']]);
+  dAQ12);
 
 var MODULES=[
   {id:'desc',label:'Descriptive Statistics',week:'Wk 1',blurb:'Frequency tables with pie and bar graphs, histograms, ogives, shape, mean, median and mode, quartiles and boxplots, standard deviation, scatter plots with correlation, and stem-and-leaf plots.',types:[
