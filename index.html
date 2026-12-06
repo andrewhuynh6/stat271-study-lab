@@ -989,10 +989,10 @@ function genDisc(){
     text:nm+'. Use the normal approximation with continuity correction to estimate '+ev+', then compare with the exact value.',
     pills:[nm,'μ = '+nz(rd(mean,4)),'σ = '+nz(rd(sd,4))],
     steps:[
-      S('Check the approximation',cond,'μ = '+(bin?'np':'λ')+' = '+nz(rd(mean,4))+'\nσ = '+(bin?'√(np(1−p))':'√λ')+' = '+nz(rd(sd,4))),
-      S('Apply the continuity correction','The count is discrete, so each integer k owns the interval k ± 0.5 on the curve. Let Y be the normal stand-in.',corr),
-      S('Standardize',"",ztxt),
-      S('Read the table and compare','',zpc.f,ev+' ≈ '+fx(zpc.v,4)+'\nexact = '+fx(exact,4)+'\nwithout correction: '+fx(zpn.v,4))
+      S('Check the approximation',cond,'μ = '+(bin?'np':'λ')+' = '+nz(rd(mean,4))+'\nσ = '+(bin?'√(np(1−p))':'√λ')+' = '+nz(rd(sd,4)),'','good','',(bin?'$$X\\sim\\text{Bin}(n,p):\\ \\mu=np,\\ \\sigma=\\sqrt{np(1-p)}':'$$X\\sim\\text{Poisson}(\\lambda):\\ \\mu=\\lambda,\\ \\sigma=\\sqrt{\\lambda}')),
+      S('Apply the continuity correction','The count is discrete, so each integer k owns the interval k ± 0.5 on the curve. Let Y be the normal stand-in.',corr,'','good','','$$P(X\\le k)\\approx P(Y\\le k+0.5),\\quad P(X\\ge k)\\approx P(Y\\ge k-0.5)'),
+      S('Standardize',"",ztxt,'','good','','$$Z=\\frac{Y-\\mu}{\\sigma}'),
+      S('Read the table and compare','',zpc.f,ev+' ≈ '+fx(zpc.v,4)+'\nexact = '+fx(exact,4)+'\nwithout correction: '+fx(zpn.v,4),'good','',(bin?'$$\\text{Binomial: }P(X=k)=\\binom{n}{k}p^{k}(1-p)^{n-k}':'$$\\text{Poisson: }P(N=k)=\\frac{e^{-\\lambda}\\lambda^{k}}{k!}'))
     ],
     draw:function(ctx,W,H,s,C){drawPmf(ctx,W,H,s,C,{xs:xs,pmf:pmf,inR:inR,ov:{mu:mean,sg:sd},vl:vl,shadeR:shadeR,th:{ov:1,hi:2,vl:2,shade:4,label:4},label:'≈ '+fx(zpc.v,4),title:nm});}
   };
@@ -1001,10 +1001,11 @@ function genDisc(){
 /* ================= MODULE: POISSON AND EXPONENTIAL ================= */
 function poisSteps(lam,k,kind){
   var terms=function(n){var o=[];for(var j=0;j<=n;j++)o.push('e^−'+nz(rd(lam,4))+'·'+nz(rd(lam,4))+'^'+j+'/'+j+'!');return o.join(' + ');};
-  if(kind==='eq')return {f:'P(N = '+k+') = e^(−λ)λ^'+k+'/'+k+'! = '+fx(ppmf(k,lam),4),v:ppmf(k,lam)};
-  if(kind==='le'){return {f:'P(N ≤ '+k+') = '+(k<=4?terms(k)+'\n = ':'')+fx(pcdf(k,lam),4),v:pcdf(k,lam)};}
+  var R_EQ='$$\\text{Poisson: }P(N=k)=\\frac{e^{-\\lambda}\\lambda^{k}}{k!}',R_LE='$$\\text{Poisson: }P(N\\le k)=\\sum_{j=0}^{k}\\frac{e^{-\\lambda}\\lambda^{j}}{j!}',R_GE='$$\\text{Poisson: }P(N\\ge k)=1-P(N\\le k-1)=1-\\sum_{j=0}^{k-1}\\frac{e^{-\\lambda}\\lambda^{j}}{j!}';
+  if(kind==='eq')return {f:'P(N = '+k+') = e^(−λ)λ^'+k+'/'+k+'! = '+fx(ppmf(k,lam),4),v:ppmf(k,lam),r:R_EQ};
+  if(kind==='le'){return {f:'P(N ≤ '+k+') = '+(k<=4?terms(k)+'\n = ':'')+fx(pcdf(k,lam),4),v:pcdf(k,lam),r:R_LE};}
   var v=1-pcdf(k-1,lam);
-  return {f:'P(N ≥ '+k+') = 1 − P(N ≤ '+(k-1)+')'+(k-1<=4?'\n = 1 − ['+terms(k-1)+']':'')+'\n = 1 − '+fx(pcdf(k-1,lam),4)+' = '+fx(v,4),v:v};
+  return {f:'P(N ≥ '+k+') = 1 − P(N ≤ '+(k-1)+')'+(k-1<=4?'\n = 1 − ['+terms(k-1)+']':'')+'\n = 1 − '+fx(pcdf(k-1,lam),4)+' = '+fx(v,4),v:v,r:R_GE};
 }
 function poisPmfDraw(lam,kind,k,title,label){
   var xs=[],hi=Math.ceil(lam+4.5*Math.sqrt(lam)+2);for(var i=0;i<=hi;i++)xs.push(i);
@@ -1023,15 +1024,15 @@ function genSplit(){
     text:'On average '+r+' '+thing[0].replace(' arrive',' arrive per hour')+'. Arrivals form a Poisson process, and each one independently '+thing[1].replace('are','is')+' with probability '+pf+'. What is the probability that '+ev+' of them in '+t+' hour'+(t===1?'':'s')+'?',
     pills:['rate '+r+'/h','p = '+pf,'t = '+t+' h'],
     steps:[
-      S('Split the process','Independently keeping each arrival with probability p gives a new Poisson process with rate r·p. The two streams are independent.','rate of this type = '+r+' × '+pf+' = '+nz(rd(r*pf,4))+' per hour'),
-      S('Counts in the window','The count N over t hours is Poisson with mean (rate)(time).','λ = '+nz(rd(r*pf,4))+' × '+t+' = '+nz(lam)+',   N ~ Poisson('+nz(lam)+')'),
-      S('Write the event','Use the complement for "at least" so the sum stays short.',ps.f.split('\n')[0]),
-      S('Evaluate','',ps.f,'P = '+fx(ps.v,4))
+      S('Split the process','Independently keeping each arrival with probability p gives a new Poisson process with rate r·p. The two streams are independent.','rate of this type = '+r+' × '+pf+' = '+nz(rd(r*pf,4))+' per hour','','good','','$$\\text{Thinning: }\\lambda_{\\text{type}}=\\lambda\\cdot p'),
+      S('Counts in the window','The count N over t hours is Poisson with mean (rate)(time).','λ = '+nz(rd(r*pf,4))+' × '+t+' = '+nz(lam)+',   N ~ Poisson('+nz(lam)+')','','good','','$$N\\sim\\text{Poisson}(\\lambda t)'),
+      S('Write the event','Use the complement for "at least" so the sum stays short.',ps.f.split('\n')[0],'','good','',ps.r),
+      S('Evaluate','',ps.f,'P = '+fx(ps.v,4),'good','',ps.r)
     ],
     draw:poisPmfDraw(lam,kind,k,'N ~ Poisson('+nz(lam)+')','P = '+fx(ps.v,4))
   };
 }
-function genIndep(){
+function genIncr(){
   var r,t1,T2,j,n,lam;
   do{r=pick([6,10,12,20,30]);t1=pick([10,15,20]);T2=t1+pick([10,15,20,30]);j=pick([1,2,3]);n=j+pick([3,5,8,9]);lam=r*(T2-t1)/60;}while(lam<2.5||lam>10);
   var need=n-j,kind='ge',ps=poisSteps(lam,need,kind);
@@ -1040,9 +1041,9 @@ function genIndep(){
     text:'Customers arrive at a bank as a Poisson process at '+r+' per hour. '+j+' customer'+(j>1?'s have':' has')+' arrived in the first '+t1+' minutes. What is the probability that at least '+n+' customers have arrived by minute '+T2+'?',
     pills:['rate '+r+'/h','first '+t1+' min: '+j,'by '+T2+' min: ≥ '+n],
     steps:[
-      S('Use independent increments','Arrivals in non-overlapping intervals are independent, so what happened in the first '+t1+' minutes does not affect the next '+(T2-t1)+'.'),
-      S('Count what is still needed','We already have '+j+', so we need at least '+need+' more in the remaining '+(T2-t1)+' minutes.','λ = '+r+' × '+(T2-t1)+'/60 = '+nz(rd(lam,4))+',   M ~ Poisson('+nz(rd(lam,4))+')'),
-      S('Evaluate','',ps.f,'P(M ≥ '+need+') = '+fx(ps.v,4))
+      S('Use independent increments','Arrivals in non-overlapping intervals are independent, so what happened in the first '+t1+' minutes does not affect the next '+(T2-t1)+'.','','','good','','$$N(t_2)-N(t_1)\\sim\\text{Poisson}(\\lambda\\,\\Delta t)'),
+      S('Count what is still needed','We already have '+j+', so we need at least '+need+' more in the remaining '+(T2-t1)+' minutes.','λ = '+r+' × '+(T2-t1)+'/60 = '+nz(rd(lam,4))+',   M ~ Poisson('+nz(rd(lam,4))+')','','good','','$$M\\sim\\text{Poisson}(\\lambda t)'),
+      S('Evaluate','',ps.f,'P(M ≥ '+need+') = '+fx(ps.v,4),'good','',ps.r)
     ],
     draw:poisPmfDraw(lam,kind,need,'M ~ Poisson('+nz(rd(lam,4))+'), arrivals in the last '+(T2-t1)+' min','P = '+fx(ps.v,4))
   };
@@ -1059,9 +1060,9 @@ function genNth(){
     text:'Customers arrive at a bank as a Poisson process at '+r+' per hour. Find the expected time of the '+n+(n===3?'rd':'th')+' customer, and the probability that the '+n+(n===3?'rd':'th')+' customer arrives within '+tmin+' minutes.',
     pills:['rate '+r+'/h','n = '+n,'t = '+tmin+' min'],
     steps:[
-      S('Waiting time for the n-th arrival','The n-th arrival time is a sum of n independent Exp('+r+') gaps, so Tₙ ~ Gamma(n, rate '+r+').','E(Tₙ) = n/λ = '+n+'/'+r+' = '+nz(rd(n/r,4))+' h','E(Tₙ) = '+nz(rd(mean,2))+' minutes'),
-      S('Turn the question into a count','The n-th arrival happens by time t exactly when there are at least n arrivals in [0, t].','P(Tₙ ≤ t) = P(N(t) ≥ n),   N(t) ~ Poisson('+r+' × '+nz(rd(t,4))+' = '+nz(rd(lam,4))+')'),
-      S('Evaluate','',poisSteps(rd(lam,4),n,'ge').f,'P(Tₙ ≤ '+tmin+' min) = '+fx(P,4))
+      S('Waiting time for the n-th arrival','The n-th arrival time is a sum of n independent Exp('+r+') gaps, so Tₙ ~ Gamma(n, rate '+r+').','E(Tₙ) = n/λ = '+n+'/'+r+' = '+nz(rd(n/r,4))+' h','E(Tₙ) = '+nz(rd(mean,2))+' minutes','good','','$$T_n\\sim\\text{Gamma}(n,\\lambda),\\quad E(T_n)=\\frac{n}{\\lambda}'),
+      S('Turn the question into a count','The n-th arrival happens by time t exactly when there are at least n arrivals in [0, t].','P(Tₙ ≤ t) = P(N(t) ≥ n),   N(t) ~ Poisson('+r+' × '+nz(rd(t,4))+' = '+nz(rd(lam,4))+')','','good','','$$P(T_n\\le t)=P(N(t)\\ge n),\\quad N(t)\\sim\\text{Poisson}(\\lambda t)'),
+      S('Evaluate','',poisSteps(rd(lam,4),n,'ge').f,'P(Tₙ ≤ '+tmin+' min) = '+fx(P,4),'good','',poisSteps(rd(lam,4),n,'ge').r)
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,cfg());}
   };
@@ -1078,9 +1079,9 @@ function genMemoryless(){
     text:u[0]+' an exponential time with rate λ = '+l+' per '+(u[1]==='years'?'year':u[1].slice(0,-1))+' (mean '+nz(rd(1/l,4))+' '+u[1]+'). It has already lasted '+s0+' '+u[1]+'. Find the probability it lasts at least '+t0+' more '+u[1]+', and its expected remaining time.',
     pills:['λ = '+l,'s = '+s0,'t = '+t0],
     steps:[
-      S('Tail of an exponential','The survival function of an exponential.','P(X > x) = e^(−λx)'),
-      S('Write the conditional probability','We want P(X > s + t | X > s). Since {X > s + t} is inside {X > s}, the intersection is just {X > s + t}.','P(X > s+t | X > s) = P(X > s+t)/P(X > s) = e^(−λ(s+t)) / e^(−λs)'),
-      S('Memoryless property','The s cancels. The past is forgotten, so the remaining life has the same distribution as a fresh one (the dashed curve).','= e^(−λt) = e^(−'+l+'×'+t0+')'),
+      S('Tail of an exponential','The survival function of an exponential.','P(X > x) = e^(−λx)','','good','','$$P(X>x)=e^{-\\lambda x}'),
+      S('Write the conditional probability','We want P(X > s + t | X > s). Since {X > s + t} is inside {X > s}, the intersection is just {X > s + t}.','P(X > s+t | X > s) = P(X > s+t)/P(X > s) = e^(−λ(s+t)) / e^(−λs)','','good','','$$P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}'),
+      S('Memoryless property','The s cancels. The past is forgotten, so the remaining life has the same distribution as a fresh one (the dashed curve).','= e^(−λt) = e^(−'+l+'×'+t0+')','','good','','$$P(X>s+t\\mid X>s)=P(X>t)=e^{-\\lambda t}'),
       S('Answer','','P = '+fx(ans,4)+'\nE(X − s | X > s) = 1/λ = '+nz(rd(rem,4))+' '+u[1],'P = '+fx(ans,4)+',   remaining mean = '+nz(rd(rem,4))+' '+u[1])
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,cfg());}
@@ -1101,9 +1102,9 @@ function genMin(){
     text:'A system has '+k+' independent components in series, so it fails when the first one fails. Component lifetimes are exponential with means '+(k===10?ms[0]+' hours each':ms.join(', ')+' hours')+'. Find the expected system lifetime and the probability the system lasts more than '+nz(t)+' hours.',
     pills:[k+' components','means '+(k===10?ms[0]+' h':ms.join(', ')+' h'),'t = '+nz(t)+' h'],
     steps:[
-      S('Rates from means','Exp(λ) has mean 1/λ, so λᵢ = 1/mean.','λ = '+(k===10?'1/'+ms[0]+' each':ls.map(function(l){return fx(l,4);}).join(', '))),
-      S('System survives if all survive','The minimum exceeds t exactly when every component exceeds t. Independence turns this into a product.','P(min > t) = Π e^(−λᵢ t) = e^(−(Σλᵢ)t)'),
-      S('The minimum is exponential','So min ~ Exp(Σλᵢ), with rate and mean:','Σλᵢ = '+nz(rd(L,6))+'\nE(min) = 1/Σλᵢ = '+nz(rd(mean,4))+' hours'),
+      S('Rates from means','Exp(λ) has mean 1/λ, so λᵢ = 1/mean.','λ = '+(k===10?'1/'+ms[0]+' each':ls.map(function(l){return fx(l,4);}).join(', ')),'','good','','$$\\lambda=\\frac{1}{\\text{mean}}'),
+      S('System survives if all survive','The minimum exceeds t exactly when every component exceeds t. Independence turns this into a product.','P(min > t) = Π e^(−λᵢ t) = e^(−(Σλᵢ)t)','','good','','$$P(\\min>t)=\\prod_i P(X_i>t)=e^{-(\\sum\\lambda_i)t}'),
+      S('The minimum is exponential','So min ~ Exp(Σλᵢ), with rate and mean:','Σλᵢ = '+nz(rd(L,6))+'\nE(min) = 1/Σλᵢ = '+nz(rd(mean,4))+' hours','','good','','$$\\min\\sim\\text{Exp}\\left(\\sum\\lambda_i\\right),\\quad E(\\min)=\\frac{1}{\\sum\\lambda_i}'),
       S('Evaluate','','P(min > '+nz(t)+') = e^(−'+nz(rd(L,6))+'×'+nz(t)+')','P = '+fx(ans,5)+',   E = '+nz(rd(mean,3))+' h')
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,cfg());}
@@ -1210,11 +1211,11 @@ function genIterBin(){
     text:'N ~ Poisson('+lam+') customers enter a shop, and each one independently buys with probability '+p+'. Given N = n, the number of buyers X is Binomial(n, '+p+'). Find E(X) and Var(X).',
     pills:['N ~ Poisson('+lam+')','X | N ~ Bin(N, '+p+')'],
     steps:[
-      S('Conditional mean and variance','Given N = n, X ~ Bin(n, p), which has mean np and variance np(1 − p).','Given N = n: X ~ Bin(n, '+p+')\nE(X | N) = '+p+'N\nVar(X | N) = '+p+'('+nz(rd(1-p,4))+')N'),
-      S('Iterated expectation','Average the conditional means over N. For a Poisson, E(N) = λ.','E(X) = E[ E(X | N) ]\n     = p·E(N)\n     = '+p+' × '+lam,'E(X) = '+nz(rd(EX,4))),
+      S('Conditional mean and variance','Given N = n, X ~ Bin(n, p), which has mean np and variance np(1 − p).','Given N = n: X ~ Bin(n, '+p+')\nE(X | N) = '+p+'N\nVar(X | N) = '+p+'('+nz(rd(1-p,4))+')N','','good','','$$X\\sim\\text{Bin}(n,p):\\ E(X)=np,\\ \\operatorname{Var}(X)=np(1-p)'),
+      S('Iterated expectation','Average the conditional means over N. For a Poisson, E(N) = λ.','E(X) = E[ E(X | N) ]\n     = p·E(N)\n     = '+p+' × '+lam,'E(X) = '+nz(rd(EX,4)),'good','','$$E(X)=E\\big[E(X\\mid N)\\big]'),
       S('Within-group part','Average the conditional variance over N.','E[Var(X | N)] = p(1 − p)·E(N)\n               = '+p+'('+nz(rd(1-p,4))+')('+lam+') = '+fx(Ew,4)),
       S('Between-group part','The variance of the conditional mean pN. A Poisson has Var(N) = λ.','Var(E(X | N)) = p²·Var(N)\n               = '+p+'²('+lam+') = '+fx(Vb,4)),
-      S('Combine (law of total variance)','Add the two parts. It simplifies to λp, because X is itself Poisson(λp).','Var(X) = E[Var(X | N)] + Var(E(X | N))\n       = '+fx(Ew,4)+' + '+fx(Vb,4),'Var(X) = '+fx(VX,4))
+      S('Combine (law of total variance)','Add the two parts. It simplifies to λp, because X is itself Poisson(λp).','Var(X) = E[Var(X | N)] + Var(E(X | N))\n       = '+fx(Ew,4)+' + '+fx(Vb,4),'Var(X) = '+fx(VX,4),'good','','$$\\operatorname{Var}(X)=E[\\operatorname{Var}(X\\mid N)]+\\operatorname{Var}(E[X\\mid N])')
     ],
     draw:function(ctx,W,H,s,C){drawCondMean(ctx,W,H,s,C,{cm:{kind:'disc',xs:xs,w:function(n){return ppmf(n,lam);},mf:function(n){return p*n;},vf:function(n){return n*p*(1-p);},EY:EX,sdB:p*Math.sqrt(lam),VY:VX,mlabel:'E(X | N = n) = '+p+'n',wlabel:'grey: pmf of N',yn:'X',gn:'N'}});},
     chk:{EX:EX,VX:VX}
@@ -1227,11 +1228,11 @@ function genIterPE(){
     text:'Y is exponential with rate '+lam+'. Given Y = y, X ~ Poisson(y). Find E(X) and Var(X).',
     pills:['Y ~ Exp('+lam+')','X | Y ~ Poisson(Y)'],
     steps:[
-      S('Conditional mean and variance','A Poisson(y) has mean y and variance y.','Given Y = y: X ~ Poisson(y)\nE(X | Y) = Y\nVar(X | Y) = Y'),
-      S('Iterated expectation','Average over Y. An exponential has E(Y) = 1/λ.','E(X) = E[ E(X | Y) ]\n     = E(Y) = 1/λ\n     = 1/'+lam,'E(X) = '+nz(rd(EX,4))),
+      S('Conditional mean and variance','A Poisson(y) has mean y and variance y.','Given Y = y: X ~ Poisson(y)\nE(X | Y) = Y\nVar(X | Y) = Y','','good','','$$X\\sim\\text{Poisson}(y):\\ E(X)=\\operatorname{Var}(X)=y'),
+      S('Iterated expectation','Average over Y. An exponential has E(Y) = 1/λ.','E(X) = E[ E(X | Y) ]\n     = E(Y) = 1/λ\n     = 1/'+lam,'E(X) = '+nz(rd(EX,4)),'good','','$$E(X)=E\\big[E(X\\mid Y)\\big]'),
       S('Within-group part','Average the conditional variance over Y.','E[Var(X | Y)] = E(Y)\n               = 1/'+lam+' = '+nz(rd(Ew,4))),
       S('Between-group part','The variance of the conditional mean Y. An exponential has Var(Y) = 1/λ².','Var(E(X | Y)) = Var(Y)\n               = 1/λ² = 1/'+lam+'² = '+nz(rd(Vb,4))),
-      S('Combine (law of total variance)','Add the two parts.','Var(X) = E[Var(X | Y)] + Var(E(X | Y))\n       = '+nz(rd(Ew,4))+' + '+nz(rd(Vb,4)),'Var(X) = '+nz(rd(VX,4))+'  (bigger than the mean, because Y varies)')
+      S('Combine (law of total variance)','Add the two parts.','Var(X) = E[Var(X | Y)] + Var(E(X | Y))\n       = '+nz(rd(Ew,4))+' + '+nz(rd(Vb,4)),'Var(X) = '+nz(rd(VX,4))+'  (bigger than the mean, because Y varies)','good','','$$\\operatorname{Var}(X)=E[\\operatorname{Var}(X\\mid Y)]+\\operatorname{Var}(E[X\\mid Y])')
     ],
     draw:function(ctx,W,H,s,C){drawCondMean(ctx,W,H,s,C,{cm:{kind:'cont',a:0,b:4/lam,mf:function(y){return y;},vf:function(y){return y;},wf:function(y){return lam*Math.exp(-lam*y);},EY:EX,sdB:Math.sqrt(Vb),VY:VX,mlabel:'E(X | Y = y) = y',wlabel:'grey: density of Y',yn:'X',gn:'Y'}});},
     chk:{EX:EX,VX:VX}
@@ -3454,10 +3455,10 @@ var genAQ5=asgQ('Q5: wait times (Markov, Chebyshev)',
   [[2,'(a) ≤ 0.5'],[4,'(b) ≤ 0.25'],[5,'(c) exact = e⁻² ≈ 0.1353'],[6,'Markov bound is loose','warn']]);
 var genAQ6=asgQ('Q6: Emergency Room arrivals (Poisson)',
   'Emergency Room Arrivals. Patients arrive as a Poisson process at λ = 4 patients/hour. (a) P(no arrivals in a 30-minute period)? (b) P(at least 3 arrivals between 2:00 PM and 3:00 PM)? (c) Given 6 patients arrived between 2:00 PM and 4:00 PM, P(2 of them arrived in the first hour)? (d) Let T = waiting time (hours) until the next patient after 4:00 PM. State the distribution of T and find P(T ≤ 0.25).',
-  [S('(a) Rescale the rate','30 minutes is 0.5 hour, so the count is Poisson with mean λt.','N ~ Poisson(4 × 0.5 = 2)\nP(N = 0) = e^(−2)·2⁰/0!','P ≈ 0.1353'),
-   S('(b) At least 3 in one hour','N ~ Poisson(4). Use the complement.','P(N ≥ 3) = 1 − [P(0) + P(1) + P(2)]\n= 1 − e^(−4)(1 + 4 + 8) = 1 − 13e^(−4)','P ≈ 0.7619'),
-   S('(c) Condition on the total','Given 6 arrivals in 2 hours, each arrival is equally likely to fall in either hour, independently. So the count in the first hour is Binomial(6, 1/2).','P = C(6,2)(1/2)²(1/2)⁴ = 15/64','P ≈ 0.2344'),
-   S('(d) Waiting time','Time to the next arrival in a Poisson process is Exponential with the same rate.','T ~ Exponential(λ = 4 per hour)\nP(T ≤ 0.25) = 1 − e^(−4·0.25) = 1 − e^(−1)','P ≈ 0.6321')],
+  [S('(a) Rescale the rate','30 minutes is 0.5 hour, so the count is Poisson with mean λt.','N ~ Poisson(4 × 0.5 = 2)\nP(N = 0) = e^(−2)·2⁰/0!','P ≈ 0.1353','good','','$$N\\sim\\text{Poisson}(\\lambda t),\\quad P(N=k)=\\frac{e^{-\\lambda t}(\\lambda t)^{k}}{k!}'),
+   S('(b) At least 3 in one hour','N ~ Poisson(4). Use the complement.','P(N ≥ 3) = 1 − [P(0) + P(1) + P(2)]\n= 1 − e^(−4)(1 + 4 + 8) = 1 − 13e^(−4)','P ≈ 0.7619','good','','$$P(N\\ge k)=1-\\sum_{j=0}^{k-1}\\frac{e^{-\\lambda t}(\\lambda t)^{j}}{j!}'),
+   S('(c) Condition on the total','Given 6 arrivals in 2 hours, each arrival is equally likely to fall in either hour, independently. So the count in the first hour is Binomial(6, 1/2).','P = C(6,2)(1/2)²(1/2)⁴ = 15/64','P ≈ 0.2344','good','','$$\\text{Binomial: }P(X=k)=\\binom{n}{k}p^{k}(1-p)^{n-k}'),
+   S('(d) Waiting time','Time to the next arrival in a Poisson process is Exponential with the same rate.','T ~ Exponential(λ = 4 per hour)\nP(T ≤ 0.25) = 1 − e^(−4·0.25) = 1 − e^(−1)','P ≈ 0.6321','good','','$$T\\sim\\text{Exp}(\\lambda):\\ P(T\\le t)=1-e^{-\\lambda t}')],
   [[1,'(a) e⁻² ≈ 0.1353'],[2,'(b) 1 − 13e⁻⁴ ≈ 0.7619'],[3,'(c) 15/64 ≈ 0.2344'],[4,'(d) T ~ Exp(4), P ≈ 0.6321']]);
 var genAQ7=asgQ('Q7: sum of two uniforms',
   'Let X₁ and X₂ be independent U[0, 1]. Find the CDF and pdf of X = X₁ + X₂.',
@@ -3493,8 +3494,8 @@ var genAQ10=asgQ('Q10: three steroids (ANOVA)',
   [[2,'x̄̄ = 34'],[3,'MSB = 336'],[4,'MSW ≈ 144.33'],[5,'F ≈ 2.33'],[6,'F < 3.28: fail to reject H₀']]);
 var genAQ11=asgQ('Q11: two-step process (iterated E and Var)',
   'A two-step process: first Y ~ U(0.2, 0.6) is selected; then X | Y = y ~ Poisson(y). (a) Find E(X) using the law of iterated expectations. (b) Find Var(X) using the variance decomposition formula.',
-  [S('(a) Law of iterated expectations','Condition on Y. For a Poisson, the mean is its parameter, so E(X | Y) = Y.','E(X) = E[E(X | Y)] = E(Y) = (0.2 + 0.6)/2','E(X) = 0.4'),
-   S('(b) Variance decomposition','Var(X) = E[Var(X | Y)] + Var[E(X | Y)].','Var(X | Y) = Y (Poisson variance = parameter)\nE(X | Y) = Y'),
+  [S('(a) Law of iterated expectations','Condition on Y. For a Poisson, the mean is its parameter, so E(X | Y) = Y.','E(X) = E[E(X | Y)] = E(Y) = (0.2 + 0.6)/2','E(X) = 0.4','good','','$$E(X)=E\\big[E(X\\mid Y)\\big],\\quad X\\mid Y\\sim\\text{Poisson}(Y)\\Rightarrow E(X\\mid Y)=Y'),
+   S('(b) Variance decomposition','Var(X) = E[Var(X | Y)] + Var[E(X | Y)].','Var(X | Y) = Y (Poisson variance = parameter)\nE(X | Y) = Y','','good','','$$\\operatorname{Var}(X)=E[\\operatorname{Var}(X\\mid Y)]+\\operatorname{Var}(E[X\\mid Y])'),
    S('(b) First term','','E[Var(X | Y)] = E(Y) = 0.4'),
    S('(b) Second term','Var of a uniform is (b − a)²/12.','Var[E(X | Y)] = Var(Y) = (0.6 − 0.2)²/12 = 0.16/12 = 1/75'),
    S('(b) Add','','Var(X) = 0.4 + 1/75 = 31/75','Var(X) ≈ 0.4133')],
@@ -3519,7 +3520,7 @@ var MODULES=[
   {id:'joint',label:'Joint & Moments',week:'Wk 4\u20135',blurb:'Joint pmf tables, covariance, conditional expectation and variance, variance of sums, Markov and Chebyshev.',types:[
     {id:'ev',label:'Expectation & variance',gen:genEV},{id:'piecewiseE',label:'E[g(X)] piecewise',gen:genPiecewiseE},{id:'joint',label:'Joint pmf table',gen:genJoint},{id:'jpdf',label:'Joint pdf (integrals)',gen:genJpdf},{id:'iter',label:'Iterated E and Var',gen:genIter},{id:'varsum',label:'Variance of a sum',gen:genVarSum},{id:'cheb',label:'Markov & Chebyshev',gen:genCheb}]},
   {id:'poisson',label:'Poisson & Exponential',week:'Wk 6\u20137',blurb:'Splitting and independence in Poisson processes, waiting times, memorylessness and minimum lifetimes.',types:[
-    {id:'split',label:'Poisson splitting',gen:genSplit},{id:'indep',label:'Independent increments',gen:genIndep},{id:'nth',label:'n-th arrival (gamma)',gen:genNth},{id:'memoryless',label:'Memoryless',gen:genMemoryless},{id:'min',label:'Minimum of exponentials',gen:genMin}]},
+    {id:'split',label:'Poisson splitting',gen:genSplit},{id:'incr',label:'Independent increments',gen:genIncr},{id:'nth',label:'n-th arrival (gamma)',gen:genNth},{id:'memoryless',label:'Memoryless',gen:genMemoryless},{id:'min',label:'Minimum of exponentials',gen:genMin}]},
   {id:'normal',label:'Normal & CLT',week:'Wk 6, 8',blurb:'Normal probabilities, sample means, sums, and the normal approximation to discrete counts.',types:[
     {id:'z',label:'Normal probabilities',gen:genZ},{id:'xbar',label:'Sample mean',gen:genXbar},{id:'sum',label:'Sums (CLT)',gen:genSum},{id:'disc',label:'Normal approximation',gen:genDisc},{id:'cltdisc',label:'CLT: discrete pop',gen:genCLTDiscrete}]},
   {id:'sampling',label:'χ², t & S²',week:'Wk 7\u20138',blurb:'Sampling distributions of S² and of the standardized mean, with table-style bracketing.',types:[
@@ -3578,7 +3579,7 @@ MODULES.forEach(function(m){m.types.forEach(function(t){var v=VARIANTS[m.id+'/'+
    ['w4','4','Joint Distributions','Joint pmf tables, joint pdfs and double integrals, marginals, conditionals and independence, and expectation and variance.',['joint','jpdf','ev','piecewiseE']],
    ['w5','5','Moments & Covariance','Variance of a sum, iterated expectation and variance, and the Markov and Chebyshev inequalities.',['varsum','iter','cheb']],
    ['w6','6','Poisson & Normal','Splitting a Poisson stream and normal probabilities.',['split','z']],
-   ['w7','7','Exponential & Chi-square','Independent increments, the n-th arrival time, memorylessness, minimum of exponentials, chi-square and distance.',['indep','nth','memoryless','min','chisq','dist']],
+   ['w7','7','Exponential & Chi-square','Independent increments, the n-th arrival time, memorylessness, minimum of exponentials, chi-square and distance.',['incr','nth','memoryless','min','chisq','dist']],
    ['w8','8','Sampling & CLT','Sample means and sums, the normal approximation to the binomial and Poisson, the sample variance and the t statistic.',['xbar','sum','disc','s2','t','prederror','cltdisc']],
    ['w9','9','Estimation & Intervals','Method of moments, maximum likelihood, and confidence intervals for means, variances and sample size.',['mom','mle','orderstat','ciz','cit','civ','cin']],
    ['w10','10','Hypothesis Testing','Setting up tests, z and t tests with p-values, Type I and II error and power, and the link to confidence intervals.',['setup','tz','tt','power','dual']],
