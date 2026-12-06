@@ -1743,9 +1743,25 @@ function genMle(){
   } else if(kind==='normvar'){
     n=6;var mu=pick([10,20,50]);dat=[];for(var k=0;k<n;k++)dat.push(mu+rnd(-9,9));
     var ssq=sum(dat.map(function(v){return (v-mu)*(v-mu);})),lv=ssq/n;
+    var devs=dat.map(function(v){return (v-mu)*(v-mu);});
+    var devsSum=devs.join('+');
     var ll3=function(v){return -n/2*Math.log(v)-ssq/(2*v);};
     name='N('+mu+', σ²) with μ known';
-    steps=[S('Write down the pdf','For X ~ N(μ, σ²), write the density with σ² as the unknown parameter. μ is treated as a known constant.','$$f(x;\\,\\sigma^2) = \\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\dfrac{(x-\\mu)^2}{2\\sigma^2}}'),S('Form the likelihood','Observations are i.i.d., so multiply their pdfs: L(σ²) = Π f(xᵢ; σ²). Collect common factors.','$$L(\\sigma^2) = \\prod_{i=1}^{n} \\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x_i-\\mu)^2}{2\\sigma^2}} = (2\\pi\\sigma^2)^{-n/2}\\exp\\!\\left(-\\frac{\\sum(x_i-\\mu)^2}{2\\sigma^2}\\right)'),S('Log-likelihood','Take ln. Products become sums; this preserves the maximum and makes differentiation easier.','$$\\ell(\\sigma^2) = -\\frac{n}{2}\\ln(2\\pi) - \\frac{n}{2}\\ln(\\sigma^2) - \\frac{\\sum(x_i-\\mu)^2}{2\\sigma^2}'),S('Differentiate in σ² and set to zero','Let v = σ². Differentiate ℓ with respect to v and set equal to zero.','$$\\frac{d\\ell}{dv} = -\\frac{n}{2v} + \\frac{\\sum(x_i-\\mu)^2}{2v^2} = 0 \\quad\\Rightarrow\\quad \\hat{\\sigma}^2 = \\frac{\\sum(x_i-\\mu)^2}{n}'),S('Evaluate','Plug in the data.','$$\\hat{\\sigma}^2 = \\frac{'+ssq+'}{'+n+'}','σ̂² = '+fx(lv,4)),S('Check unbiasedness','Each term E[(Xᵢ−μ)²] = Var(Xᵢ) = σ² because μ is known. Sum n terms, divide by n.','$$E[\\hat{\\sigma}^2] = \\frac{1}{n}\\sum E[(X_i-\\mu)^2] = \\frac{1}{n}\\cdot n\\sigma^2 = \\sigma^2 \\quad\\checkmark\\text{ unbiased}')];
+    steps=[
+      S('Write down the pdf','For X ~ N(μ, σ²), write the density with σ² as the unknown parameter. μ is treated as a known constant.',
+        '$$f(x;\\,\\sigma^2) = \\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\dfrac{(x-\\mu)^2}{2\\sigma^2}}'),
+      S('Form the likelihood','Observations are i.i.d., so L(σ²) = Π f(xᵢ; σ²). Factor out repeated terms.',
+        '$$\\begin{aligned}L(\\sigma^2)&=\\prod_{i=1}^{n}\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x_i-\\mu)^2}{2\\sigma^2}}\\\\[6pt]&=\\left(\\frac{1}{\\sigma\\sqrt{2\\pi}}\\right)^{\\!n}\\exp\\!\\left(-\\frac{\\sum(x_i-\\mu)^2}{2\\sigma^2}\\right)\\\\[6pt]&=(2\\pi\\sigma^2)^{-n/2}\\exp\\!\\left(-\\frac{\\sum(x_i-\\mu)^2}{2\\sigma^2}\\right)\\end{aligned}'),
+      S('Log-likelihood','Take ln. The product becomes a sum; ln does not move the maximum.',
+        '$$\\begin{aligned}\\ell(\\sigma^2)&=\\ln L=\\sum_{i=1}^{n}\\ln f(x_i)\\\\[4pt]&=\\sum_{i=1}^{n}\\!\\left[-\\tfrac{1}{2}\\ln(2\\pi\\sigma^2)-\\frac{(x_i-\\mu)^2}{2\\sigma^2}\\right]\\\\[4pt]&=-\\frac{n}{2}\\ln(2\\pi)-\\frac{n}{2}\\ln(\\sigma^2)-\\frac{\\sum(x_i-\\mu)^2}{2\\sigma^2}\\end{aligned}'),
+      S('Differentiate in σ² and set to zero','Let v = σ². Differentiate ℓ w.r.t. v, set = 0, then solve.',
+        '$$\\begin{aligned}\\frac{d\\ell}{dv}&=-\\frac{n}{2v}+\\frac{\\sum(x_i-\\mu)^2}{2v^2}=0\\\\[6pt]\\Rightarrow\\quad &\\sum(x_i-\\mu)^2=n\\,v\\\\[4pt]\\Rightarrow\\quad &\\hat{\\sigma}^2=\\frac{\\sum(x_i-\\mu)^2}{n}\\end{aligned}'),
+      S('Evaluate','Sum the squared deviations from the known μ = '+mu+', then divide by n.',
+        '$$\\begin{aligned}\\sum(x_i-\\mu)^2&='+devsSum+'\\\\[2pt]&='+ssq+'\\\\[8pt]\\hat{\\sigma}^2&=\\dfrac{'+ssq+'}{'+n+'}\\end{aligned}',
+        'σ̂² = '+fx(lv,4)),
+      S('Check unbiasedness','Each E[(Xᵢ−μ)²] = Var(Xᵢ) = σ² because μ is treated as a constant.',
+        '$$\\begin{aligned}E[\\hat{\\sigma}^2]&=\\frac{1}{n}\\sum_{i=1}^{n}E[(X_i-\\mu)^2]\\\\[4pt]&=\\frac{1}{n}\\sum_{i=1}^{n}\\operatorname{Var}(X_i)\\\\[4pt]&=\\frac{1}{n}\\cdot n\\sigma^2=\\sigma^2\\quad\\checkmark\\text{ unbiased}\\end{aligned}')
+    ];
     cfg={x0:lv*0.3,x1:lv*2.6,rel:function(v){return Math.exp(ll3(v)-ll3(lv));},mle:lv,mleLabel:'σ̂² = '+fx(lv,2),ylab:'L(σ²) / L(σ̂²)',th:3,extra:[]};
     text='Let X₁, …, Xₙ be a sample from a N(μ, σ²) population. Determine the maximum likelihood estimator of σ² when μ is known. Is it an unbiased estimator?';
     pills=['μ known','find MLE of σ²','check unbiasedness'];
