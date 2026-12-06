@@ -888,9 +888,9 @@ function genZ(){
     text:who+' are normally distributed with mean '+mu+' and standard deviation '+sg+'. Find '+ev+'.',
     pills:['μ = '+mu,'σ = '+sg,kind==='between'?'a = '+nz(x1)+', b = '+nz(x2):'x = '+nz(x1)],
     steps:[
-      S('Identify the distribution','X ~ N(μ, σ²), so μ = '+mu+' and σ = '+sg+' (the second parameter is the variance, '+sg*sg+').'),
+      S('Identify the distribution','X ~ N(μ, σ²), so μ = '+mu+' and σ = '+sg+' (the second parameter is the variance, '+sg*sg+').','X ~ N(μ, σ²) = N('+mu+', '+(sg*sg)+')'),
       S('Standardize','Subtract the mean and divide by σ to get a standard normal Z.',kind==='between'?'z₁ = ('+nz(x1)+' − '+mu+')/'+sg+' = '+fx(k1,2)+'\nz₂ = ('+nz(x2)+' − '+mu+')/'+sg+' = '+fx(k2,2):'z = ('+nz(x1)+' − '+mu+')/'+sg+' = '+fx(k1,2)),
-      S('Shade the region','The event '+ev+' becomes '+zev+' on the standard normal curve.'),
+      S('Shade the region','The event '+ev+' becomes '+zev+' on the standard normal curve.',ev+'  ⇔  '+zev),
       S('Read the table','The table only lists Φ(z) for z ≥ 0, so use Φ(−z) = 1 − Φ(z) for negative values.',zp.f,ev+' = '+fx(zp.v,4))
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,normalCfg(mu,sg,lo,hi,marks,'μ',null,'P = '+fx(zp.v,4)));}
@@ -918,7 +918,7 @@ function genXbar(){
     steps:[
       S('Sampling distribution of the mean','For a normal population, X̄ ~ N(μ, σ²/n). The center stays at '+mu+' but the spread shrinks by √n.','SE = σ/√n = '+sg+'/√'+n+' = '+nz(rd(se,4))),
       S('Standardize with the standard error','Divide by SE, not by σ.',kind==='within'?'z = '+nz(d)+' / '+nz(rd(se,4))+' = '+fx(z,2):'z = ('+nz(c)+' − '+mu+') / '+nz(rd(se,4))+' = '+fx(z,2)),
-      S('Shade the region','The event '+ev+' becomes '+zev+'. The solid curve is narrower than the dashed single-value curve.'),
+      S('Shade the region','The event '+ev+' becomes '+zev+'. The solid curve is narrower than the dashed single-value curve.',ev+'  ⇔  '+zev),
       S('Read the table','',zp.f,ev+' = '+fx(zp.v,4)+(single?'\n(one value alone: '+fx(single.v,4)+', far less concentrated)':''))
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,normalCfg(mu,se,lo,hi,marks,'μ',{mu:mu,sg:sg},'P = '+fx(zp.v,4)));}
@@ -937,7 +937,7 @@ function genSum(){
     steps:[
       S('Mean and SD of the sum','Means add. For independent terms, variances add, so the SD grows like √n.','E(S) = nμ = '+n+'×'+mu+' = '+M+'\nSD(S) = σ√n = '+sg+'×√'+n+' = '+nz(rd(sd,4))),
       S('Apply the CLT','With n this large, S is approximately N('+M+', '+nz(rd(sd*sd,2))+'). Standardize.','z = ('+sv+' − '+M+') / '+nz(rd(sd,4))+' = '+fx(z,2)),
-      S('Shade the region','The event '+ev+' becomes '+(kind==='upper'?'P(Z > '+fx(z,2)+')':'P(Z < '+fx(z,2)+')')+'.'),
+      S('Shade the region','The event '+ev+' becomes '+(kind==='upper'?'P(Z > '+fx(z,2)+')':'P(Z < '+fx(z,2)+')')+'.',ev+'  ⇔  '+(kind==='upper'?'P(Z > '+fx(z,2)+')':'P(Z < '+fx(z,2)+')')),
       S('Read the table','',zp.f,ev+' ≈ '+fx(zp.v,4))
     ],
     draw:function(ctx,W,H,s,C){var lo=kind==='upper'?sv:-Infinity,hi=kind==='upper'?Infinity:sv;drawDensity(ctx,W,H,s,C,normalCfg(M,sd,lo,hi,[{x:sv,label:String(sv)}],'nμ',null,'P ≈ '+fx(zp.v,4)));}
@@ -1072,7 +1072,7 @@ function genMemoryless(){
     text:u[0]+' an exponential time with rate λ = '+l+' per '+(u[1]==='years'?'year':u[1].slice(0,-1))+' (mean '+nz(rd(1/l,4))+' '+u[1]+'). It has already lasted '+s0+' '+u[1]+'. Find the probability it lasts at least '+t0+' more '+u[1]+', and its expected remaining time.',
     pills:['λ = '+l,'s = '+s0,'t = '+t0],
     steps:[
-      S('Tail of an exponential','If X ~ Exp(λ) then P(X > x) = e^(−λx).'),
+      S('Tail of an exponential','The survival function of an exponential.','P(X > x) = e^(−λx)'),
       S('Write the conditional probability','We want P(X > s + t | X > s). Since {X > s + t} is inside {X > s}, the intersection is just {X > s + t}.','P(X > s+t | X > s) = P(X > s+t)/P(X > s) = e^(−λ(s+t)) / e^(−λs)'),
       S('Memoryless property','The s cancels. The past is forgotten, so the remaining life has the same distribution as a fresh one (the dashed curve).','= e^(−λt) = e^(−'+l+'×'+t0+')'),
       S('Answer','','P = '+fx(ans,4)+'\nE(X − s | X > s) = 1/λ = '+nz(rd(rem,4))+' '+u[1],'P = '+fx(ans,4)+',   remaining mean = '+nz(rd(rem,4))+' '+u[1])
@@ -1400,7 +1400,7 @@ function genJpdf(){
       S('Probability from the marginal','P(X < s) only involves X, so integrate f_X from 0 to s. That is the green area.','P(X < '+nz(s0)+') = ∫₀^'+nz(s0)+' c·x dx = c·'+nz(s0)+'²/2\n = ('+fx(c,4)+')('+N(s0*s0)+')/2','P = '+fx(Pst,4)),
       S('Conditional: slide along the dashed line','Given Y = '+nz(y0)+' we only look along the dashed line. The pdf there is constant, so X is spread evenly from '+nz(y0)+' to '+B+'.','f(x | Y = '+nz(y0)+') = f(x, '+nz(y0)+') / f_Y('+nz(y0)+') = c / (c·('+B+' − '+nz(y0)+')) = 1/'+N(B-y0)+'   for '+nz(y0)+' < x < '+B+'\nP(X < '+nz(s0)+' | Y = '+nz(y0)+') = ('+nz(s0)+' − '+nz(y0)+') × 1/'+N(B-y0),'P = '+fx(cond,4)),
       S('Expectation by conditioning: E(X) = E[E(X | Y)]','Step A: given Y = y, X is uniform on (y, '+B+'), so its average is the midpoint. Step B: average that over y using f_Y. The direct integral of x·f_X(x) gives the same answer.','Step A:  E(X | Y = y) = (y + '+B+')/2\nStep B:  E(X) = ∫₀^'+B+' ((y + '+B+')/2)·c('+B+' − y) dy = (1/'+N(B*B/2)+')·... = 2·'+B+'/3\nCheck:  ∫₀^'+B+' x·(c·x) dx = c·'+B+'³/3 = 2·'+B+'/3','E(X) = '+fx(EX,4)),
-      S('Independence','Independent variables need a rectangular support. Here f = 0 when y > x, yet f_X(x)·f_Y(y) > 0 there, so the product rule fails.','','Not independent','bad')
+      S('Independence','Independent variables need a rectangular support. Here f = 0 when y > x, yet f_X(x)·f_Y(y) > 0 there, so the product rule fails.','Independent ⇔ f(x, y) = f_X(x)·f_Y(y) for all (x, y)','Not independent','bad')
     ];
     res=['','c = '+fx(c,4),'sky curves: marginals f_X (top), f_Y (right)','P(X < '+nz(s0)+') = '+fx(Pst,4),'P(X < '+nz(s0)+' | Y = '+nz(y0)+') = '+fx(cond,4),'E(X) = '+fx(EX,4),'not independent'];
   } else {
@@ -1603,7 +1603,7 @@ function genS2(){
     steps:[
       S('Pivot to a chi-square','For a normal sample, (n − 1)S²/σ² ~ χ² with n − 1 degrees of freedom.','(n−1)S²/σ² ~ χ²_'+df),
       S('Convert the event','Multiply both sides of the inequality by (n − 1)/σ².','S² '+(kind==='upper'?'>':'<')+' '+c+'  ⇔  χ² '+(kind==='upper'?'>':'<')+' '+df+'×'+c+'/'+(sg*sg)+' = '+nz(stat)),
-      S('Mark it on the curve','The chi-square is skewed right, so the upper tail is long and the left tail is short.'),
+      S('Mark it on the curve','The chi-square is skewed right, so the upper tail is long and the left tail is short.','(n − 1)S²/σ² ~ χ²_'+df),
       S('Evaluate','A chi-square table lists upper-tail points, so by table the probability is '+brk+'. A calculator gives the exact value.','P(χ²_'+df+(kind==='upper'?' > ':' < ')+nz(stat)+') = '+fx(p,4),ev+' = '+fx(p,4))
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,chiCfg(df,lo,hi,[stat],'P = '+fx(p,4),Math.max(chi2q(0.9985,df),stat*1.3)));}
@@ -1615,7 +1615,7 @@ function genChisq(){
     var cdf=chi2cdf(x,k),p=kind==='le'?cdf:1-cdf;
     return {story:'Take '+k+' independent bell-curve numbers, square each, and add them up. That total follows a χ² (chi-square) curve with '+k+' degrees of freedom (here, just how many squares you added). How likely is the total to be '+(kind==='le'?'at most':'above')+' '+nz(x)+'?',
     text:'X ~ χ² with '+k+' degrees of freedom. Find P(X '+(kind==='le'?'≤':'>')+' '+nz(x)+').',pills:['df = '+k,'mean '+k,'variance '+2*k],
-      steps:[S('Know the shape','A chi-square with k df has mean k and variance 2k, and is skewed right.','mean = '+k+',  variance = '+2*k+'  (SD = '+nz(rd(Math.sqrt(2*k),3))+')'),S('Locate x','x = '+nz(x)+' sits '+(x>k?'above':'below')+' the mean '+k+'.'),S('Evaluate','Table lookups give upper-tail areas; use 1 minus for a lower-tail question.','P(X '+(kind==='le'?'≤':'>')+' '+nz(x)+') = '+(kind==='le'?'1 − P(X > '+nz(x)+')':'P(X > '+nz(x)+')')+' = '+fx(p,4),'P = '+fx(p,4))],
+      steps:[S('Know the shape','A chi-square with k df has mean k and variance 2k, and is skewed right.','mean = '+k+',  variance = '+2*k+'  (SD = '+nz(rd(Math.sqrt(2*k),3))+')'),S('Locate x','x = '+nz(x)+' sits '+(x>k?'above':'below')+' the mean '+k+'.',nz(x)+(x>k?' > ':' < ')+'E(X) = k = '+k),S('Evaluate','Table lookups give upper-tail areas; use 1 minus for a lower-tail question.','P(X '+(kind==='le'?'≤':'>')+' '+nz(x)+') = '+(kind==='le'?'1 − P(X > '+nz(x)+')':'P(X > '+nz(x)+')')+' = '+fx(p,4),'P = '+fx(p,4))],
       draw:function(ctx,W,H,s,C){var c=chiCfg(k,kind==='le'?0:x,kind==='le'?x:1e9,[x],'P = '+fx(p,4),Math.max(chi2q(0.9985,k),x*1.3));c.shades[0].from=2;c.label.from=3;drawDensity(ctx,W,H,s,C,c);}};
   }
   var a=pick([2,3,4,5]),b=pick([3,4,6,8]),df=a+b,x=Math.round(df+pick([0,1,2])*Math.sqrt(2*df)),p=1-chi2cdf(x,df);
@@ -1664,7 +1664,7 @@ function genT(){
     steps:[
       S('Why t, not z','σ is replaced by s, which adds extra randomness. The standardized mean then follows a t distribution with n − 1 df, which has heavier tails than the normal (dashed).','T = (X̄ − μ₀)/(S/√n) ~ t_'+df),
       S('Compute the statistic','','t = ('+nz(xbar)+' − '+mu0+') / ('+s0+'/√'+n+') = '+nz(rd(xbar-mu0,4))+' / '+nz(rd(se,4)),'t = '+fx(t,3)),
-      S('Shade the tail(s)',tail==='two'?'Two-sided: count both tails beyond |t|.':'One-sided: count the tail in the direction of the alternative.'),
+      S('Shade the tail(s)',tail==='two'?'Two-sided: count both tails beyond |t|.':'One-sided: count the tail in the direction of the alternative.',tail==='two'?'p = 2·P(T > |t|)':tail==='upper'?'p = P(T > t)':'p = P(T < t)'),
       S('Evaluate','A t-table gives only critical values, so by table the tail probability is '+brk+'. A calculator gives the exact p-value.',ev+' = '+fx(p,4),'p-value = '+fx(p,4))
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,tCfg(df,t,tail,'p = '+fx(p,4),{mark:2,shade:3,label:4}));}
@@ -1693,16 +1693,16 @@ function genMom(){
   var sx=nz(rd(xb,4)),sm=nz(rd(m2,4));
   var cfg,steps,name;
   if(kind==='exp'){var l=1/xb;name='Exponential(λ)';
-    steps=[S('Population moment','For Exp(λ) the first moment is E(X) = 1/λ.'),S('Match to the sample','Set the population moment equal to the sample moment x̄.','1/λ = '+sx),S('Solve','','λ̂ = 1/x̄ = 1/'+sx,'λ̂ = '+fx(l,4))];
+    steps=[S('Population moment','The first population moment of an exponential.','E(X) = 1/λ'),S('Match to the sample','Set the population moment equal to the sample moment x̄.','1/λ = '+sx),S('Solve','','λ̂ = 1/x̄ = 1/'+sx,'λ̂ = '+fx(l,4))];
     cfg={f:function(x){return l*Math.exp(-l*x);},fitLabel:'Exp(λ̂ = '+fx(l,4)+')',ymax:l,pmf:false};}
   else if(kind==='poisson'){var lp=xb;name='Poisson(λ)';
-    steps=[S('Population moment','For Poisson(λ), E(X) = λ.'),S('Match to the sample','','λ = x̄ = '+sx),S('Solve','The estimate is just the sample mean.','','λ̂ = '+fx(lp,4))];
+    steps=[S('Population moment','The first population moment of a Poisson.','E(X) = λ'),S('Match to the sample','','λ = x̄ = '+sx),S('Solve','The estimate is just the sample mean.','λ̂ = x̄','λ̂ = '+fx(lp,4))];
     cfg={f:function(x){return ppmf(x,lp);},fitLabel:'Poisson(\u03BB\u0302 = '+fx(lp,2)+')',ymax:ppmf(Math.floor(lp),lp)*1.1,pmf:true};}
   else if(kind==='gamma'){var lg=xb/v2,ag=xb*lg;name='Gamma(α, λ)';
-    steps=[S('Two parameters need two moments','For Gamma(α, λ) with rate λ: E(X) = α/λ and Var(X) = α/λ².'),S('Sample moments','Second sample moment m₂ = (1/n)Σxᵢ², and the sample variance version is m₂ − x̄².','x̄ = '+sx+'\nm₂ = '+sm+'\nm₂ − x̄² = '+nz(rd(v2,4))),S('Divide the two equations','Mean over variance cancels α.','λ̂ = x̄/(m₂ − x̄²) = '+sx+'/'+nz(rd(v2,4))+' = '+fx(lg,4)),S('Back-substitute','','α̂ = x̄·λ̂ = '+sx+' × '+fx(lg,4),'(α̂, λ̂) = ('+fx(ag,3)+', '+fx(lg,3)+')')];
+    steps=[S('Two parameters need two moments','Match the population moments to the sample moments. For Gamma(α, λ) with rate λ:','E(X) = α/λ,    Var(X) = α/λ²'),S('Sample moments','Second sample moment m₂ = (1/n)Σxᵢ², and the sample variance version is m₂ − x̄².','x̄ = '+sx+'\nm₂ = '+sm+'\nm₂ − x̄² = '+nz(rd(v2,4))),S('Divide the two equations','Mean over variance cancels α.','λ̂ = x̄/(m₂ − x̄²) = '+sx+'/'+nz(rd(v2,4))+' = '+fx(lg,4)),S('Back-substitute','','α̂ = x̄·λ̂ = '+sx+' × '+fx(lg,4),'(α̂, λ̂) = ('+fx(ag,3)+', '+fx(lg,3)+')')];
     cfg={f:function(x){return gampdf(x,ag,lg);},fitLabel:'Gamma('+fx(ag,2)+', '+fx(lg,2)+')',ymax:gampdf(Math.max(0.01,(ag-1)/lg),ag,lg)||1,pmf:false};}
   else{name='Normal(μ, σ²)';var sg=Math.sqrt(v2);
-    steps=[S('Two parameters need two moments','E(X) = μ and E(X²) = σ² + μ².'),S('Match both','','μ̂ = x̄ = '+sx+'\nm₂ = '+sm),S('Solve for the variance','σ² = E(X²) − μ², using the sample versions (note the divisor n, not n − 1).','σ̂² = m₂ − x̄² = '+sm+' − '+nz(rd(xb*xb,4)),'μ̂ = '+fx(xb,3)+',  σ̂² = '+fx(v2,3))];
+    steps=[S('Two parameters need two moments','Match the population moments to the sample moments.','E(X) = μ,    E(X²) = σ² + μ²'),S('Match both','','μ̂ = x̄ = '+sx+'\nm₂ = '+sm),S('Solve for the variance','σ² = E(X²) − μ², using the sample versions (note the divisor n, not n − 1).','σ̂² = m₂ − x̄² = '+sm+' − '+nz(rd(xb*xb,4)),'μ̂ = '+fx(xb,3)+',  σ̂² = '+fx(v2,3))];
     cfg={f:function(x){return normPDF(x,xb,sg);},fitLabel:'N('+fx(xb,2)+', '+fx(v2,2)+')',ymax:normPDF(xb,xb,sg),pmf:false};}
   var x0=0,x1=Math.max(30,Math.max.apply(null,dat)+8);
   return {
@@ -1773,7 +1773,7 @@ function genMle(){
   } else {
     n=5;dat=[];for(var w=0;w<n;w++)dat.push(rd(rnd(20,60)/10,1));var mn=Math.min.apply(null,dat);
     name='shifted exponential, f(x) = e^(−(x−θ)) for x ≥ θ';
-    steps=[S('Likelihood','Every observation must be ≥ θ, otherwise its density is 0.','L(θ) = e^(−Σ(xᵢ−θ)) = e^(nθ − Σxᵢ)  if θ ≤ min(xᵢ), else 0'),S('Look at the shape','e^(nθ) grows as θ grows, so L is increasing up to the largest allowed value.'),S('Maximize by inspection','The derivative never equals zero, so the maximum sits at the boundary θ = min(xᵢ).','','θ̂ = min(xᵢ) = '+nz(mn))];
+    steps=[S('Likelihood','Every observation must be ≥ θ, otherwise its density is 0.','L(θ) = e^(−Σ(xᵢ−θ)) = e^(nθ − Σxᵢ)  if θ ≤ min(xᵢ), else 0'),S('Look at the shape','e^(nθ) grows as θ grows, so L is increasing up to the largest allowed value.','dL/dθ = n·e^(nθ − Σxᵢ) > 0'),S('Maximize by inspection','The derivative never equals zero, so the maximum sits at the boundary θ = min(xᵢ).','θ̂ = min(x₁, …, xₙ)','θ̂ = min(xᵢ) = '+nz(mn))];
     cfg={x0:mn-3/n-0.3,x1:mn+0.6,rel:function(t){return t>mn?0:Math.exp(n*(t-mn));},dom:[mn-3/n-0.3,mn],mle:mn,mleLabel:'θ̂ = '+nz(mn),ylab:'L(θ) / L(min)',th:2,extra:[]};
   }
   return {
@@ -1796,15 +1796,15 @@ function genOrderStat(){
     S('CDF via complement','P(Y > y) = P(all Xᵢ > y) by independence. For U[0,θ]: P(X > y) = 1 − y/θ.','P(Y > y) = (1 − y/θ)ⁿ   ⇒   F_Y(y) = 1 − (1 − y/θ)ⁿ'),
     S('Differentiate for the pdf','f_Y(y) = F_Y′(y). Chain rule on (1 − y/θ)ⁿ.','f_Y(y) = n/θ · (1 − y/θ)^(n−1),    0 ≤ y ≤ θ'),
     S('E(Y) via Beta integral','Substitute u = y/θ. E(Y) = nθ ∫₀¹ u(1−u)^(n−1) du = nθ·B(2,n).','B(2,n) = 1/(n(n+1))','E(Y) = θ/(n+1)'),
-    S('E(Y²)','nθ² ∫₀¹ u²(1−u)^(n−1) du = nθ²·B(3,n) = 2θ²/((n+1)(n+2))'),
-    S('Var(Y)','Var = E(Y²) − [E(Y)]² = 2θ²/((n+1)(n+2)) − θ²/(n+1)² = nθ²/((n+1)²(n+2))','',Vfrac)
+    S('E(Y²)','Same substitution u = y/θ, now with u².','E(Y²) = nθ² ∫₀¹ u²(1−u)^(n−1) du = nθ²·B(3,n) = 2θ²/((n+1)(n+2))'),
+    S('Var(Y)','Subtract the square of the mean.','Var(Y) = E(Y²) − [E(Y)]² = 2θ²/((n+1)(n+2)) − θ²/(n+1)² = nθ²/((n+1)²(n+2))',Vfrac)
   ];
   var stepsMax=[
     S('CDF directly','P(Y ≤ y) = P(all Xᵢ ≤ y) by independence. P(X ≤ y) = y/θ.','F_Y(y) = (y/θ)ⁿ'),
     S('Differentiate for the pdf','f_Y(y) = F_Y′(y).','f_Y(y) = n/θ · (y/θ)^(n−1),    0 ≤ y ≤ θ'),
-    S('E(Y)','Substitute u = y/θ. E(Y) = nθ ∫₀¹ u^n du = nθ/(n+1).','',EY_frac),
-    S('E(Y²)','nθ² ∫₀¹ u^(n+1) du = nθ²/(n+2)'),
-    S('Var(Y)','Var = nθ²/(n+2) − n²θ²/(n+1)² = nθ²/((n+1)²(n+2))','',Vfrac)
+    S('E(Y)','Substitute u = y/θ.','E(Y) = nθ ∫₀¹ u^n du = nθ/(n+1)',EY_frac),
+    S('E(Y²)','Same substitution, now with u².','E(Y²) = nθ² ∫₀¹ u^(n+1) du = nθ²/(n+2)'),
+    S('Var(Y)','Subtract the square of the mean.','Var(Y) = E(Y²) − [E(Y)]² = nθ²/(n+2) − n²θ²/(n+1)² = nθ²/((n+1)²(n+2))',Vfrac)
   ];
   var steps=stat==='min'?stepsMin:stepsMax;
   var th=pick([4,5,6,8,10]);
@@ -1832,9 +1832,9 @@ function genPredErr(){
     pills:['N(μ, 1)','n = '+n,'prediction error'],
     steps:[
       S('Distribution of X̅_'+n,'X̅_'+n+' = mean of '+n+' i.i.d. N(μ,1). Scaling a normal sum:','X̅_'+n+' ~ N(μ, 1/'+n+')'),
-      S('Independence','X_'+(n+1)+' is a new draw, independent of X₁,…,X_'+n+', hence independent of X̅_'+n+'.'),
+      S('Independence','X_'+(n+1)+' is a new draw, independent of X₁,…,X_'+n+', hence independent of X̅_'+n+'.','Independent ⇒ Var(U − V) = Var(U) + Var(V)'),
       S('Distribution of the difference','Var(X_'+(n+1)+' − X̅_'+n+') = 1 + 1/'+n+' = '+(n+1)+'/'+n+'. Mean = μ − μ = 0.','X_'+(n+1)+' − X̅_'+n+' ~ N(0, '+(n+1)+'/'+n+')'),
-      S('E[(X_'+(n+1)+' − X̅_'+n+')²]','For any W, E(W²) = Var(W) + [E(W)]². Here E(W) = 0 so E(W²) = Var(W).','',(n+1)+'/'+n+' = '+fx((n+1)/n,4))
+      S('E[(X_'+(n+1)+' − X̅_'+n+')²]','For any W, E(W²) = Var(W) + [E(W)]². Here E(W) = 0 so E(W²) = Var(W).','E(W²) = Var(W) + [E(W)]² = '+(n+1)+'/'+n+' + 0²',(n+1)+'/'+n+' = '+fx((n+1)/n,4))
     ],
     draw:function(ctx,W,H,s,C){
       var lim=4*sd;
@@ -1883,7 +1883,7 @@ function genSumUnif(){
     text:'Let X₁ and X₂ be independent U[0,1]. Find the CDF and pdf of X = X₁ + X₂.',
     pills:['X₁, X₂ ~ U[0,1]','X = X₁ + X₂','convolution'],
     steps:[
-      S('Set up the CDF','P(X ≤ x) = P(X₁ + X₂ ≤ x). The pair (X₁, X₂) is uniform on the unit square. The event is the area of the square below the line X₁ + X₂ = x.'),
+      S('Set up the CDF','P(X ≤ x) = P(X₁ + X₂ ≤ x). The pair (X₁, X₂) is uniform on the unit square. The event is the area of the square below the line X₁ + X₂ = x.','F_X(x) = P(X₁ + X₂ ≤ x) = area{(x₁, x₂) in [0,1]² : x₁ + x₂ ≤ x}'),
       S('CDF for 0 ≤ x ≤ 1','The region X₁ + X₂ ≤ x is a triangle with legs of length x.','Area = x²/2','F_X(x) = x²/2'),
       S('CDF for 1 < x ≤ 2','Use the complement: X₁ + X₂ > x is a triangle with legs 2 − x.','Area of complement = (2−x)²/2','F_X(x) = 1 − (2−x)²/2'),
       S('Differentiate for the pdf','f_X(x) = F_X′(x). This is a Triangular(0,1,2) distribution with peak at x = 1.','f_X(x) = x     for 0 ≤ x ≤ 1\nf_X(x) = 2−x  for 1 < x ≤ 2','E(X) = 1,  Var(X) = 1/6')
@@ -2002,7 +2002,7 @@ function genCIt(){
       S('σ unknown means t','Replacing σ with s gives a t pivot with n − 1 degrees of freedom.','x̄ ± t_('+(side==='two'?'α/2':'α')+', n−1) · s/√n'),
       S('Critical value',side==='two'?'Two-sided: put α/2 = '+nz(rd(al/2,4))+' in each tail.':'One-sided: put all of α = '+nz(rd(al,4))+' in one tail.','t_('+nz(rd(a,4))+', '+df+') = '+fx(tc,3)),
       S('Margin of error','','SE = '+s0+'/√'+n+' = '+nz(rd(se,4))+'\nME = '+fx(tc,3)+' × '+nz(rd(se,4))+' = '+fx(me,3)),
-      S('Build the '+(side==='two'?'interval':'bound'),side==='lower'?'A lower bound only subtracts.':side==='upper'?'An upper bound only adds.':'Subtract and add.','',iv)
+      S('Build the '+(side==='two'?'interval':'bound'),side==='lower'?'A lower bound only subtracts.':side==='upper'?'An upper bound only adds.':'Subtract and add.',side==='lower'?'x̄ − t·s/√n':side==='upper'?'x̄ + t·s/√n':'x̄ ± t·s/√n',iv)
     ],
     draw:function(ctx,W,H,s,C){drawCI(ctx,W,H,s,C,{pf:f,x0:-lim,x1:lim,ymax:f(0),ticks:niceTicks(-lim,lim,8),shades:shades,crit:crit,mid:pc,pivot:'T ~ t_'+df,pe:xb,peLabel:'x̄ = '+nz(xb),me:me,L:L,U:U});}
   };
@@ -2178,8 +2178,8 @@ function genDuality(){
       pills:[pc+' CI','α = '+al,'('+fx(L,2)+', '+fx(U,2)+')'],
       steps:[
         S('Test and interval are the same information','A two-sided test at level α rejects H₀: μ = μ₀ exactly when μ₀ falls outside the (1 − α) confidence interval.','CI level '+pc+'  ↔  α = '+al,'','good','What H₀ and H₁ mean\nH₀ (null) = the claimed average you test (here '+nz(a)+' or '+nz(b)+').\nH₁ (alternative) = the true average is different from that claim (two-sided).\nThe interval is ('+fx(L,2)+', '+fx(U,2)+'), and α = '+al+'.'),
-        S('Check '+nz(a),nz(a)+(inA?' lies inside':' lies outside')+' ('+fx(L,2)+', '+fx(U,2)+').','',inA?'Fail to reject H₀: μ = '+nz(a):'Reject H₀: μ = '+nz(a),inA?'warn':'bad'),
-        S('Check '+nz(b),nz(b)+(inB?' lies inside':' lies outside')+' ('+fx(L,2)+', '+fx(U,2)+').','',inB?'Fail to reject H₀: μ = '+nz(b):'Reject H₀: μ = '+nz(b),inB?'warn':'bad')
+        S('Check '+nz(a),nz(a)+(inA?' lies inside':' lies outside')+' ('+fx(L,2)+', '+fx(U,2)+').','Reject H₀: μ = μ₀  ⇔  μ₀ is outside ('+fx(L,2)+', '+fx(U,2)+')',inA?'Fail to reject H₀: μ = '+nz(a):'Reject H₀: μ = '+nz(a),inA?'warn':'bad'),
+        S('Check '+nz(b),nz(b)+(inB?' lies inside':' lies outside')+' ('+fx(L,2)+', '+fx(U,2)+').','Reject H₀: μ = μ₀  ⇔  μ₀ is outside ('+fx(L,2)+', '+fx(U,2)+')',inB?'Fail to reject H₀: μ = '+nz(b):'Reject H₀: μ = '+nz(b),inB?'warn':'bad')
       ],
       draw:function(ctx,W,H,s,C){
         var lo=Math.min(L,a,b)-3,hi=Math.max(U,a,b)+3,P=plot(W,H,{x0:lo,x1:hi,y1:1,b:60,t:30}),y=H/2;
@@ -2231,7 +2231,7 @@ function genSetup(){
       S('Translate the claim into hypotheses','H₀ is the "nothing special" statement with an equals sign. H₁ is what the evidence would have to support.','H₀: '+sc.H0+'\nH₁: '+sc.Ha,'','good','What H₀ and H₁ mean\nH₀ (null) = the “nothing special” claim, always with an equals sign: '+sc.H0+'.\nH₁ (alternative) = what you suspect, and what the data would have to support: '+sc.Ha+'.'),
       S('Choose the statistic',known?'σ is known, so the standardized mean is exactly standard normal.':'σ is unknown and estimated by s, so the statistic follows t with n − 1 = '+df+' df.',known?'Z = (X̄ − μ₀)/(σ/√n)':'T = (X̄ − μ₀)/(S/√n)','','good','Formula used: '+(known?'z':'t')+' statistic\nX̄ = sample average\nμ₀ = value in H₀\n'+(known?'σ = known SD of one item':'S = SD estimated from the sample')+'\nn = '+n+' (items tested)'+(known?'':'\ndf = n − 1 = '+df)),
       S('Pick the tail','Because '+sc.why+'.',sc.tail==='two'?'two-sided: reject if |'+piv.toUpperCase()+'| > '+fx(cr,3):sc.tail==='upper'?'upper-tail: reject if '+piv.toUpperCase()+' > '+fx(cr,3):'lower-tail: reject if '+piv.toUpperCase()+' < −'+fx(cr,3),'','good','Where the cutoff comes from\nα = 0.05'+(sc.tail==='two'?' is split over two tails, 0.025 each':' goes all in one tail')+'\n'+(known?'z':'t')+'* = '+fx(cr,3)+' ('+(known?'z':'t')+'-table value for that tail area'+(known?'':' and '+df+' df')+')\nH₁ is '+sc.Ha+', so '+(sc.tail==='two'?'both tails count':sc.tail==='upper'?'the right tail counts':'the left tail counts')),
-      S('Remember what the decision means','Rejecting H₀ says the data are unlikely if H₀ were true. Failing to reject does not prove H₀, it only means the evidence was not strong enough.','',sc.tail==='two'?'Both tails, α/2 = 0.025 each':'One tail, α = 0.05 all on the '+(sc.tail==='upper'?'right':'left'),'warn')
+      S('Remember what the decision means','Rejecting H₀ says the data are unlikely if H₀ were true. Failing to reject does not prove H₀, it only means the evidence was not strong enough.','Reject H₀ if the statistic is in the rejection region (equivalently p ≤ α); otherwise fail to reject',sc.tail==='two'?'Both tails, α/2 = 0.025 each':'One tail, α = 0.05 all on the '+(sc.tail==='upper'?'right':'left'),'warn')
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,{x0:-lim,x1:lim,ymax:f(0),ticks:niceTicks(-lim,lim,8),curves:[{f:f,color:'accent',lw:2.6,from:0}],shades:sh,vlines:[{x:0,label:'H₀',color:'ink3',from:0,dash:[2,3]}],label:{text:'rejection region',color:'bad',from:3},title:(known?'standard normal':'t with '+df+' df')+' under H₀'});}
   };
@@ -3435,7 +3435,7 @@ var genAQ4=asgQ('Q4: Xylosian eyes (CLT)',
    S('(b) Sampling distribution of X̄','Central Limit Theorem: for n = 100 (≥ 30) the average is approximately normal even though X is not.','E(X̄) = μ = 2.1\nSE = σ/√n = 0.7/√100 = 0.07','X̄ ≈ N(2.1, 0.07²), valid by the CLT (n = 100 is large)'),
    S('(c) Standardize','z = (x̄ − μ)/SE.','z = (2.24 − 2.1)/0.07 = 0.14/0.07 = 2'),
    S('(c) Read the table','P(X̄ > 2.24) = P(Z > 2) = 1 − Φ(2).','1 − 0.9772','P ≈ 0.0228'),
-   S('(d) n = 5','The population is discrete and lopsided, not normal. With n = 5 the CLT has not kicked in, so X̄ is not close enough to normal and the z-table answer cannot be trusted.','','No: n = 5 is too small for the normal approximation.','warn')],
+   S('(d) n = 5','The population is discrete and lopsided, not normal. With n = 5 the CLT has not kicked in, so X̄ is not close enough to normal and the z-table answer cannot be trusted.','CLT: X̄ ≈ N(μ, σ²/n) only when n is large (rule of thumb n ≥ 30)','No: n = 5 is too small for the normal approximation.','warn')],
   [[1,'μ = 2.1'],[2,'σ = 0.7'],[3,'X̄ ≈ N(2.1, 0.07²)'],[5,'P(X̄ > 2.24) ≈ 0.0228'],[6,'n = 5: CLT not reliable','warn']]);
 var genAQ5=asgQ('Q5: wait times (Markov, Chebyshev)',
   'Customer service wait times. The daily average wait time is μ = 8 min, σ = 3 min (X ≥ 0). (a) Find an upper bound for P(X ≥ 16). (b) Find an upper bound for P(|X − 8| ≥ 6). (c) Suppose X ~ Exponential with mean 8. Calculate the exact probability P(X ≥ 16). Comment on how the exact probability compares to the Markov bound in (a).',
@@ -3474,7 +3474,7 @@ var genAQ9=asgQ('Q9: battery lifetime (t test)',
    S('Sample variance','Use the shortcut with the sums given.','$$s^2=\\frac{\\sum x_i^2-n\\bar x^2}{n-1}=\\frac{1{,}653{,}400-5(572)^2}{4}=\\frac{17{,}480}{4}=4370','s = √4370 ≈ 66.11'),
    S('Test statistic','','$$t=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}=\\frac{572-520}{66.11/\\sqrt5}=\\frac{52}{29.56}','t ≈ 1.759'),
    S('Critical value','One-sided, α = 0.10, df = n − 1 = 4. Reject H₀ if t > t_(0.10, 4).','t_(0.10, 4) = 1.533'),
-   S('Decision','1.759 > 1.533, so t falls in the rejection region. (p-value is between 0.05 and 0.10.)','','Reject H₀: at α = 10% the data support the claim that mean lifetime exceeds 520 hours.')],
+   S('Decision','1.759 > 1.533, so t falls in the rejection region. (p-value is between 0.05 and 0.10.)','Reject H₀ if t > t_(0.10, 4) = 1.533   →   1.759 > 1.533','Reject H₀: at α = 10% the data support the claim that mean lifetime exceeds 520 hours.')],
   [[2,'x̄ = 572'],[3,'s ≈ 66.11'],[4,'t ≈ 1.759'],[5,'critical value 1.533'],[6,'Reject H₀: supports the claim']]);
 var genAQ10=asgQ('Q10: three steroids (ANOVA)',
   'An ER physician tested three inhaled steroids (A, B, C) on 12 patients each to clear a mild asthmatic attack. Steroid A: X̄ = 32, S² = 145. Steroid B: X̄ = 40, S² = 138. Steroid C: X̄ = 30, S² = 150. Test the hypothesis that the mean time to clear is the same for all three steroids. Use α = 5%.',
@@ -3483,7 +3483,7 @@ var genAQ10=asgQ('Q10: three steroids (ANOVA)',
    S('Between-group (treatment)','SSB = Σ nᵢ(x̄ᵢ − x̄̄)², df = k − 1 = 2.','SSB = 12[(−2)² + 6² + (−4)²] = 12(56) = 672\nMSB = 672/2','MSB = 336'),
    S('Within-group (error)','SSW = Σ (nᵢ − 1)Sᵢ², df = N − k = 33.','SSW = 11(145 + 138 + 150) = 11(433) = 4763\nMSW = 4763/33','MSW ≈ 144.33'),
    S('F statistic','','F = MSB/MSW = 336/144.33','F ≈ 2.33'),
-   S('Critical value and decision','F_(0.05) with df (2, 33) is about 3.28 (table: 3.32 at df 2,30). 2.33 < 3.28, so F is not in the rejection region. The p-value is about 0.11.','','Fail to reject H₀: no significant difference between the three steroids at α = 5%.')],
+   S('Critical value and decision','F_(0.05) with df (2, 33) is about 3.28 (table: 3.32 at df 2,30). 2.33 < 3.28, so F is not in the rejection region. The p-value is about 0.11.','Reject H₀ if F > F_(0.05; 2, 33) ≈ 3.28   →   2.33 < 3.28','Fail to reject H₀: no significant difference between the three steroids at α = 5%.')],
   [[2,'x̄̄ = 34'],[3,'MSB = 336'],[4,'MSW ≈ 144.33'],[5,'F ≈ 2.33'],[6,'F < 3.28: fail to reject H₀']]);
 var genAQ11=asgQ('Q11: two-step process (iterated E and Var)',
   'A two-step process: first Y ~ U(0.2, 0.6) is selected; then X | Y = y ~ Poisson(y). (a) Find E(X) using the law of iterated expectations. (b) Find Var(X) using the variance decomposition formula.',
@@ -3499,7 +3499,7 @@ var genAQ12=asgQ('Q12: Type I and Type II errors',
    S('(a) Type I error','By construction it is the significance level.','α = P(reject H₀ | μ = 50)','α = 0.05'),
    S('(a) Type II error','Fail to reject means X̄ lands inside (48.04, 51.96) while the true mean is 54, so X̄ ~ N(54, 1).','β = Φ(51.96 − 54) − Φ(48.04 − 54) = Φ(−2.04) − Φ(−5.96)','β ≈ 0.0207'),
    S('(b) Setup','σ unknown, so use the t cutoff with df = 35: t_(0.025, 35) = 2.030. Take s = 6, so SE = 1.','Reject if X̄ < 47.97 or X̄ > 52.03'),
-   S('(b) Type I error','The t cutoff is chosen to keep the level at 5%.','','α = 0.05'),
+   S('(b) Type I error','The t cutoff is chosen to keep the level at 5%.','α = P(|T| > t_(0.025, 35)) = 0.05','α = 0.05'),
    S('(b) Type II error','Under μ = 54 the statistic is shifted by (54 − 50)/1 = 4. Fail to reject needs T < 2.030, so shift the cutoff by −4. (The exact value uses a noncentral t; this shift is the standard hand approximation.)','β ≈ P(t_35 < 2.030 − 4) = P(t_35 < −1.97)','β ≈ 0.028 (a bit larger than in (a), since t has heavier tails)')],
   [[2,'(a) α = 0.05'],[3,'(a) β ≈ 0.0207'],[5,'(b) α = 0.05'],[6,'(b) β ≈ 0.028']]);
 
