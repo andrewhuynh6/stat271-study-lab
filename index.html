@@ -539,7 +539,7 @@ body.sheet-open{overflow:hidden}
 <section class="tutor" id="tutor" hidden role="dialog" aria-label="Tutor chat">
   <div class="tt-head"><b>Tutor</b><button type="button" id="ttNew">New chat</button><button type="button" id="ttGear" aria-label="Settings">&#9881;</button><button type="button" id="ttClose" aria-label="Close">&#10005;</button></div>
   <div class="tt-set" id="ttSet" hidden>
-    <p>To chat, paste your own Claude API key. Each answer costs a fraction of a cent.</p>
+    <p>To chat, paste your own Claude API key. It is pay-as-you-go: roughly 0.1 cent per answer on Haiku, 1 cent on Sonnet, 2 to 3 cents on Opus.</p>
     <label>Claude API key<input id="ttKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></label>
     <label>Model<select id="ttModel"><option value="claude-opus-5-5">Opus 5.5 (best)</option><option value="claude-sonnet-5-5">Sonnet 5.5 (cheaper)</option><option value="claude-haiku-5-5">Haiku 5.5 (cheapest)</option></select></label>
     <div class="tt-actions"><button type="button" class="btn" id="ttSave">Save</button><button type="button" class="btn ghost" id="ttClear">Remove key</button></div>
