@@ -403,6 +403,51 @@ body.rail-off .shell{padding-top:52px}
 }
 /* ===== phone v2: less on screen, one control hub ===== */
 .mob-only{display:none}
+/* ===== tutor chat ===== */
+.ask-btn{position:fixed; z-index:65; border:2px solid var(--edge); background:var(--hl); color:#111; font:inherit; font-weight:700; font-size:14px; padding:9px 16px; min-height:40px; border-radius:999px; box-shadow:3px 3px 0 var(--edge); cursor:pointer}
+.ask-btn[hidden]{display:none}
+.tutor-fab{position:fixed; right:18px; bottom:18px; z-index:35; border:2px solid var(--edge); background:var(--hl); color:#111; font:inherit; font-weight:700; font-size:14px; padding:10px 18px; border-radius:999px; box-shadow:3px 3px 0 var(--edge); cursor:pointer}
+.tutor-fab[hidden]{display:none}
+.tutor{position:fixed; right:16px; bottom:16px; z-index:70; width:min(410px,calc(100vw - 32px)); height:min(620px,calc(100vh - 32px)); display:flex; flex-direction:column; background:var(--surface); color:var(--ink); border:2px solid var(--edge); border-radius:16px; box-shadow:5px 5px 0 var(--edge); overflow:hidden}
+.tutor[hidden]{display:none}
+.tt-head{display:flex; align-items:center; gap:8px; padding:10px 12px; border-bottom:2px solid var(--edge); background:var(--surface-2)}
+.tt-head b{flex:1; font-family:var(--font-d); font-size:16px}
+.tt-head button{border:0; background:transparent; color:var(--ink); font:inherit; font-size:13px; font-weight:700; padding:6px 8px; min-height:34px; cursor:pointer; border-radius:8px}
+.tt-head button:hover{background:rgba(var(--hl-rgb),.35)}
+.tt-body{flex:1; min-height:0; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:10px; -webkit-overflow-scrolling:touch}
+.tt-hint{color:var(--ink-3); font-size:14px; line-height:1.5; margin:auto 0; text-align:center; padding:0 8px}
+.tt-msg{max-width:92%; padding:9px 12px; border-radius:12px; font-size:15px; line-height:1.5; overflow-wrap:anywhere; user-select:text; -webkit-user-select:text}
+.tt-msg.u{align-self:flex-end; background:rgba(var(--hl-rgb),.55); border:2px solid var(--edge)}
+.tt-msg.a{align-self:flex-start; background:var(--surface-2); border:2px solid var(--edge)}
+.tt-msg.err{align-self:stretch; max-width:100%; border:2px dashed var(--edge); background:transparent; color:var(--ink-2)}
+.tt-msg p{margin:0 0 .55em} .tt-msg p:last-child{margin-bottom:0}
+.tt-msg ul,.tt-msg ol{margin:.2em 0 .55em; padding-left:1.3em} .tt-msg li{margin:.15em 0}
+.tt-msg code{font-family:var(--font-m); font-size:.92em; background:rgba(127,127,127,.2); padding:1px 5px; border-radius:5px}
+.tt-msg pre{margin:.4em 0; padding:8px 10px; background:rgba(127,127,127,.18); border-radius:8px; overflow-x:auto}
+.tt-msg pre code{background:none; padding:0}
+.tt-msg .quote{display:block; font-size:13px; color:var(--ink-3); border-left:3px solid var(--edge); padding-left:8px; margin-bottom:6px}
+.tt-dots::after{content:'…'; animation:ttb 1s steps(3,end) infinite}
+@keyframes ttb{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+.tt-foot{border-top:2px solid var(--edge); padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; gap:6px; background:var(--surface)}
+.tt-chip{display:flex; align-items:flex-start; gap:6px; font-size:13px; color:var(--ink-2); background:rgba(var(--hl-rgb),.4); border:2px solid var(--edge); border-radius:10px; padding:5px 8px}
+.tt-chip[hidden]{display:none}
+.tt-chip span{flex:1; min-width:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.tt-chip button{border:0; background:transparent; color:var(--ink); font-size:16px; line-height:1; cursor:pointer; padding:0 2px}
+.tt-row{display:flex; gap:8px; align-items:flex-end}
+.tt-row textarea{flex:1; min-width:0; resize:none; font:inherit; font-size:16px; line-height:1.35; max-height:110px; padding:8px 10px; border:2px solid var(--edge); border-radius:12px; background:var(--bg); color:var(--ink)}
+.tt-row .btn{min-height:42px; padding:0 16px}
+.tt-set{padding:14px; display:flex; flex-direction:column; gap:10px; overflow-y:auto}
+.tt-set[hidden]{display:none}
+.tt-set label{font-size:13px; font-weight:700; display:flex; flex-direction:column; gap:5px}
+.tt-set input,.tt-set select{font:inherit; font-size:16px; padding:9px 10px; border:2px solid var(--edge); border-radius:10px; background:var(--bg); color:var(--ink)}
+.tt-set p{margin:0; font-size:13px; line-height:1.5; color:var(--ink-3)}
+.tt-set .tt-actions{display:flex; gap:8px; flex-wrap:wrap}
+@media (max-width:700px){
+  .tutor{left:0; right:0; bottom:0; width:auto; height:min(74vh,640px); height:min(74dvh,640px); border-radius:18px 18px 0 0; box-shadow:0 -4px 0 var(--edge)}
+  .tutor-fab{display:none}
+  .ask-btn{left:50%; transform:translateX(-50%); bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+}
+.tt-body[hidden],.tt-foot[hidden]{display:none}
 .sheet{position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; background:rgba(0,0,0,.5)}
 .sheet[hidden]{display:none}
 body.sheet-open{overflow:hidden}
@@ -489,6 +534,22 @@ body.sheet-open{overflow:hidden}
   </div>
 </div>
 <div class="sheet" id="sheet" hidden></div>
+<button type="button" class="ask-btn" id="askBtn" hidden>Ask tutor</button>
+<button type="button" class="tutor-fab" id="tutorFab">Ask tutor</button>
+<section class="tutor" id="tutor" hidden role="dialog" aria-label="Tutor chat">
+  <div class="tt-head"><b>Tutor</b><button type="button" id="ttNew">New chat</button><button type="button" id="ttGear" aria-label="Settings">&#9881;</button><button type="button" id="ttClose" aria-label="Close">&#10005;</button></div>
+  <div class="tt-set" id="ttSet" hidden>
+    <p>To chat, paste your own Claude API key. Each answer costs a fraction of a cent.</p>
+    <label>Claude API key<input id="ttKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></label>
+    <label>Model<select id="ttModel"><option value="claude-opus-5-5">Opus 5.5 (best)</option><option value="claude-sonnet-5-5">Sonnet 5.5 (cheaper)</option><option value="claude-haiku-5-5">Haiku 5.5 (cheapest)</option></select></label>
+    <div class="tt-actions"><button type="button" class="btn" id="ttSave">Save</button><button type="button" class="btn ghost" id="ttClear">Remove key</button></div>
+    <p id="ttMsg"></p>
+    <p>The key is stored only in this browser (localStorage) and is sent only to Anthropic. Do not use it on a shared computer. Set a small spend limit on the key in the Anthropic Console.</p>
+  </div>
+  <div class="tt-body" id="ttBody"></div>
+  <div class="tt-foot" id="ttFoot"><div class="tt-chip" id="ttChip" hidden><span id="ttChipT"></span><button type="button" id="ttChipX" aria-label="Remove highlight">&#10005;</button></div><div class="tt-row"><textarea id="ttIn" rows="1" placeholder="Ask about this question..."></textarea><button type="button" class="btn" id="ttSend">Send</button></div></div>
+</section>
+
 
 <script>
 (function(){
@@ -4191,7 +4252,7 @@ function showQ(){
   el.meta.innerHTML=H(state.metaLabel);
   el.text.innerHTML=H(E(q.text));
   el.cv.setAttribute('aria-label','Diagram for: '+q.text);
-  renderEasyNote();renderTip();renderNums();
+  renderEasyNote();renderTip();renderNums();tutorQuestionChanged();
   var tb=document.getElementById('bTip');if(tb)tb.onclick=function(){state.tip=!state.tip;renderTip();};
   var eb=document.getElementById('easyBtn');if(eb)eb.onclick=easyToggle;
   var nb=document.getElementById('bNums');if(nb)nb.onclick=function(){state.nums=!state.nums;try{localStorage.setItem('stat271-nums',state.nums?'1':'0');}catch(e){}renderNums();};
@@ -4280,7 +4341,7 @@ function buildPick(){
   openSheet('<div class="sheet-h first">Week</div><div class="wkgrid">'+tabs+'</div>'+gh+'<button type="button" class="btn sheet-done" data-act="close">Done</button>');
 }
 function buildMore(){
-  var items=[['Show all steps','bAll',0],[state.nums?'Hide the numbers':'Pull out the numbers','bNums',state.nums],[state.tip?'Hide tips':'Tips','bTip',state.tip],['Simpler words: '+(state.easy?'on':'off'),'easyBtn',state.easy],['New question','bNew',0]];
+  var items=[['Show all steps','bAll',0],[state.nums?'Hide the numbers':'Pull out the numbers','bNums',state.nums],[state.tip?'Hide tips':'Tips','bTip',state.tip],['Simpler words: '+(state.easy?'on':'off'),'easyBtn',state.easy],['New question','bNew',0],['Ask the tutor','tutorFab',0]];
   openSheet(items.map(function(it){return '<button type="button" class="btn ghost more-i'+(it[2]?' on':'')+'" data-id="'+it[1]+'">'+it[0]+'</button>';}).join('')+'<div class="sheet-h">Theme</div><div class="theme-seg" role="group" aria-label="Theme"><button type="button" data-th="light">Light</button><button type="button" data-th="soft">Soft</button><button type="button" data-th="dark">Dark</button></div><button type="button" class="linkbtn sheet-close" data-act="close">Close</button>');markTheme();
 }
 sheet.addEventListener('click',function(e){
@@ -4302,6 +4363,176 @@ function markTheme(){var c=curTheme();[].forEach.call(document.querySelectorAll(
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('stat271-theme',t);}catch(e){}markTheme();}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-th]');if(b)setTheme(b.getAttribute('data-th'));});
 markTheme();
+/* ================= tutor chat (bring your own Claude key) ================= */
+var TUTOR={open:false,busy:false,hist:[],hl:'',key:'',model:'claude-opus-5-5',md:null,mdTried:false,q:null,abort:null,seen:''};
+try{TUTOR.key=localStorage.getItem('stat271-tutor-key')||'';TUTOR.model=localStorage.getItem('stat271-tutor-model')||TUTOR.model;}catch(e){}
+var TUTOR_BASE='You are a patient tutor for STAT 271 (SFU, probability and statistics), living inside a study app. The student is looking at one practice question with a worked solution.\n'+
+'Style: explain directly, like a smart friend. Lead with the answer to what was asked, then the reason. Keep replies short (about 150 words) unless the student asks for more. Use short numbered steps or bullets when they help.\n'+
+'Math: use plain text and Unicode (x̄, σ², √, ≤, Φ, λ̂). Never use LaTeX or dollar signs. Do not use tables.\n'+
+'When the student highlights text, explain that exact part: what it means, why that step is done, and what to watch out for. Use the numbers of the current question, and do not invent data. If you are unsure, say so.\n'+
+'If the student writes in Vietnamese, answer in Vietnamese and keep the statistics terms in English.';
+var tEl=function(id){return document.getElementById(id);};
+function tEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function tInl(s){return tEsc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');}
+function tMd(src){
+  var out=[],list=null,code=null,m;
+  var close=function(){if(list){out.push('</'+list+'>');list=null;}};
+  String(src).split('\n').forEach(function(ln){
+    if(/^\s*```/.test(ln)){if(code===null){close();code=[];}else{out.push('<pre><code>'+tEsc(code.join('\n'))+'</code></pre>');code=null;}return;}
+    if(code!==null){code.push(ln);return;}
+    if((m=ln.match(/^\s*[-*•]\s+(.*)/))){if(list!=='ul'){close();out.push('<ul>');list='ul';}out.push('<li>'+tInl(m[1])+'</li>');return;}
+    if((m=ln.match(/^\s*\d+[.)]\s+(.*)/))){if(list!=='ol'){close();out.push('<ol>');list='ol';}out.push('<li>'+tInl(m[1])+'</li>');return;}
+    close();
+    if((m=ln.match(/^#{1,4}\s+(.*)/))){out.push('<p><b>'+tInl(m[1])+'</b></p>');return;}
+    if(ln.trim())out.push('<p>'+tInl(ln)+'</p>');
+  });
+  if(code!==null)out.push('<pre><code>'+tEsc(code.join('\n'))+'</code></pre>');
+  close();return out.join('');
+}
+function tutorContext(){
+  var q=state.q;
+  if(mod().quiz){var qc=document.querySelector('.quiz-card');return 'The student is on a multiple-choice or true/false concept-check question. Text on screen:\n'+(qc?qc.innerText.slice(0,3000):'(none)');}
+  if(!q)return 'No question is open.';
+  var steps=q.steps.map(function(s,i){return (i+1)+'. '+s.t+(s.b?'\n   '+s.b:'')+(s.f?'\n   '+s.f.replace(/\n/g,'\n   '):'')+(s.a?'\n   Answer: '+s.a:'');}).join('\n');
+  return 'Topic: '+(state.metaLabel||'')+'\nQuestion:\n'+q.text+'\n\nWorked solution of the app (the student has opened '+state.s+' of '+q.steps.length+' steps so far):\n'+steps;
+}
+function tutorLoadMd(){
+  if(TUTOR.mdTried)return Promise.resolve(TUTOR.md);
+  TUTOR.mdTried=true;
+  return fetch('tutor.md',{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).then(function(t){TUTOR.md=(t||'').slice(0,12000);return TUTOR.md;}).catch(function(){TUTOR.md='';return '';});
+}
+function tutorSystem(){
+  return TUTOR_BASE+(TUTOR.md?'\n\nNotes written by the student for this tutor (follow them):\n'+TUTOR.md:'')+'\n\n--- Current question ---\n'+tutorContext();
+}
+function tutorShow(){
+  var p=tEl('tutor'),f=tEl('tutorFab');
+  p.hidden=!TUTOR.open;if(f)f.hidden=TUTOR.open;
+  if(TUTOR.open){tutorView(TUTOR.key?'chat':'set');}
+}
+function tutorView(v){
+  tEl('ttSet').hidden=v!=='set';tEl('ttBody').hidden=v==='set';tEl('ttFoot').hidden=v==='set';
+  if(v==='set'){tEl('ttKey').value='';tEl('ttKey').placeholder=TUTOR.key?'saved on this device (paste a new one to replace)':'sk-ant-...';tEl('ttModel').value=TUTOR.model;tEl('ttClear').hidden=!TUTOR.key;}
+  else{renderChat();}
+}
+function tutorOpen(hl){
+  TUTOR.open=true;
+  if(hl){TUTOR.hl=hl.slice(0,600);}
+  tutorShow();tutorChip();
+  if(TUTOR.key&&hl){tutorSend('Explain this part.');}
+  else if(TUTOR.key){try{tEl('ttIn').focus({preventScroll:true});}catch(e){}}
+}
+function tutorClose(){TUTOR.open=false;if(TUTOR.abort){try{TUTOR.abort.abort();}catch(e){}}tutorShow();}
+function tutorChip(){
+  var c=tEl('ttChip');c.hidden=!TUTOR.hl;tEl('ttChipT').textContent=TUTOR.hl?'“'+TUTOR.hl+'”':'';
+}
+function renderChat(){
+  var b=tEl('ttBody');
+  if(!TUTOR.hist.length){b.innerHTML='<div class="tt-hint">Highlight any text in the question or the steps, then tap <b>Ask tutor</b>.<br>Or just type your question below.</div>';return;}
+  b.innerHTML=TUTOR.hist.map(function(m){
+    if(m.err)return '<div class="tt-msg err">'+tEsc(m.text)+'</div>';
+    if(m.role==='user')return '<div class="tt-msg u">'+(m.hl?'<span class="quote">“'+tEsc(m.hl.slice(0,160))+(m.hl.length>160?'…':'')+'”</span>':'')+tEsc(m.text)+'</div>';
+    return '<div class="tt-msg a">'+(m.text?tMd(m.text):'<span class="tt-dots"></span>')+'</div>';
+  }).join('');
+  b.scrollTop=b.scrollHeight;
+}
+function tutorReset(){TUTOR.hist=[];TUTOR.hl='';if(TUTOR.abort){try{TUTOR.abort.abort();}catch(e){}}TUTOR.busy=false;tutorBusyUI();if(TUTOR.open){tutorChip();renderChat();}}
+function tutorBusyUI(){var s=tEl('ttSend');if(s)s.textContent=TUTOR.busy?'Stop':'Send';}
+function tutorErr(msg){TUTOR.hist.push({role:'assistant',text:msg,err:true});renderChat();}
+function tutorSend(text){
+  text=(text||'').trim();
+  if(!text||TUTOR.busy)return;
+  if(!TUTOR.key){tutorView('set');return;}
+  var hl=TUTOR.hl;TUTOR.hl='';tutorChip();
+  var content=(hl?'The student highlighted this part of the page:\n"'+hl+'"\n\n':'')+text;
+  TUTOR.hist.push({role:'user',text:text,hl:hl,content:content});
+  var asst={role:'assistant',text:''};TUTOR.hist.push(asst);
+  TUTOR.busy=true;tutorBusyUI();renderChat();
+  var msgs=TUTOR.hist.filter(function(m){return !m.err&&m!==asst;}).slice(-12).map(function(m){return {role:m.role,content:m.role==='user'?m.content:m.text};});
+  while(msgs.length&&msgs[0].role!=='user')msgs.shift();
+  var ctl=new AbortController();TUTOR.abort=ctl;
+  tutorLoadMd().then(function(){
+    return fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,
+      headers:{'content-type':'application/json','x-api-key':TUTOR.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:TUTOR.model,max_tokens:2000,stream:true,system:tutorSystem(),messages:msgs,output_config:{effort:'low'}})});
+  }).then(function(r){
+    if(!r.ok)return r.json().catch(function(){return {};}).then(function(j){var e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e;});
+    var rd=r.body.getReader(),dec=new TextDecoder(),buf='',stop='';
+    var pump=function(){return rd.read().then(function(x){
+      if(x.done)return;
+      buf+=dec.decode(x.value,{stream:true});
+      var parts=buf.split('\n');buf=parts.pop();
+      parts.forEach(function(ln){
+        if(ln.indexOf('data:')!==0)return;
+        var d;try{d=JSON.parse(ln.slice(5));}catch(e){return;}
+        if(d.type==='content_block_delta'&&d.delta&&d.delta.type==='text_delta'){asst.text+=d.delta.text;}
+        else if(d.type==='message_delta'&&d.delta&&d.delta.stop_reason){stop=d.delta.stop_reason;}
+        else if(d.type==='error'){var e=new Error((d.error&&d.error.message)||'Stream error');throw e;}
+      });
+      var last=tEl('ttBody').lastElementChild;
+      if(last&&last.classList.contains('a')){last.innerHTML=asst.text?tMd(asst.text):'<span class="tt-dots"></span>';tEl('ttBody').scrollTop=tEl('ttBody').scrollHeight;}
+      return pump();
+    });};
+    return pump().then(function(){
+      if(stop==='refusal'&&!asst.text)asst.text='I can’t help with that one. Try rephrasing the question.';
+      if(stop==='max_tokens')asst.text+='\n\n(cut off, ask me to continue)';
+    });
+  }).catch(function(e){
+    var i=TUTOR.hist.indexOf(asst);if(i>=0&&!asst.text)TUTOR.hist.splice(i,1);
+    if(e&&e.name==='AbortError'){if(i>=0&&!asst.text){var ui=TUTOR.hist.lastIndexOf(TUTOR.hist.filter(function(m){return m.role==='user';}).pop());if(ui>=0)TUTOR.hist.splice(ui,1);}}
+    else{
+      var u=TUTOR.hist.filter(function(m){return m.role==='user';}).pop();if(u&&!asst.text){var ui2=TUTOR.hist.indexOf(u);if(ui2>=0)TUTOR.hist.splice(ui2,1);TUTOR.hl=hl;tutorChip();}
+      var m=(e&&e.status===401)?'The API key was rejected. Open the gear icon and paste a valid key.':(e&&e.status===429)?'Too many requests or the key is out of credit. Wait a moment and try again.':(e&&e.status===400&&/credit/i.test(e.message||''))?'This key has no credit left. Add credit in the Anthropic Console.':(e&&e.status)?'Error '+e.status+': '+(e.message||''):'Could not reach the API. Check your internet connection and try again.';
+      tutorErr(m);
+    }
+  }).then(function(){TUTOR.busy=false;TUTOR.abort=null;tutorBusyUI();renderChat();});
+}
+function tutorQuestionChanged(){
+  var cur=state.q||null;
+  if(cur!==TUTOR.q){TUTOR.q=cur;if(TUTOR.hist.length||TUTOR.hl)tutorReset();}
+}
+/* selection to Ask button */
+var askT=null;
+function askUpdate(){
+  var b=tEl('askBtn');if(!b)return;
+  var sel=window.getSelection?window.getSelection():null,txt=sel?String(sel).replace(/\s+/g,' ').trim():'';
+  var n=sel&&sel.anchorNode,ok=txt.length>=2&&n&&(n.nodeType===1?n:n.parentNode)&&(n.nodeType===1?n:n.parentNode).closest&&(n.nodeType===1?n:n.parentNode).closest('#stage');
+  if(!ok||TUTOR.open&&window.innerWidth<=700){b.hidden=true;return;}
+  b.setAttribute('data-t',txt);
+  if(window.innerWidth>700){
+    var r=sel.getRangeAt(sel.rangeCount-1).getBoundingClientRect(),w=120;
+    b.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w/2))+'px';b.style.top=Math.max(8,Math.min(innerHeight-52,r.bottom+8))+'px';b.style.bottom='auto';
+  } else {b.style.left='';b.style.top='';b.style.bottom='';}
+  b.hidden=false;
+}
+document.addEventListener('selectionchange',function(){clearTimeout(askT);askT=setTimeout(askUpdate,260);});
+tEl('askBtn').addEventListener('pointerdown',function(e){e.preventDefault();});
+tEl('askBtn').addEventListener('mousedown',function(e){e.preventDefault();});
+tEl('askBtn').addEventListener('click',function(){
+  var t=this.getAttribute('data-t')||'';this.hidden=true;
+  try{window.getSelection().removeAllRanges();}catch(e){}
+  tutorOpen(t);
+});
+tEl('tutorFab').addEventListener('click',function(){tutorOpen('');});
+tEl('ttClose').addEventListener('click',tutorClose);
+tEl('ttGear').addEventListener('click',function(){tutorView(tEl('ttSet').hidden?'set':'chat');});
+tEl('ttNew').addEventListener('click',function(){tutorReset();});
+tEl('ttChipX').addEventListener('click',function(){TUTOR.hl='';tutorChip();});
+tEl('ttSend').addEventListener('click',function(){
+  if(TUTOR.busy){if(TUTOR.abort)TUTOR.abort.abort();return;}
+  var i=tEl('ttIn'),v=i.value;i.value='';i.style.height='';tutorSend(v);
+});
+tEl('ttIn').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();tEl('ttSend').click();}});
+tEl('ttIn').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(110,this.scrollHeight)+'px';});
+tEl('ttSave').addEventListener('click',function(){
+  var k=tEl('ttKey').value.trim(),m=tEl('ttModel').value;
+  if(k){if(!/^sk-ant-/.test(k)){tEl('ttMsg').textContent='That does not look like an Anthropic key (it starts with sk-ant-).';return;}TUTOR.key=k;try{localStorage.setItem('stat271-tutor-key',k);}catch(e){}}
+  TUTOR.model=m;try{localStorage.setItem('stat271-tutor-model',m);}catch(e){}
+  tEl('ttMsg').textContent='';
+  if(!TUTOR.key){tEl('ttMsg').textContent='Paste your key first.';return;}
+  tutorView('chat');
+});
+tEl('ttClear').addEventListener('click',function(){TUTOR.key='';try{localStorage.removeItem('stat271-tutor-key');}catch(e){}tutorReset();tutorView('set');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&TUTOR.open&&sheet.hidden)tutorClose();});
 renderRail();renderStage();initEasy();fillHeroStats();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 })();
