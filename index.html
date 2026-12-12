@@ -4415,8 +4415,14 @@ function tutorLoadMd(){
   TUTOR.mdTried=true;
   return fetch('tutor.md',{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).then(function(t){TUTOR.md=(t||'').slice(0,12000);return TUTOR.md;}).catch(function(){TUTOR.md='';return '';});
 }
+var T_VI=/[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]|\b(khong|không|tai sao|vi sao|giai thich|la gi|nhu the nao|bai nay|cau nay|minh|em|giup)\b/i;
+function tutorLang(){
+  var last='';for(var i=TUTOR.hist.length-1;i>=0;i--){if(TUTOR.hist[i].role==='user'&&!TUTOR.hist[i].auto){last=TUTOR.hist[i].text;break;}}
+  if(T_VI.test(last))TUTOR.vi=true;
+  return TUTOR.vi?'\n\nLANGUAGE (very important): the student writes Vietnamese. Write your WHOLE reply in Vietnamese, even though the question and notes are in English. Keep statistics terms in English in parentheses, for example độ lệch chuẩn (standard deviation). Do not answer in English.':'\n\nLANGUAGE: reply in the same language as the student\u2019s latest message.';
+}
 function tutorSystem(){
-  return TUTOR_BASE+(TUTOR.md?'\n\nNotes written by the student for this tutor (follow them):\n'+TUTOR.md:'')+'\n\n--- Current question ---\n'+tutorContext();
+  return TUTOR_BASE+(TUTOR.md?'\n\nNotes written by the student for this tutor (follow them):\n'+TUTOR.md:'')+'\n\n--- Current question ---\n'+tutorContext()+tutorLang();
 }
 function tutorShow(){
   var p=tEl('tutor'),f=tEl('tutorFab');
@@ -4472,7 +4478,7 @@ function tutorOpen(hl){
   TUTOR.open=true;
   if(hl){TUTOR.hl=hl.slice(0,600);}
   tutorShow();tutorChip();
-  if(tKey()&&hl){tutorSend('Explain this part.');}
+  if(tKey()&&hl){tutorSend(TUTOR.vi?'Giải thích đoạn này giúp mình.':'Explain this part.',true);}
   else if(tKey()){try{tEl('ttIn').focus({preventScroll:true});}catch(e){}}
 }
 function tutorClose(){TUTOR.open=false;if(TUTOR.abort){try{TUTOR.abort.abort();}catch(e){}}tutorShow();}
@@ -4492,13 +4498,13 @@ function renderChat(){
 function tutorReset(){TUTOR.hist=[];TUTOR.hl='';if(TUTOR.abort){try{TUTOR.abort.abort();}catch(e){}}TUTOR.busy=false;tutorBusyUI();if(TUTOR.open){tutorChip();renderChat();}}
 function tutorBusyUI(){var s=tEl('ttSend');if(s)s.textContent=TUTOR.busy?'Stop':'Send';}
 function tutorErr(msg){TUTOR.hist.push({role:'assistant',text:msg,err:true});renderChat();}
-function tutorSend(text){
+function tutorSend(text,auto){
   text=(text||'').trim();
   if(!text||TUTOR.busy)return;
   if(!tKey()){tutorView('set');return;}
   var hl=TUTOR.hl;TUTOR.hl='';tutorChip();
   var content=(hl?'The student highlighted this part of the page:\n"'+hl+'"\n\n':'')+text;
-  TUTOR.hist.push({role:'user',text:text,hl:hl,content:content});
+  TUTOR.hist.push({role:'user',text:text,hl:hl,content:content,auto:!!auto});
   var asst={role:'assistant',text:''};TUTOR.hist.push(asst);
   TUTOR.busy=true;tutorBusyUI();renderChat();
   var msgs=TUTOR.hist.filter(function(m){return !m.err&&m!==asst;}).slice(-12).map(function(m){return {role:m.role,content:m.role==='user'?m.content:m.text};});
