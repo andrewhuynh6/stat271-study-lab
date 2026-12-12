@@ -3,7 +3,6 @@
 <title>STAT 271 Study Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <style>
 /* Layout: left-aligned header and a week-tagged topic rail. On wide screens the question and drawing stay pinned left while the worked steps scroll on the right. */
 /* Doodle theme: warm cream, ink outlines, flat colors, hard offset shadows. */
@@ -55,7 +54,7 @@ sub{top:.3em}
 .hat::before{content:"^"; position:absolute; left:0; right:0; top:-.42em; text-align:center; font-size:.8em; line-height:1}
 body{
   margin:0; background:var(--bg); color:var(--ink);
-  font-family:var(--font-b); font-size:17px; line-height:1.55;
+  font-family:var(--font-b); font-size:15px; line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-block:24px 64px;
@@ -111,9 +110,9 @@ button{font-family:inherit}
 .card{background:var(--surface); border:1px solid var(--line); border-radius:12px; min-width:0}
 .q-card{padding:16px 18px}
 .q-meta{font-family:var(--font-m); font-size:11px; letter-spacing:.7px; text-transform:uppercase; color:var(--accent); margin-bottom:6px}
-.q-text{font-family:var(--font-d); font-size:22px; font-weight:500; line-height:1.45; white-space:pre-line}
+.q-text{font-family:var(--font-d); font-size:16.5px; font-weight:500; line-height:1.45; white-space:pre-line}
 .pills{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px}
-.pill{font-family:var(--font-m); font-size:15px; color:var(--accent); background:rgba(var(--accent-rgb),.09); border:1px solid var(--line); border-radius:6px; padding:2px 9px}
+.pill{font-family:var(--font-m); font-size:12px; color:var(--accent); background:rgba(var(--accent-rgb),.09); border:1px solid var(--line); border-radius:6px; padding:2px 9px}
 .viz{overflow:hidden}
 .viz canvas{display:block; width:100%}
 .actions{display:flex; flex-wrap:wrap; gap:8px}
@@ -131,7 +130,7 @@ button{font-family:inherit}
 .btn.ghost:hover{border-color:var(--accent); color:var(--accent); filter:none}
 
 .steps-card{overflow:hidden}
-.steps-head{display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-bottom:1px solid var(--line); font-family:var(--font-d); font-weight:600; font-size:16px; color:var(--ink-2)}
+.steps-head{display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-bottom:1px solid var(--line); font-family:var(--font-d); font-weight:600; font-size:14px; color:var(--ink-2)}
 .steps-head span:last-child{font-family:var(--font-m); font-size:12px; color:var(--ink-3); font-weight:500}
 .step{display:flex; gap:13px; padding:14px 18px; border-bottom:1px solid var(--line); min-width:0}
 .step:last-child{border-bottom:none}
@@ -142,21 +141,21 @@ button{font-family:inherit}
   border:1.5px solid var(--line); color:var(--ink-3);
 }
 .step-b{min-width:0; flex:1}
-.step h4{font-size:18px; font-weight:600; color:var(--ink-3)}
+.step h4{font-size:14px; font-weight:600; color:var(--ink-3)}
 .step-x{display:none; margin-top:4px}
 .step.on h4{color:var(--ink)}
 .step.on .step-x{display:block}
 .step.on .step-n{background:var(--accent); border-color:var(--accent); color:#fff}
 :root[data-theme="dark"] .step.on .step-n{color:#0a0f24}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .step.on .step-n{color:#0a0f24}}
-.step-x p{font-size:17px; color:var(--ink-2); line-height:1.55}
+.step-x p{font-size:13.5px; color:var(--ink-2); line-height:1.55}
 .formula{
-  margin-top:7px; font-family:var(--font-m); font-size:16px; line-height:1.6; color:var(--accent);
+  margin-top:7px; font-family:var(--font-m); font-size:12.5px; line-height:1.6; color:var(--accent);
   background:var(--surface-2); border:1px solid var(--line); border-radius:7px; padding:7px 11px;
   white-space:pre-wrap; overflow-x:auto;
 }
 .ans{
-  margin-top:8px; font-family:var(--font-m); font-size:17px; font-weight:600; line-height:1.5;
+  margin-top:8px; font-family:var(--font-m); font-size:13.5px; font-weight:600; line-height:1.5;
   border-radius:8px; padding:8px 12px; border:1px solid; white-space:pre-wrap;
 }
 .ans.good{color:var(--good); background:rgba(var(--good-rgb),.09); border-color:rgba(var(--good-rgb),.3)}
@@ -283,7 +282,7 @@ mark.given{background:rgba(var(--hl-rgb),.5); color:inherit; border-radius:4px; 
 .rail .tab.active{background:var(--hl); color:#111; border:2px solid var(--edge); border-bottom:2px solid var(--edge)}
 .rail .tab.active .tab-wk,.rail .tab.active .tab-name{color:#111}
 .rail .tab.active .tab-wk{background:rgba(255,255,255,.55)}
-.rail .tab[data-id="quiz"]{margin-top:8px; border-style:dashed}
+.rail .tab[data-id="quiz"],.rail .tab[data-id="exam"]{margin-top:8px; border-style:dashed}
 .quiz-card .actions{margin-top:24px}
 .quiz-card .opts{margin-bottom:4px}
 @media (max-width:980px){
@@ -306,7 +305,7 @@ mark.given{background:rgba(var(--hl-rgb),.5); color:inherit; border-radius:4px; 
 .rail .tab .tab-sub{font-family:var(--font-m); font-size:11px; color:var(--ink-3)}
 .rail .tab.active .tab-sub{color:#333}
 .rail .tab.active .tab-wk{background:#fff; color:#111}
-.rail .tab[data-id="quiz"]{margin-top:0; border-style:solid}
+.rail .tab[data-id="quiz"],.rail .tab[data-id="exam"]{margin-top:0; border-style:solid}
 @media (max-width:980px){.rail .tab .tab-wk{width:30px; height:30px; min-width:30px; font-size:14px}.rail-h{margin-top:6px}}
 
 /* ===== sidebar pinned to the far left edge of the window ===== */
@@ -320,17 +319,11 @@ mark.given{background:rgba(var(--hl-rgb),.5); color:inherit; border-radius:4px; 
   .rail-brand small{display:block; font-family:var(--font-m); font-weight:500; font-size:11px; letter-spacing:.2px; color:var(--ink-3); margin-top:6px}
 }
 
-/* ===== formula box shown separately from each step's working ===== */
-.rule{margin:8px 0 10px; padding:8px 14px 10px; border-left:5px solid var(--accent); background:var(--surface-2); border-radius:6px}
-.rule>b{display:block; font-family:var(--font-m); font-size:11px; letter-spacing:.9px; text-transform:uppercase; color:var(--ink-3); margin-bottom:2px}
-.rule-f{font-size:17px; line-height:1.5; overflow-x:auto; overflow-y:hidden}
-.rule-f .katex-display{margin:.15em 0; text-align:left}
-.rule-f .katex-display>.katex{text-align:left}
 /* ===== show / hide the weeks bar ===== */
 #railToggle{position:fixed; top:16px; z-index:40; padding:6px 12px; font-size:13px; left:196px}
 body.rail-off #railToggle{left:14px}
 body.rail-off .rail{display:none}
-@media (min-width:981px){body.rail-off{padding-left:max(24px,env(safe-area-inset-left,0px)); padding-right:max(24px,env(safe-area-inset-right,0px))} body.rail-off .shell{margin:0 auto}}
+@media (min-width:981px){body.rail-off{padding-left:max(24px,env(safe-area-inset-left,0px))}}
 body.rail-off .shell{padding-top:52px}
 #railToggle.btn{font-size:12px; padding:5px 11px; letter-spacing:.3px}
 @media (max-width:980px){#railToggle{position:static; display:inline-flex; margin:2px 0 12px} body.rail-off #railToggle{left:auto} body.rail-off .shell{padding-top:0}}
@@ -347,9 +340,9 @@ body.rail-off .shell{padding-top:52px}
   .rail .tab{flex:0 0 auto; width:auto; min-width:44px; height:44px; padding:0 12px; justify-content:center; gap:0; border-radius:999px; box-shadow:none; border-width:2px}
   .rail .tab .tab-wk{width:auto; height:auto; min-width:0; border:0; background:none; border-radius:0; font-size:16px; font-weight:800; color:inherit}
   .rail .tab .tab-txt{display:none}
-  .rail .tab[data-id="quiz"] .tab-wk{display:none}
-  .rail .tab[data-id="quiz"] .tab-txt{display:flex}
-  .rail .tab[data-id="quiz"] .tab-name{font-size:15px}
+  .rail .tab[data-id="quiz"] .tab-wk,.rail .tab[data-id="exam"] .tab-wk{display:none}
+  .rail .tab[data-id="quiz"] .tab-txt,.rail .tab[data-id="exam"] .tab-txt{display:flex}
+  .rail .tab[data-id="quiz"] .tab-name,.rail .tab[data-id="exam"] .tab-name{font-size:15px}
   .rail .tab.active .tab-wk{background:none}
 }
 @media (max-width:700px){
@@ -460,6 +453,12 @@ body.sheet-open{overflow:hidden}
 .easy-note.min{display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
 .easy-note.min > b:first-child::after{content:' \25BE'}
 /* ===== theme switch: Light / Soft / Dark ===== */
+.exam-bar{margin:4px 0 10px}
+.seg2{display:inline-flex; border:2px solid var(--edge); border-radius:999px; overflow:hidden; background:var(--surface)}
+.seg2 button{border:0; background:transparent; color:var(--ink); font:inherit; font-size:13.5px; font-weight:700; padding:8px 18px; min-height:40px; cursor:pointer}
+.seg2 button + button{border-left:2px solid var(--edge)}
+.seg2 button.on{background:var(--hl); color:#111}
+@media (max-width:700px){.seg2{display:flex}.seg2 button{flex:1}}
 .theme-seg{display:inline-flex; margin-top:16px; border:2px solid var(--edge); border-radius:999px; overflow:hidden; background:var(--surface)}
 .theme-seg button{border:0; background:transparent; color:var(--ink); font:inherit; font-size:13px; font-weight:700; padding:7px 16px; min-height:36px; cursor:pointer}
 .theme-seg button + button{border-left:2px solid var(--edge)}
@@ -490,7 +489,7 @@ body.sheet-open{overflow:hidden}
   </div>
 </div>
 <div class="sheet" id="sheet" hidden></div>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
 <script>
 (function(){
 'use strict';
@@ -716,8 +715,7 @@ function drawDensity(ctx,W,H,s,C,d){
 }
 
 /* ================= step builder ================= */
-function S(t,b,f,a,k,n,r){return {t:t,b:b||'',f:f||'',a:a||'',k:k||'good',n:n||'',r:r||''};}
-function renderF(s){if(!s)return '';if(s.charAt(0)==='$'&&window.katex){var dm=s.charAt(1)==='$';var src=dm?s.slice(2):s.slice(1);try{return katex.renderToString(src,{throwOnError:false,displayMode:dm});}catch(e){return H(s);}}return H(s).replace(/\n/g,'<br>');}
+function S(t,b,f,a,k,n){return {t:t,b:b||'',f:f||'',a:a||'',k:k||'good',n:n||''};}
 var normalTicks=function(mu,sg){var o=[];for(var k=-3;k<=3;k++)o.push(rd(mu+k*sg,6));return o;};
 var zTicks=function(mu,sg){var o=[];for(var k=-3;k<=3;k++)o.push({x:mu+k*sg,label:String(k)});return o;};
 var xFmt=function(v){return nz(r2(v));};
@@ -894,9 +892,9 @@ function genZ(){
     text:who+' are normally distributed with mean '+mu+' and standard deviation '+sg+'. Find '+ev+'.',
     pills:['μ = '+mu,'σ = '+sg,kind==='between'?'a = '+nz(x1)+', b = '+nz(x2):'x = '+nz(x1)],
     steps:[
-      S('Identify the distribution','X ~ N(μ, σ²), so μ = '+mu+' and σ = '+sg+' (the second parameter is the variance, '+sg*sg+').','X ~ N(μ, σ²) = N('+mu+', '+(sg*sg)+')'),
+      S('Identify the distribution','X ~ N(μ, σ²), so μ = '+mu+' and σ = '+sg+' (the second parameter is the variance, '+sg*sg+').'),
       S('Standardize','Subtract the mean and divide by σ to get a standard normal Z.',kind==='between'?'z₁ = ('+nz(x1)+' − '+mu+')/'+sg+' = '+fx(k1,2)+'\nz₂ = ('+nz(x2)+' − '+mu+')/'+sg+' = '+fx(k2,2):'z = ('+nz(x1)+' − '+mu+')/'+sg+' = '+fx(k1,2)),
-      S('Shade the region','The event '+ev+' becomes '+zev+' on the standard normal curve.',ev+'  ⇔  '+zev),
+      S('Shade the region','The event '+ev+' becomes '+zev+' on the standard normal curve.'),
       S('Read the table','The table only lists Φ(z) for z ≥ 0, so use Φ(−z) = 1 − Φ(z) for negative values.',zp.f,ev+' = '+fx(zp.v,4))
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,normalCfg(mu,sg,lo,hi,marks,'μ',null,'P = '+fx(zp.v,4)));}
@@ -924,7 +922,7 @@ function genXbar(){
     steps:[
       S('Sampling distribution of the mean','For a normal population, X̄ ~ N(μ, σ²/n). The center stays at '+mu+' but the spread shrinks by √n.','SE = σ/√n = '+sg+'/√'+n+' = '+nz(rd(se,4))),
       S('Standardize with the standard error','Divide by SE, not by σ.',kind==='within'?'z = '+nz(d)+' / '+nz(rd(se,4))+' = '+fx(z,2):'z = ('+nz(c)+' − '+mu+') / '+nz(rd(se,4))+' = '+fx(z,2)),
-      S('Shade the region','The event '+ev+' becomes '+zev+'. The solid curve is narrower than the dashed single-value curve.',ev+'  ⇔  '+zev),
+      S('Shade the region','The event '+ev+' becomes '+zev+'. The solid curve is narrower than the dashed single-value curve.'),
       S('Read the table','',zp.f,ev+' = '+fx(zp.v,4)+(single?'\n(one value alone: '+fx(single.v,4)+', far less concentrated)':''))
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,normalCfg(mu,se,lo,hi,marks,'μ',{mu:mu,sg:sg},'P = '+fx(zp.v,4)));}
@@ -943,7 +941,7 @@ function genSum(){
     steps:[
       S('Mean and SD of the sum','Means add. For independent terms, variances add, so the SD grows like √n.','E(S) = nμ = '+n+'×'+mu+' = '+M+'\nSD(S) = σ√n = '+sg+'×√'+n+' = '+nz(rd(sd,4))),
       S('Apply the CLT','With n this large, S is approximately N('+M+', '+nz(rd(sd*sd,2))+'). Standardize.','z = ('+sv+' − '+M+') / '+nz(rd(sd,4))+' = '+fx(z,2)),
-      S('Shade the region','The event '+ev+' becomes '+(kind==='upper'?'P(Z > '+fx(z,2)+')':'P(Z < '+fx(z,2)+')')+'.',ev+'  ⇔  '+(kind==='upper'?'P(Z > '+fx(z,2)+')':'P(Z < '+fx(z,2)+')')),
+      S('Shade the region','The event '+ev+' becomes '+(kind==='upper'?'P(Z > '+fx(z,2)+')':'P(Z < '+fx(z,2)+')')+'.'),
       S('Read the table','',zp.f,ev+' ≈ '+fx(zp.v,4))
     ],
     draw:function(ctx,W,H,s,C){var lo=kind==='upper'?sv:-Infinity,hi=kind==='upper'?Infinity:sv;drawDensity(ctx,W,H,s,C,normalCfg(M,sd,lo,hi,[{x:sv,label:String(sv)}],'nμ',null,'P ≈ '+fx(zp.v,4)));}
@@ -989,10 +987,10 @@ function genDisc(){
     text:nm+'. Use the normal approximation with continuity correction to estimate '+ev+', then compare with the exact value.',
     pills:[nm,'μ = '+nz(rd(mean,4)),'σ = '+nz(rd(sd,4))],
     steps:[
-      S('Check the approximation',cond,'μ = '+(bin?'np':'λ')+' = '+nz(rd(mean,4))+'\nσ = '+(bin?'√(np(1−p))':'√λ')+' = '+nz(rd(sd,4)),'','good','',(bin?'$$X\\sim\\text{Bin}(n,p):\\ \\mu=np,\\ \\sigma=\\sqrt{np(1-p)}':'$$X\\sim\\text{Poisson}(\\lambda):\\ \\mu=\\lambda,\\ \\sigma=\\sqrt{\\lambda}')),
-      S('Apply the continuity correction','The count is discrete, so each integer k owns the interval k ± 0.5 on the curve. Let Y be the normal stand-in.',corr,'','good','','$$P(X\\le k)\\approx P(Y\\le k+0.5),\\quad P(X\\ge k)\\approx P(Y\\ge k-0.5)'),
-      S('Standardize',"",ztxt,'','good','','$$Z=\\frac{Y-\\mu}{\\sigma}'),
-      S('Read the table and compare','',zpc.f,ev+' ≈ '+fx(zpc.v,4)+'\nexact = '+fx(exact,4)+'\nwithout correction: '+fx(zpn.v,4),'good','',(bin?'$$\\text{Binomial: }P(X=k)=\\binom{n}{k}p^{k}(1-p)^{n-k}':'$$\\text{Poisson: }P(N=k)=\\frac{e^{-\\lambda}\\lambda^{k}}{k!}'))
+      S('Check the approximation',cond,'μ = '+(bin?'np':'λ')+' = '+nz(rd(mean,4))+'\nσ = '+(bin?'√(np(1−p))':'√λ')+' = '+nz(rd(sd,4))),
+      S('Apply the continuity correction','The count is discrete, so each integer k owns the interval k ± 0.5 on the curve. Let Y be the normal stand-in.',corr),
+      S('Standardize',"",ztxt),
+      S('Read the table and compare','',zpc.f,ev+' ≈ '+fx(zpc.v,4)+'\nexact = '+fx(exact,4)+'\nwithout correction: '+fx(zpn.v,4))
     ],
     draw:function(ctx,W,H,s,C){drawPmf(ctx,W,H,s,C,{xs:xs,pmf:pmf,inR:inR,ov:{mu:mean,sg:sd},vl:vl,shadeR:shadeR,th:{ov:1,hi:2,vl:2,shade:4,label:4},label:'≈ '+fx(zpc.v,4),title:nm});}
   };
@@ -1001,11 +999,10 @@ function genDisc(){
 /* ================= MODULE: POISSON AND EXPONENTIAL ================= */
 function poisSteps(lam,k,kind){
   var terms=function(n){var o=[];for(var j=0;j<=n;j++)o.push('e^−'+nz(rd(lam,4))+'·'+nz(rd(lam,4))+'^'+j+'/'+j+'!');return o.join(' + ');};
-  var R_EQ='$$\\text{Poisson: }P(N=k)=\\frac{e^{-\\lambda}\\lambda^{k}}{k!}',R_LE='$$\\text{Poisson: }P(N\\le k)=\\sum_{j=0}^{k}\\frac{e^{-\\lambda}\\lambda^{j}}{j!}',R_GE='$$\\text{Poisson: }P(N\\ge k)=1-P(N\\le k-1)=1-\\sum_{j=0}^{k-1}\\frac{e^{-\\lambda}\\lambda^{j}}{j!}';
-  if(kind==='eq')return {f:'P(N = '+k+') = e^(−λ)λ^'+k+'/'+k+'! = '+fx(ppmf(k,lam),4),v:ppmf(k,lam),r:R_EQ};
-  if(kind==='le'){return {f:'P(N ≤ '+k+') = '+(k<=4?terms(k)+'\n = ':'')+fx(pcdf(k,lam),4),v:pcdf(k,lam),r:R_LE};}
+  if(kind==='eq')return {f:'P(N = '+k+') = e^(−λ)λ^'+k+'/'+k+'! = '+fx(ppmf(k,lam),4),v:ppmf(k,lam)};
+  if(kind==='le'){return {f:'P(N ≤ '+k+') = '+(k<=4?terms(k)+'\n = ':'')+fx(pcdf(k,lam),4),v:pcdf(k,lam)};}
   var v=1-pcdf(k-1,lam);
-  return {f:'P(N ≥ '+k+') = 1 − P(N ≤ '+(k-1)+')'+(k-1<=4?'\n = 1 − ['+terms(k-1)+']':'')+'\n = 1 − '+fx(pcdf(k-1,lam),4)+' = '+fx(v,4),v:v,r:R_GE};
+  return {f:'P(N ≥ '+k+') = 1 − P(N ≤ '+(k-1)+')'+(k-1<=4?'\n = 1 − ['+terms(k-1)+']':'')+'\n = 1 − '+fx(pcdf(k-1,lam),4)+' = '+fx(v,4),v:v};
 }
 function poisPmfDraw(lam,kind,k,title,label){
   var xs=[],hi=Math.ceil(lam+4.5*Math.sqrt(lam)+2);for(var i=0;i<=hi;i++)xs.push(i);
@@ -1024,15 +1021,15 @@ function genSplit(){
     text:'On average '+r+' '+thing[0].replace(' arrive',' arrive per hour')+'. Arrivals form a Poisson process, and each one independently '+thing[1].replace('are','is')+' with probability '+pf+'. What is the probability that '+ev+' of them in '+t+' hour'+(t===1?'':'s')+'?',
     pills:['rate '+r+'/h','p = '+pf,'t = '+t+' h'],
     steps:[
-      S('Split the process','Independently keeping each arrival with probability p gives a new Poisson process with rate r·p. The two streams are independent.','rate of this type = '+r+' × '+pf+' = '+nz(rd(r*pf,4))+' per hour','','good','','$$\\text{Thinning: }\\lambda_{\\text{type}}=\\lambda\\cdot p'),
-      S('Counts in the window','The count N over t hours is Poisson with mean (rate)(time).','λ = '+nz(rd(r*pf,4))+' × '+t+' = '+nz(lam)+',   N ~ Poisson('+nz(lam)+')','','good','','$$N\\sim\\text{Poisson}(\\lambda t)'),
-      S('Write the event','Use the complement for "at least" so the sum stays short.',ps.f.split('\n')[0],'','good','',ps.r),
-      S('Evaluate','',ps.f,'P = '+fx(ps.v,4),'good','',ps.r)
+      S('Split the process','Independently keeping each arrival with probability p gives a new Poisson process with rate r·p. The two streams are independent.','rate of this type = '+r+' × '+pf+' = '+nz(rd(r*pf,4))+' per hour'),
+      S('Counts in the window','The count N over t hours is Poisson with mean (rate)(time).','λ = '+nz(rd(r*pf,4))+' × '+t+' = '+nz(lam)+',   N ~ Poisson('+nz(lam)+')'),
+      S('Write the event','Use the complement for "at least" so the sum stays short.',ps.f.split('\n')[0]),
+      S('Evaluate','',ps.f,'P = '+fx(ps.v,4))
     ],
     draw:poisPmfDraw(lam,kind,k,'N ~ Poisson('+nz(lam)+')','P = '+fx(ps.v,4))
   };
 }
-function genIncr(){
+function genIndep(){
   var r,t1,T2,j,n,lam;
   do{r=pick([6,10,12,20,30]);t1=pick([10,15,20]);T2=t1+pick([10,15,20,30]);j=pick([1,2,3]);n=j+pick([3,5,8,9]);lam=r*(T2-t1)/60;}while(lam<2.5||lam>10);
   var need=n-j,kind='ge',ps=poisSteps(lam,need,kind);
@@ -1041,9 +1038,9 @@ function genIncr(){
     text:'Customers arrive at a bank as a Poisson process at '+r+' per hour. '+j+' customer'+(j>1?'s have':' has')+' arrived in the first '+t1+' minutes. What is the probability that at least '+n+' customers have arrived by minute '+T2+'?',
     pills:['rate '+r+'/h','first '+t1+' min: '+j,'by '+T2+' min: ≥ '+n],
     steps:[
-      S('Use independent increments','Arrivals in non-overlapping intervals are independent, so what happened in the first '+t1+' minutes does not affect the next '+(T2-t1)+'.','','','good','','$$N(t_2)-N(t_1)\\sim\\text{Poisson}(\\lambda\\,\\Delta t)'),
-      S('Count what is still needed','We already have '+j+', so we need at least '+need+' more in the remaining '+(T2-t1)+' minutes.','λ = '+r+' × '+(T2-t1)+'/60 = '+nz(rd(lam,4))+',   M ~ Poisson('+nz(rd(lam,4))+')','','good','','$$M\\sim\\text{Poisson}(\\lambda t)'),
-      S('Evaluate','',ps.f,'P(M ≥ '+need+') = '+fx(ps.v,4),'good','',ps.r)
+      S('Use independent increments','Arrivals in non-overlapping intervals are independent, so what happened in the first '+t1+' minutes does not affect the next '+(T2-t1)+'.'),
+      S('Count what is still needed','We already have '+j+', so we need at least '+need+' more in the remaining '+(T2-t1)+' minutes.','λ = '+r+' × '+(T2-t1)+'/60 = '+nz(rd(lam,4))+',   M ~ Poisson('+nz(rd(lam,4))+')'),
+      S('Evaluate','',ps.f,'P(M ≥ '+need+') = '+fx(ps.v,4))
     ],
     draw:poisPmfDraw(lam,kind,need,'M ~ Poisson('+nz(rd(lam,4))+'), arrivals in the last '+(T2-t1)+' min','P = '+fx(ps.v,4))
   };
@@ -1060,9 +1057,9 @@ function genNth(){
     text:'Customers arrive at a bank as a Poisson process at '+r+' per hour. Find the expected time of the '+n+(n===3?'rd':'th')+' customer, and the probability that the '+n+(n===3?'rd':'th')+' customer arrives within '+tmin+' minutes.',
     pills:['rate '+r+'/h','n = '+n,'t = '+tmin+' min'],
     steps:[
-      S('Waiting time for the n-th arrival','The n-th arrival time is a sum of n independent Exp('+r+') gaps, so Tₙ ~ Gamma(n, rate '+r+').','E(Tₙ) = n/λ = '+n+'/'+r+' = '+nz(rd(n/r,4))+' h','E(Tₙ) = '+nz(rd(mean,2))+' minutes','good','','$$T_n\\sim\\text{Gamma}(n,\\lambda),\\quad E(T_n)=\\frac{n}{\\lambda}'),
-      S('Turn the question into a count','The n-th arrival happens by time t exactly when there are at least n arrivals in [0, t].','P(Tₙ ≤ t) = P(N(t) ≥ n),   N(t) ~ Poisson('+r+' × '+nz(rd(t,4))+' = '+nz(rd(lam,4))+')','','good','','$$P(T_n\\le t)=P(N(t)\\ge n),\\quad N(t)\\sim\\text{Poisson}(\\lambda t)'),
-      S('Evaluate','',poisSteps(rd(lam,4),n,'ge').f,'P(Tₙ ≤ '+tmin+' min) = '+fx(P,4),'good','',poisSteps(rd(lam,4),n,'ge').r)
+      S('Waiting time for the n-th arrival','The n-th arrival time is a sum of n independent Exp('+r+') gaps, so Tₙ ~ Gamma(n, rate '+r+').','E(Tₙ) = n/λ = '+n+'/'+r+' = '+nz(rd(n/r,4))+' h','E(Tₙ) = '+nz(rd(mean,2))+' minutes'),
+      S('Turn the question into a count','The n-th arrival happens by time t exactly when there are at least n arrivals in [0, t].','P(Tₙ ≤ t) = P(N(t) ≥ n),   N(t) ~ Poisson('+r+' × '+nz(rd(t,4))+' = '+nz(rd(lam,4))+')'),
+      S('Evaluate','',poisSteps(rd(lam,4),n,'ge').f,'P(Tₙ ≤ '+tmin+' min) = '+fx(P,4))
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,cfg());}
   };
@@ -1079,9 +1076,9 @@ function genMemoryless(){
     text:u[0]+' an exponential time with rate λ = '+l+' per '+(u[1]==='years'?'year':u[1].slice(0,-1))+' (mean '+nz(rd(1/l,4))+' '+u[1]+'). It has already lasted '+s0+' '+u[1]+'. Find the probability it lasts at least '+t0+' more '+u[1]+', and its expected remaining time.',
     pills:['λ = '+l,'s = '+s0,'t = '+t0],
     steps:[
-      S('Tail of an exponential','The survival function of an exponential.','P(X > x) = e^(−λx)','','good','','$$P(X>x)=e^{-\\lambda x}'),
-      S('Write the conditional probability','We want P(X > s + t | X > s). Since {X > s + t} is inside {X > s}, the intersection is just {X > s + t}.','P(X > s+t | X > s) = P(X > s+t)/P(X > s) = e^(−λ(s+t)) / e^(−λs)','','good','','$$P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}'),
-      S('Memoryless property','The s cancels. The past is forgotten, so the remaining life has the same distribution as a fresh one (the dashed curve).','= e^(−λt) = e^(−'+l+'×'+t0+')','','good','','$$P(X>s+t\\mid X>s)=P(X>t)=e^{-\\lambda t}'),
+      S('Tail of an exponential','If X ~ Exp(λ) then P(X > x) = e^(−λx).'),
+      S('Write the conditional probability','We want P(X > s + t | X > s). Since {X > s + t} is inside {X > s}, the intersection is just {X > s + t}.','P(X > s+t | X > s) = P(X > s+t)/P(X > s) = e^(−λ(s+t)) / e^(−λs)'),
+      S('Memoryless property','The s cancels. The past is forgotten, so the remaining life has the same distribution as a fresh one (the dashed curve).','= e^(−λt) = e^(−'+l+'×'+t0+')'),
       S('Answer','','P = '+fx(ans,4)+'\nE(X − s | X > s) = 1/λ = '+nz(rd(rem,4))+' '+u[1],'P = '+fx(ans,4)+',   remaining mean = '+nz(rd(rem,4))+' '+u[1])
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,cfg());}
@@ -1102,9 +1099,9 @@ function genMin(){
     text:'A system has '+k+' independent components in series, so it fails when the first one fails. Component lifetimes are exponential with means '+(k===10?ms[0]+' hours each':ms.join(', ')+' hours')+'. Find the expected system lifetime and the probability the system lasts more than '+nz(t)+' hours.',
     pills:[k+' components','means '+(k===10?ms[0]+' h':ms.join(', ')+' h'),'t = '+nz(t)+' h'],
     steps:[
-      S('Rates from means','Exp(λ) has mean 1/λ, so λᵢ = 1/mean.','λ = '+(k===10?'1/'+ms[0]+' each':ls.map(function(l){return fx(l,4);}).join(', ')),'','good','','$$\\lambda=\\frac{1}{\\text{mean}}'),
-      S('System survives if all survive','The minimum exceeds t exactly when every component exceeds t. Independence turns this into a product.','P(min > t) = Π e^(−λᵢ t) = e^(−(Σλᵢ)t)','','good','','$$P(\\min>t)=\\prod_i P(X_i>t)=e^{-(\\sum\\lambda_i)t}'),
-      S('The minimum is exponential','So min ~ Exp(Σλᵢ), with rate and mean:','Σλᵢ = '+nz(rd(L,6))+'\nE(min) = 1/Σλᵢ = '+nz(rd(mean,4))+' hours','','good','','$$\\min\\sim\\text{Exp}\\left(\\sum\\lambda_i\\right),\\quad E(\\min)=\\frac{1}{\\sum\\lambda_i}'),
+      S('Rates from means','Exp(λ) has mean 1/λ, so λᵢ = 1/mean.','λ = '+(k===10?'1/'+ms[0]+' each':ls.map(function(l){return fx(l,4);}).join(', '))),
+      S('System survives if all survive','The minimum exceeds t exactly when every component exceeds t. Independence turns this into a product.','P(min > t) = Π e^(−λᵢ t) = e^(−(Σλᵢ)t)'),
+      S('The minimum is exponential','So min ~ Exp(Σλᵢ), with rate and mean:','Σλᵢ = '+nz(rd(L,6))+'\nE(min) = 1/Σλᵢ = '+nz(rd(mean,4))+' hours'),
       S('Evaluate','','P(min > '+nz(t)+') = e^(−'+nz(rd(L,6))+'×'+nz(t)+')','P = '+fx(ans,5)+',   E = '+nz(rd(mean,3))+' h')
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,cfg());}
@@ -1211,11 +1208,11 @@ function genIterBin(){
     text:'N ~ Poisson('+lam+') customers enter a shop, and each one independently buys with probability '+p+'. Given N = n, the number of buyers X is Binomial(n, '+p+'). Find E(X) and Var(X).',
     pills:['N ~ Poisson('+lam+')','X | N ~ Bin(N, '+p+')'],
     steps:[
-      S('Conditional mean and variance','Given N = n, X ~ Bin(n, p), which has mean np and variance np(1 − p).','Given N = n: X ~ Bin(n, '+p+')\nE(X | N) = '+p+'N\nVar(X | N) = '+p+'('+nz(rd(1-p,4))+')N','','good','','$$X\\sim\\text{Bin}(n,p):\\ E(X)=np,\\ \\operatorname{Var}(X)=np(1-p)'),
-      S('Iterated expectation','Average the conditional means over N. For a Poisson, E(N) = λ.','E(X) = E[ E(X | N) ]\n     = p·E(N)\n     = '+p+' × '+lam,'E(X) = '+nz(rd(EX,4)),'good','','$$E(X)=E\\big[E(X\\mid N)\\big]'),
+      S('Conditional mean and variance','Given N = n, X ~ Bin(n, p), which has mean np and variance np(1 − p).','Given N = n: X ~ Bin(n, '+p+')\nE(X | N) = '+p+'N\nVar(X | N) = '+p+'('+nz(rd(1-p,4))+')N'),
+      S('Iterated expectation','Average the conditional means over N. For a Poisson, E(N) = λ.','E(X) = E[ E(X | N) ]\n     = p·E(N)\n     = '+p+' × '+lam,'E(X) = '+nz(rd(EX,4))),
       S('Within-group part','Average the conditional variance over N.','E[Var(X | N)] = p(1 − p)·E(N)\n               = '+p+'('+nz(rd(1-p,4))+')('+lam+') = '+fx(Ew,4)),
       S('Between-group part','The variance of the conditional mean pN. A Poisson has Var(N) = λ.','Var(E(X | N)) = p²·Var(N)\n               = '+p+'²('+lam+') = '+fx(Vb,4)),
-      S('Combine (law of total variance)','Add the two parts. It simplifies to λp, because X is itself Poisson(λp).','Var(X) = E[Var(X | N)] + Var(E(X | N))\n       = '+fx(Ew,4)+' + '+fx(Vb,4),'Var(X) = '+fx(VX,4),'good','','$$\\operatorname{Var}(X)=E[\\operatorname{Var}(X\\mid N)]+\\operatorname{Var}(E[X\\mid N])')
+      S('Combine (law of total variance)','Add the two parts. It simplifies to λp, because X is itself Poisson(λp).','Var(X) = E[Var(X | N)] + Var(E(X | N))\n       = '+fx(Ew,4)+' + '+fx(Vb,4),'Var(X) = '+fx(VX,4))
     ],
     draw:function(ctx,W,H,s,C){drawCondMean(ctx,W,H,s,C,{cm:{kind:'disc',xs:xs,w:function(n){return ppmf(n,lam);},mf:function(n){return p*n;},vf:function(n){return n*p*(1-p);},EY:EX,sdB:p*Math.sqrt(lam),VY:VX,mlabel:'E(X | N = n) = '+p+'n',wlabel:'grey: pmf of N',yn:'X',gn:'N'}});},
     chk:{EX:EX,VX:VX}
@@ -1228,11 +1225,11 @@ function genIterPE(){
     text:'Y is exponential with rate '+lam+'. Given Y = y, X ~ Poisson(y). Find E(X) and Var(X).',
     pills:['Y ~ Exp('+lam+')','X | Y ~ Poisson(Y)'],
     steps:[
-      S('Conditional mean and variance','A Poisson(y) has mean y and variance y.','Given Y = y: X ~ Poisson(y)\nE(X | Y) = Y\nVar(X | Y) = Y','','good','','$$X\\sim\\text{Poisson}(y):\\ E(X)=\\operatorname{Var}(X)=y'),
-      S('Iterated expectation','Average over Y. An exponential has E(Y) = 1/λ.','E(X) = E[ E(X | Y) ]\n     = E(Y) = 1/λ\n     = 1/'+lam,'E(X) = '+nz(rd(EX,4)),'good','','$$E(X)=E\\big[E(X\\mid Y)\\big]'),
+      S('Conditional mean and variance','A Poisson(y) has mean y and variance y.','Given Y = y: X ~ Poisson(y)\nE(X | Y) = Y\nVar(X | Y) = Y'),
+      S('Iterated expectation','Average over Y. An exponential has E(Y) = 1/λ.','E(X) = E[ E(X | Y) ]\n     = E(Y) = 1/λ\n     = 1/'+lam,'E(X) = '+nz(rd(EX,4))),
       S('Within-group part','Average the conditional variance over Y.','E[Var(X | Y)] = E(Y)\n               = 1/'+lam+' = '+nz(rd(Ew,4))),
       S('Between-group part','The variance of the conditional mean Y. An exponential has Var(Y) = 1/λ².','Var(E(X | Y)) = Var(Y)\n               = 1/λ² = 1/'+lam+'² = '+nz(rd(Vb,4))),
-      S('Combine (law of total variance)','Add the two parts.','Var(X) = E[Var(X | Y)] + Var(E(X | Y))\n       = '+nz(rd(Ew,4))+' + '+nz(rd(Vb,4)),'Var(X) = '+nz(rd(VX,4))+'  (bigger than the mean, because Y varies)','good','','$$\\operatorname{Var}(X)=E[\\operatorname{Var}(X\\mid Y)]+\\operatorname{Var}(E[X\\mid Y])')
+      S('Combine (law of total variance)','Add the two parts.','Var(X) = E[Var(X | Y)] + Var(E(X | Y))\n       = '+nz(rd(Ew,4))+' + '+nz(rd(Vb,4)),'Var(X) = '+nz(rd(VX,4))+'  (bigger than the mean, because Y varies)')
     ],
     draw:function(ctx,W,H,s,C){drawCondMean(ctx,W,H,s,C,{cm:{kind:'cont',a:0,b:4/lam,mf:function(y){return y;},vf:function(y){return y;},wf:function(y){return lam*Math.exp(-lam*y);},EY:EX,sdB:Math.sqrt(Vb),VY:VX,mlabel:'E(X | Y = y) = y',wlabel:'grey: density of Y',yn:'X',gn:'Y'}});},
     chk:{EX:EX,VX:VX}
@@ -1407,7 +1404,7 @@ function genJpdf(){
       S('Probability from the marginal','P(X < s) only involves X, so integrate f_X from 0 to s. That is the green area.','P(X < '+nz(s0)+') = ∫₀^'+nz(s0)+' c·x dx = c·'+nz(s0)+'²/2\n = ('+fx(c,4)+')('+N(s0*s0)+')/2','P = '+fx(Pst,4)),
       S('Conditional: slide along the dashed line','Given Y = '+nz(y0)+' we only look along the dashed line. The pdf there is constant, so X is spread evenly from '+nz(y0)+' to '+B+'.','f(x | Y = '+nz(y0)+') = f(x, '+nz(y0)+') / f_Y('+nz(y0)+') = c / (c·('+B+' − '+nz(y0)+')) = 1/'+N(B-y0)+'   for '+nz(y0)+' < x < '+B+'\nP(X < '+nz(s0)+' | Y = '+nz(y0)+') = ('+nz(s0)+' − '+nz(y0)+') × 1/'+N(B-y0),'P = '+fx(cond,4)),
       S('Expectation by conditioning: E(X) = E[E(X | Y)]','Step A: given Y = y, X is uniform on (y, '+B+'), so its average is the midpoint. Step B: average that over y using f_Y. The direct integral of x·f_X(x) gives the same answer.','Step A:  E(X | Y = y) = (y + '+B+')/2\nStep B:  E(X) = ∫₀^'+B+' ((y + '+B+')/2)·c('+B+' − y) dy = (1/'+N(B*B/2)+')·... = 2·'+B+'/3\nCheck:  ∫₀^'+B+' x·(c·x) dx = c·'+B+'³/3 = 2·'+B+'/3','E(X) = '+fx(EX,4)),
-      S('Independence','Independent variables need a rectangular support. Here f = 0 when y > x, yet f_X(x)·f_Y(y) > 0 there, so the product rule fails.','Independent ⇔ f(x, y) = f_X(x)·f_Y(y) for all (x, y)','Not independent','bad')
+      S('Independence','Independent variables need a rectangular support. Here f = 0 when y > x, yet f_X(x)·f_Y(y) > 0 there, so the product rule fails.','','Not independent','bad')
     ];
     res=['','c = '+fx(c,4),'sky curves: marginals f_X (top), f_Y (right)','P(X < '+nz(s0)+') = '+fx(Pst,4),'P(X < '+nz(s0)+' | Y = '+nz(y0)+') = '+fx(cond,4),'E(X) = '+fx(EX,4),'not independent'];
   } else {
@@ -1567,27 +1564,27 @@ function genCheb(){
     var mu=pick([50,75,100]),sd=pick([3,4,5,10]),kk=pick([1.5,2,2.5,3,4]),d=rd(kk*sd,2),ans=1/(kk*kk);
     return {story:'You only know the average ('+mu+') and the typical distance from it ('+sd+'), not the shape. What is the largest the chance can be that a value lands '+nz(d)+' or more away from '+mu+'? We want a ceiling that holds for any shape.',
     text:'X has mean '+mu+' and standard deviation '+sd+', and its distribution is unknown. Find an upper bound for P(|X − '+mu+'| ≥ '+nz(d)+').',pills:['μ = '+mu,'σ = '+sd,'d = '+nz(d)],
-      steps:[S('Which inequality?','The distribution is unknown, only a mean and a standard deviation are given, and we want a bound on how far X strays from its mean. That is Chebyshev, which holds for any distribution. Markov would ignore the standard deviation.','','','good','','$$\\text{Chebyshev: }P(|X-\\mu|\\ge k\\sigma)\\le\\frac{1}{k^2}'),S('Find k','Express the distance in SD units.','$$k=\\frac{'+nz(d)+'}{'+sd+'}='+nz(kk),'','good','','$$k=\\frac{d}{\\sigma}'),S('Bound','','$$P\\le\\frac{1}{'+nz(rd(kk*kk,4))+'}','P(|X − '+mu+'| ≥ '+nz(d)+') ≤ '+fx(ans,4),'warn','','$$P\\le\\frac{1}{k^2}')],
+      steps:[S('Which inequality?','The distribution is unknown, only a mean and a standard deviation are given, and we want a bound on how far X strays from its mean. That is Chebyshev, which holds for any distribution. Markov would ignore the standard deviation.','P(|X − μ| ≥ kσ) ≤ 1/k²'),S('Find k','Express the distance in SD units.','k = d/σ = '+nz(d)+'/'+sd+' = '+nz(kk)),S('Bound','','P ≤ 1/k² = 1/'+nz(rd(kk*kk,4)),'P(|X − '+mu+'| ≥ '+nz(d)+') ≤ '+fx(ans,4),'warn')],
       draw:function(ctx,W,H,s,C){drawBound(ctx,W,H,s,C,{x0:mu-4.2*sd,x1:mu+4.2*sd,mu:mu,muLabel:'μ = '+mu,marks:[{x:mu-d,label:nz(rd(mu-d,2))},{x:mu+d,label:nz(rd(mu+d,2))}],tails:[[mu-5*sd-d,mu-d],[mu+d,mu+5*sd+d]],tailLabel:'',head:'P(|X − μ| ≥ d) ≤ '+fx(ans,4),inner:null});}};
   }
   if(v==='inner'){
     var mu2=pick([50,75,100]),sd2=pick([3,4,5,10]),dd=pick([2,2.5,3,4])*sd2,lb=1-1/Math.pow(dd/sd2,2);
     return {story:'You only know the average ('+mu2+') and the variance ('+sd2*sd2+'), not the shape. What is the smallest the chance can be that a value stays between '+nz(rd(mu2-dd,2))+' and '+nz(rd(mu2+dd,2))+'? We want a floor that holds for any shape.',
     text:'X has mean '+mu2+' and variance '+sd2*sd2+', and its distribution is unknown. Find a lower bound for P('+nz(rd(mu2-dd,2))+' < X < '+nz(rd(mu2+dd,2))+').',pills:['μ = '+mu2,'σ² = '+sd2*sd2],
-      steps:[S('Which inequality?','The distribution is unknown and a mean and a variance are given, so the tool is Chebyshev. A lower bound on an interval comes from the complement of its tail bound.','','','good','','$$\\text{Chebyshev: }P(|X-\\mu|\\ge k\\sigma)\\le\\frac{1}{k^2}'),S('Recenter the interval','The interval is μ ± '+nz(dd)+', so it is the event |X − μ| < '+nz(dd)+'.','$$k=\\frac{'+nz(dd)+'}{'+sd2+'}='+nz(dd/sd2),'','good','','$$k=\\frac{d}{\\sigma}'),S('Complement of the tail bound','Chebyshev bounds the outside, so the inside is at least 1 minus that.','$$P(\\text{inside})\\ge1-\\frac{1}{'+nz(rd(Math.pow(dd/sd2,2),4))+'}','P ≥ '+fx(lb,4),'warn','','$$P(\\text{inside})\\ge1-\\frac{1}{k^2}')],
+      steps:[S('Which inequality?','The distribution is unknown and a mean and a variance are given, so the tool is Chebyshev. A lower bound on an interval comes from the complement of its tail bound.','P(|X − μ| ≥ kσ) ≤ 1/k²'),S('Recenter the interval','The interval is μ ± '+nz(dd)+', so it is the event |X − μ| < '+nz(dd)+'.','k = '+nz(dd)+'/'+sd2+' = '+nz(dd/sd2)),S('Complement of the tail bound','Chebyshev bounds the outside, so the inside is at least 1 minus that.','P(inside) ≥ 1 − 1/k² = 1 − 1/'+nz(rd(Math.pow(dd/sd2,2),4)),'P ≥ '+fx(lb,4),'warn')],
       draw:function(ctx,W,H,s,C){drawBound(ctx,W,H,s,C,{x0:mu2-4.4*sd2,x1:mu2+4.4*sd2,mu:mu2,muLabel:'μ = '+mu2,marks:[{x:mu2-dd,label:nz(rd(mu2-dd,2))},{x:mu2+dd,label:nz(rd(mu2+dd,2))}],inner:[mu2-dd,mu2+dd],innerLabel:'≥ '+fx(lb,3)});}};
   }
   if(v==='lln'){
     var sg=pick([3,4,5,8,10]),E=pick([0.5,1,2]),conf=pick([0.9,0.95,0.99]),n=Math.ceil(sg*sg/((1-conf)*E*E));
     return {story:'Each measurement is typically about '+sg+' away from the truth, and you do not know the shape. How many measurements n do you need so that, with at least '+conf+' certainty, their average lands within '+E+' of the truth? Averaging more measurements shrinks the error.',
     text:'Observations have standard deviation '+sg+' and an unknown distribution. How large must n be to guarantee that P(|X̄ − μ| < '+E+') ≥ '+conf+'?',pills:['σ = '+sg,'E = '+E,'confidence '+conf],
-      steps:[S('Which inequality?','The distribution is unknown and only the standard deviation is given, so Chebyshev is the only tool. Apply it to the sample mean X̄, which has mean μ and variance σ²/n.','$$\\operatorname{Var}(\\bar X)=\\frac{'+(sg*sg)+'}{n}','','good','','$$\\operatorname{Var}(\\bar X)=\\frac{\\sigma^2}{n}'),S('Chebyshev for X̄','P(|X̄ − μ| ≥ E) ≤ Var(X̄)/E², so the inside has probability at least 1 − σ²/(nE²).','$$1-\\frac{'+(sg*sg)+'}{n\\cdot'+(E*E)+'}\\ge'+conf,'','good','','$$\\text{Chebyshev: }P(|\\bar X-\\mu|<E)\\ge1-\\frac{\\sigma^2}{nE^2}'),S('Solve for n','Rearrange, then round up to a whole number.','$$n\\ge\\frac{'+(sg*sg)+'}{'+nz(rd(1-conf,4))+'\\times'+(E*E)+'}='+nz(rd(sg*sg/((1-conf)*E*E),3)),'n = '+n,'warn','','$$n\\ge\\frac{\\sigma^2}{(1-\\text{confidence})\\,E^2}')],
+      steps:[S('Which inequality?','The distribution is unknown and only the standard deviation is given, so Chebyshev is the only tool. Apply it to the sample mean X̄, which has mean μ and variance σ²/n.','Var(X̄) = '+(sg*sg)+'/n'),S('Chebyshev for X̄','P(|X̄ − μ| ≥ E) ≤ Var(X̄)/E², so the inside has probability at least 1 − σ²/(nE²).','1 − '+(sg*sg)+'/(n·'+(E*E)+') ≥ '+conf),S('Solve for n','Rearrange, then round up to a whole number.','n ≥ '+(sg*sg)+' / ('+nz(rd(1-conf,4))+' × '+(E*E)+') = '+nz(rd(sg*sg/((1-conf)*E*E),3)),'n = '+n,'warn')],
       draw:function(ctx,W,H,s,C){drawLLN(ctx,W,H,s,C,{n:n,v:sg*sg,E:E,conf:conf});}};
   }
   var m=pick([20,40,50,100]),tt=m*pick([1.5,2,2.5,3,4]);
   return {story:'A nonnegative amount averages '+m+', and that is all you know. What is the largest the chance can be that it goes above '+nz(tt)+'? If it were too often that high, the average would have to be bigger.',
     text:'X is a nonnegative random variable with mean '+m+', and nothing else is known. Find an upper bound for P(X > '+nz(tt)+').',pills:['E(X) = '+m,'t = '+nz(tt)],
-    steps:[S('Which inequality?','X cannot be negative and only its mean is known, with no variance, so use Markov. Chebyshev would need a variance.','','','good','','$$\\text{Markov: }P(X\\ge t)\\le\\frac{E(X)}{t}'),S('Plug in','','$$P(X>'+nz(tt)+')\\le\\frac{'+m+'}{'+nz(tt)+'}','P ≤ '+fx(m/tt,4),'warn','','$$\\text{Markov: }P(X\\ge t)\\le\\frac{E(X)}{t}')],
+    steps:[S('Which inequality?','X cannot be negative and only its mean is known, with no variance, so use Markov. Chebyshev would need a variance.','P(X ≥ t) ≤ E(X)/t'),S('Plug in','','P(X > '+nz(tt)+') ≤ '+m+'/'+nz(tt),'P ≤ '+fx(m/tt,4),'warn')],
     draw:function(ctx,W,H,s,C){drawBound(ctx,W,H,s,C,{x0:0,x1:tt*1.6,mu:m,muLabel:'E(X) = '+m,marks:[{x:tt,label:'t = '+nz(tt)}],tails:[[tt,tt*2]],tailLabel:'≤ '+fx(m/tt,3),inner:null,th:{mean:1,marks:1,region:2}});}};
 }
 
@@ -1610,7 +1607,7 @@ function genS2(){
     steps:[
       S('Pivot to a chi-square','For a normal sample, (n − 1)S²/σ² ~ χ² with n − 1 degrees of freedom.','(n−1)S²/σ² ~ χ²_'+df),
       S('Convert the event','Multiply both sides of the inequality by (n − 1)/σ².','S² '+(kind==='upper'?'>':'<')+' '+c+'  ⇔  χ² '+(kind==='upper'?'>':'<')+' '+df+'×'+c+'/'+(sg*sg)+' = '+nz(stat)),
-      S('Mark it on the curve','The chi-square is skewed right, so the upper tail is long and the left tail is short.','(n − 1)S²/σ² ~ χ²_'+df),
+      S('Mark it on the curve','The chi-square is skewed right, so the upper tail is long and the left tail is short.'),
       S('Evaluate','A chi-square table lists upper-tail points, so by table the probability is '+brk+'. A calculator gives the exact value.','P(χ²_'+df+(kind==='upper'?' > ':' < ')+nz(stat)+') = '+fx(p,4),ev+' = '+fx(p,4))
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,chiCfg(df,lo,hi,[stat],'P = '+fx(p,4),Math.max(chi2q(0.9985,df),stat*1.3)));}
@@ -1622,7 +1619,7 @@ function genChisq(){
     var cdf=chi2cdf(x,k),p=kind==='le'?cdf:1-cdf;
     return {story:'Take '+k+' independent bell-curve numbers, square each, and add them up. That total follows a χ² (chi-square) curve with '+k+' degrees of freedom (here, just how many squares you added). How likely is the total to be '+(kind==='le'?'at most':'above')+' '+nz(x)+'?',
     text:'X ~ χ² with '+k+' degrees of freedom. Find P(X '+(kind==='le'?'≤':'>')+' '+nz(x)+').',pills:['df = '+k,'mean '+k,'variance '+2*k],
-      steps:[S('Know the shape','A chi-square with k df has mean k and variance 2k, and is skewed right.','mean = '+k+',  variance = '+2*k+'  (SD = '+nz(rd(Math.sqrt(2*k),3))+')'),S('Locate x','x = '+nz(x)+' sits '+(x>k?'above':'below')+' the mean '+k+'.',nz(x)+(x>k?' > ':' < ')+'E(X) = k = '+k),S('Evaluate','Table lookups give upper-tail areas; use 1 minus for a lower-tail question.','P(X '+(kind==='le'?'≤':'>')+' '+nz(x)+') = '+(kind==='le'?'1 − P(X > '+nz(x)+')':'P(X > '+nz(x)+')')+' = '+fx(p,4),'P = '+fx(p,4))],
+      steps:[S('Know the shape','A chi-square with k df has mean k and variance 2k, and is skewed right.','mean = '+k+',  variance = '+2*k+'  (SD = '+nz(rd(Math.sqrt(2*k),3))+')'),S('Locate x','x = '+nz(x)+' sits '+(x>k?'above':'below')+' the mean '+k+'.'),S('Evaluate','Table lookups give upper-tail areas; use 1 minus for a lower-tail question.','P(X '+(kind==='le'?'≤':'>')+' '+nz(x)+') = '+(kind==='le'?'1 − P(X > '+nz(x)+')':'P(X > '+nz(x)+')')+' = '+fx(p,4),'P = '+fx(p,4))],
       draw:function(ctx,W,H,s,C){var c=chiCfg(k,kind==='le'?0:x,kind==='le'?x:1e9,[x],'P = '+fx(p,4),Math.max(chi2q(0.9985,k),x*1.3));c.shades[0].from=2;c.label.from=3;drawDensity(ctx,W,H,s,C,c);}};
   }
   var a=pick([2,3,4,5]),b=pick([3,4,6,8]),df=a+b,x=Math.round(df+pick([0,1,2])*Math.sqrt(2*df)),p=1-chi2cdf(x,df);
@@ -1671,7 +1668,7 @@ function genT(){
     steps:[
       S('Why t, not z','σ is replaced by s, which adds extra randomness. The standardized mean then follows a t distribution with n − 1 df, which has heavier tails than the normal (dashed).','T = (X̄ − μ₀)/(S/√n) ~ t_'+df),
       S('Compute the statistic','','t = ('+nz(xbar)+' − '+mu0+') / ('+s0+'/√'+n+') = '+nz(rd(xbar-mu0,4))+' / '+nz(rd(se,4)),'t = '+fx(t,3)),
-      S('Shade the tail(s)',tail==='two'?'Two-sided: count both tails beyond |t|.':'One-sided: count the tail in the direction of the alternative.',tail==='two'?'p = 2·P(T > |t|)':tail==='upper'?'p = P(T > t)':'p = P(T < t)'),
+      S('Shade the tail(s)',tail==='two'?'Two-sided: count both tails beyond |t|.':'One-sided: count the tail in the direction of the alternative.'),
       S('Evaluate','A t-table gives only critical values, so by table the tail probability is '+brk+'. A calculator gives the exact p-value.',ev+' = '+fx(p,4),'p-value = '+fx(p,4))
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,tCfg(df,t,tail,'p = '+fx(p,4),{mark:2,shade:3,label:4}));}
@@ -1700,16 +1697,16 @@ function genMom(){
   var sx=nz(rd(xb,4)),sm=nz(rd(m2,4));
   var cfg,steps,name;
   if(kind==='exp'){var l=1/xb;name='Exponential(λ)';
-    steps=[S('Population moment','The first population moment of an exponential.','E(X) = 1/λ'),S('Match to the sample','Set the population moment equal to the sample moment x̄.','1/λ = '+sx),S('Solve','','λ̂ = 1/x̄ = 1/'+sx,'λ̂ = '+fx(l,4))];
+    steps=[S('Population moment','For Exp(λ) the first moment is E(X) = 1/λ.'),S('Match to the sample','Set the population moment equal to the sample moment x̄.','1/λ = '+sx),S('Solve','','λ̂ = 1/x̄ = 1/'+sx,'λ̂ = '+fx(l,4))];
     cfg={f:function(x){return l*Math.exp(-l*x);},fitLabel:'Exp(λ̂ = '+fx(l,4)+')',ymax:l,pmf:false};}
   else if(kind==='poisson'){var lp=xb;name='Poisson(λ)';
-    steps=[S('Population moment','The first population moment of a Poisson.','E(X) = λ'),S('Match to the sample','','λ = x̄ = '+sx),S('Solve','The estimate is just the sample mean.','λ̂ = x̄','λ̂ = '+fx(lp,4))];
+    steps=[S('Population moment','For Poisson(λ), E(X) = λ.'),S('Match to the sample','','λ = x̄ = '+sx),S('Solve','The estimate is just the sample mean.','','λ̂ = '+fx(lp,4))];
     cfg={f:function(x){return ppmf(x,lp);},fitLabel:'Poisson(\u03BB\u0302 = '+fx(lp,2)+')',ymax:ppmf(Math.floor(lp),lp)*1.1,pmf:true};}
   else if(kind==='gamma'){var lg=xb/v2,ag=xb*lg;name='Gamma(α, λ)';
-    steps=[S('Two parameters need two moments','Match the population moments to the sample moments. For Gamma(α, λ) with rate λ:','E(X) = α/λ,    Var(X) = α/λ²'),S('Sample moments','Second sample moment m₂ = (1/n)Σxᵢ², and the sample variance version is m₂ − x̄².','x̄ = '+sx+'\nm₂ = '+sm+'\nm₂ − x̄² = '+nz(rd(v2,4))),S('Divide the two equations','Mean over variance cancels α.','λ̂ = x̄/(m₂ − x̄²) = '+sx+'/'+nz(rd(v2,4))+' = '+fx(lg,4)),S('Back-substitute','','α̂ = x̄·λ̂ = '+sx+' × '+fx(lg,4),'(α̂, λ̂) = ('+fx(ag,3)+', '+fx(lg,3)+')')];
+    steps=[S('Two parameters need two moments','For Gamma(α, λ) with rate λ: E(X) = α/λ and Var(X) = α/λ².'),S('Sample moments','Second sample moment m₂ = (1/n)Σxᵢ², and the sample variance version is m₂ − x̄².','x̄ = '+sx+'\nm₂ = '+sm+'\nm₂ − x̄² = '+nz(rd(v2,4))),S('Divide the two equations','Mean over variance cancels α.','λ̂ = x̄/(m₂ − x̄²) = '+sx+'/'+nz(rd(v2,4))+' = '+fx(lg,4)),S('Back-substitute','','α̂ = x̄·λ̂ = '+sx+' × '+fx(lg,4),'(α̂, λ̂) = ('+fx(ag,3)+', '+fx(lg,3)+')')];
     cfg={f:function(x){return gampdf(x,ag,lg);},fitLabel:'Gamma('+fx(ag,2)+', '+fx(lg,2)+')',ymax:gampdf(Math.max(0.01,(ag-1)/lg),ag,lg)||1,pmf:false};}
   else{name='Normal(μ, σ²)';var sg=Math.sqrt(v2);
-    steps=[S('Two parameters need two moments','Match the population moments to the sample moments.','E(X) = μ,    E(X²) = σ² + μ²'),S('Match both','','μ̂ = x̄ = '+sx+'\nm₂ = '+sm),S('Solve for the variance','σ² = E(X²) − μ², using the sample versions (note the divisor n, not n − 1).','σ̂² = m₂ − x̄² = '+sm+' − '+nz(rd(xb*xb,4)),'μ̂ = '+fx(xb,3)+',  σ̂² = '+fx(v2,3))];
+    steps=[S('Two parameters need two moments','E(X) = μ and E(X²) = σ² + μ².'),S('Match both','','μ̂ = x̄ = '+sx+'\nm₂ = '+sm),S('Solve for the variance','σ² = E(X²) − μ², using the sample versions (note the divisor n, not n − 1).','σ̂² = m₂ − x̄² = '+sm+' − '+nz(rd(xb*xb,4)),'μ̂ = '+fx(xb,3)+',  σ̂² = '+fx(v2,3))];
     cfg={f:function(x){return normPDF(x,xb,sg);},fitLabel:'N('+fx(xb,2)+', '+fx(v2,2)+')',ymax:normPDF(xb,xb,sg),pmf:false};}
   var x0=0,x1=Math.max(30,Math.max.apply(null,dat)+8);
   return {
@@ -1750,28 +1747,10 @@ function genMle(){
   } else if(kind==='normvar'){
     n=6;var mu=pick([10,20,50]);dat=[];for(var k=0;k<n;k++)dat.push(mu+rnd(-9,9));
     var ssq=sum(dat.map(function(v){return (v-mu)*(v-mu);})),lv=ssq/n;
-    var devs=dat.map(function(v){return (v-mu)*(v-mu);});
-    var devsSum=devs.join('+');
     var ll3=function(v){return -n/2*Math.log(v)-ssq/(2*v);};
     name='N('+mu+', σ²) with μ known';
-    steps=[
-      S('Write down the pdf','For X ~ N(μ, σ²), write the density with σ² as the unknown parameter. μ is treated as a known constant.',
-        '$$f(x;\\,\\sigma^2) = \\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\dfrac{(x-\\mu)^2}{2\\sigma^2}}'),
-      S('Form the likelihood','Observations are i.i.d., so L(σ²) = Π f(xᵢ; σ²). Factor out repeated terms.',
-        '$$\\begin{aligned}L(\\sigma^2)&=\\prod_{i=1}^{n}\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x_i-\\mu)^2}{2\\sigma^2}}\\\\[6pt]&=\\left(\\frac{1}{\\sigma\\sqrt{2\\pi}}\\right)^{\\!n}\\exp\\!\\left(-\\frac{\\sum(x_i-\\mu)^2}{2\\sigma^2}\\right)\\\\[6pt]&=(2\\pi\\sigma^2)^{-n/2}\\exp\\!\\left(-\\frac{\\sum(x_i-\\mu)^2}{2\\sigma^2}\\right)\\end{aligned}'),
-      S('Log-likelihood','Take ln. The product becomes a sum; ln does not move the maximum.',
-        '$$\\begin{aligned}\\ell(\\sigma^2)&=\\ln L=\\sum_{i=1}^{n}\\ln f(x_i)\\\\[4pt]&=\\sum_{i=1}^{n}\\!\\left[-\\tfrac{1}{2}\\ln(2\\pi\\sigma^2)-\\frac{(x_i-\\mu)^2}{2\\sigma^2}\\right]\\\\[4pt]&=-\\frac{n}{2}\\ln(2\\pi)-\\frac{n}{2}\\ln(\\sigma^2)-\\frac{\\sum(x_i-\\mu)^2}{2\\sigma^2}\\end{aligned}'),
-      S('Differentiate in σ² and set to zero','Let v = σ². Differentiate ℓ w.r.t. v, set = 0, then solve.',
-        '$$\\begin{aligned}\\frac{d\\ell}{dv}&=-\\frac{n}{2v}+\\frac{\\sum(x_i-\\mu)^2}{2v^2}=0\\\\[6pt]\\Rightarrow\\quad &\\sum(x_i-\\mu)^2=n\\,v\\\\[4pt]\\Rightarrow\\quad &\\hat{\\sigma}^2=\\frac{\\sum(x_i-\\mu)^2}{n}\\end{aligned}'),
-      S('Evaluate','Sum the squared deviations from the known μ = '+mu+', then divide by n.',
-        '$$\\begin{aligned}\\sum(x_i-\\mu)^2&='+devsSum+'\\\\[2pt]&='+ssq+'\\\\[8pt]\\hat{\\sigma}^2&=\\dfrac{'+ssq+'}{'+n+'}\\end{aligned}',
-        'σ̂² = '+fx(lv,4)),
-      S('Check unbiasedness','Each E[(Xᵢ−μ)²] = Var(Xᵢ) = σ² because μ is treated as a constant.',
-        '$$\\begin{aligned}E[\\hat{\\sigma}^2]&=\\frac{1}{n}\\sum_{i=1}^{n}E[(X_i-\\mu)^2]\\\\[4pt]&=\\frac{1}{n}\\sum_{i=1}^{n}\\operatorname{Var}(X_i)\\\\[4pt]&=\\frac{1}{n}\\cdot n\\sigma^2=\\sigma^2\\quad\\checkmark\\text{ unbiased}\\end{aligned}')
-    ];
+    steps=[S('Likelihood','','L(σ²) = (2πσ²)^(−n/2) exp(−Σ(xᵢ−μ)²/(2σ²))'),S('Log-likelihood','','ℓ = −(n/2)ln(2πσ²) − Σ(xᵢ−μ)²/(2σ²)'),S('Differentiate in σ² and set to zero','','∂ℓ/∂σ² = −n/(2σ²) + Σ(xᵢ−μ)²/(2σ⁴) = 0   ⇒   σ̂² = Σ(xᵢ−μ)²/n'),S('Evaluate and note the bias','With μ known this estimator is unbiased. If μ were replaced by x̄, dividing by n would be biased low and S² (divide by n−1) is the fix.','σ̂² = '+ssq+'/'+n,'σ̂² = '+fx(lv,4))];
     cfg={x0:lv*0.3,x1:lv*2.6,rel:function(v){return Math.exp(ll3(v)-ll3(lv));},mle:lv,mleLabel:'σ̂² = '+fx(lv,2),ylab:'L(σ²) / L(σ̂²)',th:3,extra:[]};
-    text='Let X₁, …, Xₙ be a sample from a N(μ, σ²) population. Determine the maximum likelihood estimator of σ² when μ is known. Is it an unbiased estimator?';
-    pills=['μ known','find MLE of σ²','check unbiasedness'];
   } else if(kind==='unif'){
     n=pick([4,5]);dat=[];for(var u=0;u<n;u++)dat.push(rnd(1,12));var mx=Math.max.apply(null,dat),xbu=sum(dat)/n,mom=2*xbu,cor=rd((n+1)/n*mx,3);
     name='Uniform[0, θ]';
@@ -1780,166 +1759,15 @@ function genMle(){
   } else {
     n=5;dat=[];for(var w=0;w<n;w++)dat.push(rd(rnd(20,60)/10,1));var mn=Math.min.apply(null,dat);
     name='shifted exponential, f(x) = e^(−(x−θ)) for x ≥ θ';
-    steps=[S('Likelihood','Every observation must be ≥ θ, otherwise its density is 0.','L(θ) = e^(−Σ(xᵢ−θ)) = e^(nθ − Σxᵢ)  if θ ≤ min(xᵢ), else 0'),S('Look at the shape','e^(nθ) grows as θ grows, so L is increasing up to the largest allowed value.','dL/dθ = n·e^(nθ − Σxᵢ) > 0'),S('Maximize by inspection','The derivative never equals zero, so the maximum sits at the boundary θ = min(xᵢ).','θ̂ = min(x₁, …, xₙ)','θ̂ = min(xᵢ) = '+nz(mn))];
+    steps=[S('Likelihood','Every observation must be ≥ θ, otherwise its density is 0.','L(θ) = e^(−Σ(xᵢ−θ)) = e^(nθ − Σxᵢ)  if θ ≤ min(xᵢ), else 0'),S('Look at the shape','e^(nθ) grows as θ grows, so L is increasing up to the largest allowed value.'),S('Maximize by inspection','The derivative never equals zero, so the maximum sits at the boundary θ = min(xᵢ).','','θ̂ = min(xᵢ) = '+nz(mn))];
     cfg={x0:mn-3/n-0.3,x1:mn+0.6,rel:function(t){return t>mn?0:Math.exp(n*(t-mn));},dom:[mn-3/n-0.3,mn],mle:mn,mleLabel:'θ̂ = '+nz(mn),ylab:'L(θ) / L(min)',th:2,extra:[]};
   }
   return {
     story:'You drew these numbers from '+name+': '+dat.join(', ')+'. Maximum likelihood means: try different settings of the distribution and pick the one that would make exactly these numbers the most likely to show up.',
-    text:text||('A random sample from '+name+' is '+dat.join(', ')+'. Find the maximum likelihood estimate.'),
-    pills:pills||['n = '+dat.length,'data: '+dat.join(', ')],
+    text:'A random sample from '+name+' is '+dat.join(', ')+'. Find the maximum likelihood estimate.',
+    pills:['n = '+dat.length,'data: '+dat.join(', ')],
     steps:steps,
     draw:function(ctx,W,H,s,C){drawLik(ctx,W,H,s,C,cfg);}
-  };
-}
-
-
-/* ================= Q1: ORDER STATISTICS ================= */
-function genOrderStat(){
-  var n=pick([3,4,5]),stat=pick(['min','max']);
-  var label=stat==='min'?'Y = min(X₁,…,X_'+n+')':'Y = max(X₁,…,X_'+n+')';
-  var EY_frac=stat==='min'?'θ/'+(n+1):''+n+'θ/'+(n+1);
-  var Vfrac=''+n+'θ²/('+(n+1)+'²·'+(n+2)+')';
-  var stepsMin=[
-    S('CDF via complement','P(Y > y) = P(all Xᵢ > y) by independence. For U[0,θ]: P(X > y) = 1 − y/θ.','P(Y > y) = (1 − y/θ)ⁿ   ⇒   F_Y(y) = 1 − (1 − y/θ)ⁿ'),
-    S('Differentiate for the pdf','f_Y(y) = F_Y′(y). Chain rule on (1 − y/θ)ⁿ.','f_Y(y) = n/θ · (1 − y/θ)^(n−1),    0 ≤ y ≤ θ'),
-    S('E(Y) via Beta integral','Substitute u = y/θ. E(Y) = nθ ∫₀¹ u(1−u)^(n−1) du = nθ·B(2,n).','B(2,n) = 1/(n(n+1))','E(Y) = θ/(n+1)'),
-    S('E(Y²)','Same substitution u = y/θ, now with u².','E(Y²) = nθ² ∫₀¹ u²(1−u)^(n−1) du = nθ²·B(3,n) = 2θ²/((n+1)(n+2))'),
-    S('Var(Y)','Subtract the square of the mean.','Var(Y) = E(Y²) − [E(Y)]² = 2θ²/((n+1)(n+2)) − θ²/(n+1)² = nθ²/((n+1)²(n+2))',Vfrac)
-  ];
-  var stepsMax=[
-    S('CDF directly','P(Y ≤ y) = P(all Xᵢ ≤ y) by independence. P(X ≤ y) = y/θ.','F_Y(y) = (y/θ)ⁿ'),
-    S('Differentiate for the pdf','f_Y(y) = F_Y′(y).','f_Y(y) = n/θ · (y/θ)^(n−1),    0 ≤ y ≤ θ'),
-    S('E(Y)','Substitute u = y/θ.','E(Y) = nθ ∫₀¹ u^n du = nθ/(n+1)',EY_frac),
-    S('E(Y²)','Same substitution, now with u².','E(Y²) = nθ² ∫₀¹ u^(n+1) du = nθ²/(n+2)'),
-    S('Var(Y)','Subtract the square of the mean.','Var(Y) = E(Y²) − [E(Y)]² = nθ²/(n+2) − n²θ²/(n+1)² = nθ²/((n+1)²(n+2))',Vfrac)
-  ];
-  var steps=stat==='min'?stepsMin:stepsMax;
-  var th=pick([4,5,6,8,10]);
-  var pdf=stat==='min'
-    ?function(y){return y>=0&&y<=th?n/th*Math.pow(1-y/th,n-1):0;}
-    :function(y){return y>=0&&y<=th?n/th*Math.pow(y/th,n-1):0;};
-  var EY=stat==='min'?th/(n+1):n*th/(n+1);
-  return {
-    text:'X₁,…,X_'+n+' are i.i.d. U[0,θ]. Let '+label+'. Derive the pdf of Y, then find E(Y) and Var(Y).',
-    pills:['n = '+n,'U[0,θ]',stat==='min'?'minimum':'maximum'],
-    steps:steps,
-    draw:function(ctx,W,H,s,C){
-      drawDensity(ctx,W,H,s,C,{x0:0,x1:th*1.15,ymax:n/th*1.3,ticks:niceTicks(0,th*1.15,6),curves:[{f:pdf,color:'accent',lw:2.6,from:0,x0:0.001,x1:th-0.001}],shades:[],vlines:[{x:EY,label:'E(Y) = '+nz(rd(EY,3)),color:'warn',from:3}],label:{text:'n = '+n+',  θ = '+th,from:1},title:label});
-    }
-  };
-}
-
-/* ================= Q3: PREDICTION ERROR (Xn+1 - X-bar_n) ================= */
-function genPredErr(){
-  var n=pick([4,5,9,15,24]);
-  var Vp=(n+1)/n;
-  var sd=Math.sqrt(Vp);
-  return {
-    text:'X₁,…,X_'+n+',X_'+(n+1)+' is a random sample from N(μ, 1). Let X̅_'+n+' = (1/'+n+')Σᵢ₌₁ⁿ Xᵢ. (a) State the distribution of X_'+(n+1)+' − X̅_'+n+'. (b) Find E[(X_'+(n+1)+' − X̅_'+n+')²].',
-    pills:['N(μ, 1)','n = '+n,'prediction error'],
-    steps:[
-      S('Distribution of X̅_'+n,'X̅_'+n+' = mean of '+n+' i.i.d. N(μ,1). Scaling a normal sum:','X̅_'+n+' ~ N(μ, 1/'+n+')'),
-      S('Independence','X_'+(n+1)+' is a new draw, independent of X₁,…,X_'+n+', hence independent of X̅_'+n+'.','Independent ⇒ Var(U − V) = Var(U) + Var(V)'),
-      S('Distribution of the difference','Var(X_'+(n+1)+' − X̅_'+n+') = 1 + 1/'+n+' = '+(n+1)+'/'+n+'. Mean = μ − μ = 0.','X_'+(n+1)+' − X̅_'+n+' ~ N(0, '+(n+1)+'/'+n+')'),
-      S('E[(X_'+(n+1)+' − X̅_'+n+')²]','For any W, E(W²) = Var(W) + [E(W)]². Here E(W) = 0 so E(W²) = Var(W).','E(W²) = Var(W) + [E(W)]² = '+(n+1)+'/'+n+' + 0²',(n+1)+'/'+n+' = '+fx((n+1)/n,4))
-    ],
-    draw:function(ctx,W,H,s,C){
-      var lim=4*sd;
-      drawDensity(ctx,W,H,s,C,{x0:-lim,x1:lim,ymax:normPDF(0,0,sd)*1.15,ticks:niceTicks(-lim,lim,8),curves:[{f:function(x){return normPDF(x,0,sd);},color:'accent',lw:2.6,from:0}],shades:[],vlines:[{x:0,label:'mean = 0',color:'warn',from:1}],label:{text:'N(0, '+(n+1)+'/'+n+')   SD = '+fx(sd,3),from:1},title:'X_'+(n+1)+' − X̅_'+n});
-    }
-  };
-}
-
-/* ================= Q4: CLT WITH DISCRETE POPULATION ================= */
-function genCLTDiscrete(){
-  var configs=[
-    {xs:[1,2,3],ps:[0.2,0.5,0.3],name:'items per order'},
-    {xs:[0,1,2,3],ps:[0.1,0.4,0.3,0.2],name:'defects per unit'},
-    {xs:[1,2,3,4],ps:[0.3,0.3,0.2,0.2],name:'customer rating'},
-    {xs:[0,1,2],ps:[0.3,0.5,0.2],name:'service calls per week'}
-  ];
-  var cfg=pick(configs);
-  var xs=cfg.xs,ps=cfg.ps;
-  var mu=0,ex2=0;
-  for(var i=0;i<xs.length;i++){mu+=xs[i]*ps[i];ex2+=xs[i]*xs[i]*ps[i];}
-  var sig2=ex2-mu*mu,sig=Math.sqrt(sig2);
-  var n=pick([50,100,200]);
-  var se=sig/Math.sqrt(n);
-  var delta=pick([1,2,3])*0.05*sig;
-  var c=rd(mu+delta,2);
-  var z=(c-mu)/se;
-  var pVal=1-Phi(z);
-  return {
-    text:'Population distribution for X ('+cfg.name+'): values '+xs.join(', ')+' with probabilities '+ps.map(function(v){return fx(v,2);}).join(', ')+'. A random sample of n = '+n+' is taken. (a) Find μ and σ. (b) State the sampling distribution of X̅. (c) Find P(X̅ > '+nz(c)+').',
-    pills:['μ = '+fx(mu,4),'σ = '+fx(sig,4),'n = '+n],
-    steps:[
-      S('Population mean and variance','E(X) = Σx·p(x),  Var(X) = E(X²) − [E(X)]².',xs.map(function(x,i){return x+'·'+fx(ps[i],2);}).join(' + ')+' = '+fx(mu,4)+'\nσ² = '+fx(sig2,4)+',   σ = '+fx(sig,4)),
-      S('CLT sampling distribution','n = '+n+' is large, so CLT applies regardless of the population shape.','X̅ ~ N('+fx(mu,4)+', σ²/n) approximately\nSE = σ/√n = '+fx(sig,4)+'/√'+n+' = '+fx(se,4)),
-      S('P(X̅ > '+nz(c)+')','Standardize to Z = (X̅ − μ)/SE.','Z = ('+nz(c)+' − '+fx(mu,4)+')/'+fx(se,4)+' = '+fx(z,4),'P(X̅ > '+nz(c)+') = P(Z > '+fx(z,4)+') = '+fx(pVal,4))
-    ],
-    draw:function(ctx,W,H,s,C){
-      var lo=mu-4*se,hi=mu+4*se;
-      drawDensity(ctx,W,H,s,C,{x0:lo,x1:hi,ymax:normPDF(mu,mu,se)*1.15,ticks:niceTicks(lo,hi,7),curves:[{f:function(x){return normPDF(x,mu,se);},color:'accent',lw:2.6,from:0}],shades:[{f:function(x){return normPDF(x,mu,se);},a:c,b:hi,color:'accent',alpha:0.3,from:3}],vlines:[{x:c,label:nz(c),color:'warn',from:3},{x:mu,label:'μ',color:'ink3',from:1,dash:[2,3]}],label:{text:'P = '+fx(pVal,4),from:3},title:'Sampling dist. of X̅ (CLT, n='+n+')'});
-    }
-  };
-}
-
-/* ================= Q7: SUM OF TWO UNIFORMS ================= */
-function genSumUnif(){
-  return {
-    text:'Let X₁ and X₂ be independent U[0,1]. Find the CDF and pdf of X = X₁ + X₂.',
-    pills:['X₁, X₂ ~ U[0,1]','X = X₁ + X₂','convolution'],
-    steps:[
-      S('Set up the CDF','P(X ≤ x) = P(X₁ + X₂ ≤ x). The pair (X₁, X₂) is uniform on the unit square. The event is the area of the square below the line X₁ + X₂ = x.','F_X(x) = P(X₁ + X₂ ≤ x) = area{(x₁, x₂) in [0,1]² : x₁ + x₂ ≤ x}'),
-      S('CDF for 0 ≤ x ≤ 1','The region X₁ + X₂ ≤ x is a triangle with legs of length x.','Area = x²/2','F_X(x) = x²/2'),
-      S('CDF for 1 < x ≤ 2','Use the complement: X₁ + X₂ > x is a triangle with legs 2 − x.','Area of complement = (2−x)²/2','F_X(x) = 1 − (2−x)²/2'),
-      S('Differentiate for the pdf','f_X(x) = F_X′(x). This is a Triangular(0,1,2) distribution with peak at x = 1.','f_X(x) = x     for 0 ≤ x ≤ 1\nf_X(x) = 2−x  for 1 < x ≤ 2','E(X) = 1,  Var(X) = 1/6')
-    ],
-    draw:function(ctx,W,H,s,C){
-      var f=function(x){return x>=0&&x<=1?x:x>1&&x<=2?2-x:0;};
-      drawDensity(ctx,W,H,s,C,{x0:-0.1,x1:2.3,ymax:1.25,ticks:[0,0.5,1,1.5,2],curves:[{f:f,color:'accent',lw:2.6,from:0,x0:0,x1:2}],shades:[],vlines:[{x:1,label:'peak at x = 1',color:'warn',from:2}],label:{text:'f(x) = x (0≤x≤1),  2−x (1<x≤2)',from:1},title:'pdf of X₁ + X₂'});
-    }
-  };
-}
-
-/* ================= Q8: PIECEWISE E[g(X)] ================= */
-function genPiecewiseE(){
-  var b=pick([4,5,6,8]);
-  var t1=rnd(1,Math.floor(b/2)),t2=rnd(Math.ceil(b/2)+1,b-1);
-  var v2=pick([50,100,150,200]),v3=pick([250,300,400,500]);
-  var f=1/b;
-  var p2=(t2-t1)*f,p3=(b-t2)*f;
-  var EgX=v2*p2+v3*p3;
-  return {
-    text:'X ~ U[0, '+b+']. The payout g(X) = $0 if X < '+t1+', $'+v2+' if '+t1+' ≤ X < '+t2+', $'+v3+' if '+t2+' ≤ X ≤ '+b+'. Find E[g(X)].',
-    pills:['X ~ U[0,'+b+']','LOTUS: E[g(X)] = ∫g(x)f(x)dx','f(x) = 1/'+b],
-    steps:[
-      S('Apply LOTUS','E[g(X)] = ∫₀^'+b+' g(x)·1/'+b+' dx. Because g is constant on each piece, this equals a weighted sum of g values by their probabilities.','= 0·P(X < '+t1+') + '+v2+'·P('+t1+' ≤ X < '+t2+') + '+v3+'·P('+t2+' ≤ X ≤ '+b+')'),
-      S('Compute each probability','For U[0,'+b+'], P(a ≤ X < b) = (b−a)/'+b+'.','P('+t1+' ≤ X < '+t2+') = '+(t2-t1)+'/'+b+' = '+fx(p2,4)+'\nP('+t2+' ≤ X ≤ '+b+') = '+(b-t2)+'/'+b+' = '+fx(p3,4)),
-      S('Combine','','E[g(X)] = '+v2+'·'+fx(p2,4)+' + '+v3+'·'+fx(p3,4),'= $'+fx(EgX,2))
-    ],
-    draw:function(ctx,W,H,s,C){
-      var ymax=v3*1.2;
-      var P=plot(W,H,{x0:0,x1:b*1.1,y0:0,y1:ymax,b:36,t:36});
-      axisX(ctx,P,C,[0,t1,t2,b],function(v){return String(v);});
-      var segs=[[0,t1,0,'ink3'],[t1,t2,v2,'sky'],[t2,b,v3,'accent']];
-      segs.forEach(function(seg){
-        ctx.fillStyle=C.a(seg[3],0.2);
-        ctx.fillRect(P.X(seg[0]),P.Y(ymax),P.X(seg[1])-P.X(seg[0]),P.Y(0)-P.Y(ymax));
-        if(s>=0){
-          ctx.strokeStyle=C[seg[3]];ctx.lineWidth=3;ctx.beginPath();
-          ctx.moveTo(P.X(seg[0]),P.Y(seg[2]));ctx.lineTo(P.X(seg[1]),P.Y(seg[2]));ctx.stroke();
-          T(ctx,'$'+seg[2],P.X((seg[0]+seg[1])/2),P.Y(seg[2])-12,C[seg[3]],12,'center',700);
-        }
-      });
-      if(s>=3){
-        var Ey=P.Y(EgX);
-        ctx.strokeStyle=C.warn;ctx.lineWidth=2;ctx.setLineDash([4,3]);
-        ctx.beginPath();ctx.moveTo(P.l,Ey);ctx.lineTo(P.W-P.r,Ey);ctx.stroke();ctx.setLineDash([]);
-        T(ctx,'E[g(X)] = $'+fx(EgX,2),P.W-P.r-4,Ey-10,C.warn,12,'right',700);
-      }
-      T(ctx,'g(X) payout',P.l+2,16,C.ink3,11.5);
-    }
   };
 }
 
@@ -2009,7 +1837,7 @@ function genCIt(){
       S('σ unknown means t','Replacing σ with s gives a t pivot with n − 1 degrees of freedom.','x̄ ± t_('+(side==='two'?'α/2':'α')+', n−1) · s/√n'),
       S('Critical value',side==='two'?'Two-sided: put α/2 = '+nz(rd(al/2,4))+' in each tail.':'One-sided: put all of α = '+nz(rd(al,4))+' in one tail.','t_('+nz(rd(a,4))+', '+df+') = '+fx(tc,3)),
       S('Margin of error','','SE = '+s0+'/√'+n+' = '+nz(rd(se,4))+'\nME = '+fx(tc,3)+' × '+nz(rd(se,4))+' = '+fx(me,3)),
-      S('Build the '+(side==='two'?'interval':'bound'),side==='lower'?'A lower bound only subtracts.':side==='upper'?'An upper bound only adds.':'Subtract and add.',side==='lower'?'x̄ − t·s/√n':side==='upper'?'x̄ + t·s/√n':'x̄ ± t·s/√n',iv)
+      S('Build the '+(side==='two'?'interval':'bound'),side==='lower'?'A lower bound only subtracts.':side==='upper'?'An upper bound only adds.':'Subtract and add.','',iv)
     ],
     draw:function(ctx,W,H,s,C){drawCI(ctx,W,H,s,C,{pf:f,x0:-lim,x1:lim,ymax:f(0),ticks:niceTicks(-lim,lim,8),shades:shades,crit:crit,mid:pc,pivot:'T ~ t_'+df,pe:xb,peLabel:'x̄ = '+nz(xb),me:me,L:L,U:U});}
   };
@@ -2185,8 +2013,8 @@ function genDuality(){
       pills:[pc+' CI','α = '+al,'('+fx(L,2)+', '+fx(U,2)+')'],
       steps:[
         S('Test and interval are the same information','A two-sided test at level α rejects H₀: μ = μ₀ exactly when μ₀ falls outside the (1 − α) confidence interval.','CI level '+pc+'  ↔  α = '+al,'','good','What H₀ and H₁ mean\nH₀ (null) = the claimed average you test (here '+nz(a)+' or '+nz(b)+').\nH₁ (alternative) = the true average is different from that claim (two-sided).\nThe interval is ('+fx(L,2)+', '+fx(U,2)+'), and α = '+al+'.'),
-        S('Check '+nz(a),nz(a)+(inA?' lies inside':' lies outside')+' ('+fx(L,2)+', '+fx(U,2)+').','Reject H₀: μ = μ₀  ⇔  μ₀ is outside ('+fx(L,2)+', '+fx(U,2)+')',inA?'Fail to reject H₀: μ = '+nz(a):'Reject H₀: μ = '+nz(a),inA?'warn':'bad'),
-        S('Check '+nz(b),nz(b)+(inB?' lies inside':' lies outside')+' ('+fx(L,2)+', '+fx(U,2)+').','Reject H₀: μ = μ₀  ⇔  μ₀ is outside ('+fx(L,2)+', '+fx(U,2)+')',inB?'Fail to reject H₀: μ = '+nz(b):'Reject H₀: μ = '+nz(b),inB?'warn':'bad')
+        S('Check '+nz(a),nz(a)+(inA?' lies inside':' lies outside')+' ('+fx(L,2)+', '+fx(U,2)+').','',inA?'Fail to reject H₀: μ = '+nz(a):'Reject H₀: μ = '+nz(a),inA?'warn':'bad'),
+        S('Check '+nz(b),nz(b)+(inB?' lies inside':' lies outside')+' ('+fx(L,2)+', '+fx(U,2)+').','',inB?'Fail to reject H₀: μ = '+nz(b):'Reject H₀: μ = '+nz(b),inB?'warn':'bad')
       ],
       draw:function(ctx,W,H,s,C){
         var lo=Math.min(L,a,b)-3,hi=Math.max(U,a,b)+3,P=plot(W,H,{x0:lo,x1:hi,y1:1,b:60,t:30}),y=H/2;
@@ -2238,7 +2066,7 @@ function genSetup(){
       S('Translate the claim into hypotheses','H₀ is the "nothing special" statement with an equals sign. H₁ is what the evidence would have to support.','H₀: '+sc.H0+'\nH₁: '+sc.Ha,'','good','What H₀ and H₁ mean\nH₀ (null) = the “nothing special” claim, always with an equals sign: '+sc.H0+'.\nH₁ (alternative) = what you suspect, and what the data would have to support: '+sc.Ha+'.'),
       S('Choose the statistic',known?'σ is known, so the standardized mean is exactly standard normal.':'σ is unknown and estimated by s, so the statistic follows t with n − 1 = '+df+' df.',known?'Z = (X̄ − μ₀)/(σ/√n)':'T = (X̄ − μ₀)/(S/√n)','','good','Formula used: '+(known?'z':'t')+' statistic\nX̄ = sample average\nμ₀ = value in H₀\n'+(known?'σ = known SD of one item':'S = SD estimated from the sample')+'\nn = '+n+' (items tested)'+(known?'':'\ndf = n − 1 = '+df)),
       S('Pick the tail','Because '+sc.why+'.',sc.tail==='two'?'two-sided: reject if |'+piv.toUpperCase()+'| > '+fx(cr,3):sc.tail==='upper'?'upper-tail: reject if '+piv.toUpperCase()+' > '+fx(cr,3):'lower-tail: reject if '+piv.toUpperCase()+' < −'+fx(cr,3),'','good','Where the cutoff comes from\nα = 0.05'+(sc.tail==='two'?' is split over two tails, 0.025 each':' goes all in one tail')+'\n'+(known?'z':'t')+'* = '+fx(cr,3)+' ('+(known?'z':'t')+'-table value for that tail area'+(known?'':' and '+df+' df')+')\nH₁ is '+sc.Ha+', so '+(sc.tail==='two'?'both tails count':sc.tail==='upper'?'the right tail counts':'the left tail counts')),
-      S('Remember what the decision means','Rejecting H₀ says the data are unlikely if H₀ were true. Failing to reject does not prove H₀, it only means the evidence was not strong enough.','Reject H₀ if the statistic is in the rejection region (equivalently p ≤ α); otherwise fail to reject',sc.tail==='two'?'Both tails, α/2 = 0.025 each':'One tail, α = 0.05 all on the '+(sc.tail==='upper'?'right':'left'),'warn')
+      S('Remember what the decision means','Rejecting H₀ says the data are unlikely if H₀ were true. Failing to reject does not prove H₀, it only means the evidence was not strong enough.','',sc.tail==='two'?'Both tails, α/2 = 0.025 each':'One tail, α = 0.05 all on the '+(sc.tail==='upper'?'right':'left'),'warn')
     ],
     draw:function(ctx,W,H,s,C){drawDensity(ctx,W,H,s,C,{x0:-lim,x1:lim,ymax:f(0),ticks:niceTicks(-lim,lim,8),curves:[{f:f,color:'accent',lw:2.6,from:0}],shades:sh,vlines:[{x:0,label:'H₀',color:'ink3',from:0,dash:[2,3]}],label:{text:'rejection region',color:'bad',from:3},title:(known?'standard normal':'t with '+df+' df')+' under H₀'});}
   };
@@ -3402,231 +3230,568 @@ function genSvd(){
   };
 }
 
-/* ================= ASSIGNMENT (REPLACE QUIZ 3): exact questions ================= */
-function asgQ(title,text,steps,drawFn){
-  return function(){return {story:'This is the exact question from the assignment. Work it on paper first, then step through the solution.',text:text,pills:['Assignment · '+title],steps:steps,draw:drawFn};};
+/* ================= PRACTICE EXAM (STAT 271 final): Q1 to Q12 ================= */
+var EXAM={fixed:true};
+function exShuffle(a){var b=a.slice(),i,j,t;for(i=b.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function exTerms(mu,k){var o=[],j,f=1;for(j=0;j<k;j++){if(j>0)f*=j;o.push(j===0?'1':j===1?nz(mu):nz(mu)+'^'+j+'/'+j+'!');}return o.join(' + ');}
+function exClock(m){var h=9+Math.floor(m/60),mm=m%60;return h+':'+(mm<10?'0':'')+nz(rd(mm,1));}
+
+/* ---------- Q1. True or false ---------- */
+function exQ1(){
+  var F=EXAM.fixed,U=F?['download times','seconds','milliseconds (ms)','ms',1000]:pick([['download times','seconds','milliseconds (ms)','ms',1000],['waiting times','minutes','seconds','seconds',60],['lengths','meters','centimeters','cm',100],['weights','kilograms','grams','g',1000]]);
+  var sd=F?2:pick([2,3,4,5]),f=U[4];
+  var base=[
+    {kind:'corr',t:'If the correlation between X and Y is zero, then X and Y must be independent.',v:false,
+      w:'Zero correlation only rules out a straight-line relationship. Take X symmetric around 0 and Y = X². Then Y is completely determined by X, so they are dependent, yet Cov(X, Y) = E(X³) − E(X)E(X²) = 0.',
+      tt:'If X and Y are independent, then the correlation between X and Y is zero.',tv:true,
+      tw:'Independence gives E(XY) = E(X)E(Y), so Cov(X, Y) = 0 and Corr(X, Y) = 0. The reverse is not true.'},
+    {kind:'scale',t:'The standard deviation of '+U[0]+' is '+sd+' '+U[1]+'. The values are converted from '+U[1]+' to '+U[2]+'. The new standard deviation is '+(sd*f)+' '+U[3]+'.',v:true,
+      w:'Changing units multiplies every value by '+f+'. That multiplies the standard deviation by '+f+' (and the variance by '+f+'²). So '+sd+' × '+f+' = '+(sd*f)+' '+U[3]+'.',
+      tt:'The standard deviation of '+U[0]+' is '+sd+' '+U[1]+'. The values are converted from '+U[1]+' to '+U[2]+'. The new standard deviation is '+(sd*f*f)+' '+U[3]+'.',tv:false,
+      tw:'Multiplying by '+f+' multiplies the SD by '+f+', not by '+f+'². The correct value is '+sd+' × '+f+' = '+(sd*f)+' '+U[3]+'.'},
+    {kind:'alpha',t:'Holding all other factors fixed, decreasing the significance level (α) generally increases both the probability of a Type I error and the probability of a Type II error.',v:false,
+      w:'α is the probability of a Type I error, so decreasing α decreases it. A smaller α pushes the cutoff further out. That makes it harder to reject H₀ even when Hₐ is true, so P(Type II) goes up.',
+      tt:'Holding all other factors fixed, decreasing the significance level (α) decreases the probability of a Type I error but increases the probability of a Type II error.',tv:true,
+      tw:'α is P(Type I), so it falls. A cutoff further out is harder to reach even when Hₐ is true, so P(Type II) rises.'},
+    {kind:'sse',t:'In a linear regression model with an intercept, the error variance is estimated by s² = SSE/(n−k−1), where SSE is the sum of squared residuals, n is the sample size, and k is the number of predictors, excluding the intercept.',v:true,
+      w:'The fitted line estimates k slopes plus the intercept, so k + 1 numbers are used up. The residuals keep n − k − 1 degrees of freedom, and dividing by that makes s² unbiased.',
+      tt:'In a linear regression model with an intercept, the error variance is estimated by s² = SSE/n, where SSE is the sum of squared residuals and n is the sample size.',tv:false,
+      tw:'Dividing by n would underestimate σ², because the fit already used k + 1 estimated parameters. The unbiased estimate divides by n − k − 1.'},
+    {kind:'tails',t:'Compared with the standard normal distribution N(0,1), the t-distribution has heavier tails, but it approaches N(0,1) as the degrees of freedom increase.',v:true,
+      w:'Estimating σ by S adds extra uncertainty, so t puts more probability in the tails. As the degrees of freedom grow, S gets close to σ and the t curve becomes N(0, 1).',
+      tt:'Compared with the standard normal distribution N(0,1), the t-distribution has lighter tails, but it approaches N(0,1) as the degrees of freedom increase.',tv:false,
+      tw:'The t-distribution has heavier tails, not lighter, because S adds uncertainty. It does approach N(0, 1) as the degrees of freedom grow.'},
+    {kind:'pdf',t:'If X is a continuous random variable, its probability density function must satisfy fX(x) ≤ 1 for every x.',v:false,
+      w:'Only the total area under a pdf has to equal 1, so its height can be larger than 1. Example: X ~ Exp(3) has f(0) = 3, and U[0, 0.5] has f(x) = 2 on its range.',
+      tt:'If X is a continuous random variable, its probability density function must satisfy fX(x) ≥ 0 for every x, and the total area under it equals 1.',tv:true,
+      tw:'A pdf can never be negative, and the total area under it is 1. It does not have to stay below 1.'}
+  ];
+  var items=base.map(function(b){var tw=!F&&Math.random()<0.5;return {kind:b.kind,t:tw?b.tt:b.t,v:tw?b.tv:b.v,w:tw?b.tw:b.w};});
+  if(!F)items=exShuffle(items);
+  return {
+    story:'Six statements about statistics. For each one, decide if it is always true or can be false. Each step gives the reason and a picture.',
+    text:'True or False (1 mark each):\n'+items.map(function(it,i){return (i+1)+'. '+it.t;}).join('\n'),
+    pills:[],
+    steps:items.map(function(it,i){return S('Statement '+(i+1)+': '+(it.v?'True':'False'),it.w,'',it.v?'True':'False',it.v?'good':'warn');}),
+    draw:function(ctx,W,H,s,C){exQ1Draw(ctx,W,H,s,C,items);}
+  };
 }
-/* ---- diagrams for the assignment questions ---- */
-function bpmf(k,n,p){return Math.exp(lgamma(n+1)-lgamma(k+1)-lgamma(n-k+1)+k*Math.log(p)+(n-k)*Math.log(1-p));}
-var thetaFmt=function(v){return v===0?'0':v===1?'θ':nz(v)+'θ';};
-function dAQ1(ctx,W,H,s,C){
-  drawDensity(ctx,W,H,s,C,{x0:0,x1:1,ymax:3,ticks:[0,0.25,0.5,0.75,1],tickFmt:thetaFmt,
-    curves:[{f:function(y){return 1-Math.pow(1-y,3);},color:'sky',lw:2,dash:[5,4],from:1},{f:function(y){return 3*Math.pow(1-y,2);},color:'accent',from:2}],
-    shades:[{f:function(y){return 3*Math.pow(1-y,2);},a:0,b:1,color:'accent',alpha:.14,from:2}],
-    vlines:[{x:0.25,label:'E(Y) = θ/4',color:'good',from:3}],
-    label:{text:'Var(Y) = 3θ²/80',from:5},sub:{text:'dashed: CDF F(y)   solid: pdf f(y)',from:1},title:'Y = min of 3 uniforms on [0, θ]'});
-}
-function dAQ2(ctx,W,H,s,C){
-  var n=6,ssq=24,mle=ssq/n,ll=function(v){return -n/2*Math.log(v)-ssq/(2*v);};
-  drawLik(ctx,W,H,s,C,{x0:1.2,x1:10.5,rel:function(v){return Math.exp(ll(v)-ll(mle));},mle:mle,mleLabel:'σ̂² = Σ(xᵢ−μ)²/n',ylab:'L(σ²) / L(σ̂²)   example: n = 6, Σ(xᵢ−μ)² = 24',th:4,extra:[]});
-}
-function dAQ3(ctx,W,H,s,C){
-  var n=5;
-  drawDensity(ctx,W,H,s,C,{x0:-4,x1:4,ymax:normPDF(0,0,Math.sqrt(1/n)),
-    curves:[{f:function(x){return normPDF(x,0,1);},color:'sky',lw:2,from:1},{f:function(x){return normPDF(x,0,Math.sqrt(1/n));},color:'good',lw:2,from:1},{f:function(x){return normPDF(x,0,Math.sqrt((n+1)/n));},color:'accent',from:3}],
-    vlines:[{x:0,label:'mean 0 (μ cancels)',color:'warn',from:2}],
-    label:{text:'N(0, (n+1)/n)',from:3},sub:{text:'blue: Xₙ₊₁   green: X̄ₙ   orange: difference',from:1},title:'drawn with n = 5, centered at μ'});
-}
-function dAQ4(ctx,W,H,s,C){
-  if(s<3){
-    var P=plot(W,H,{x0:0.4,x1:3.6,y1:0.62,t:48});
-    axisX(ctx,P,C,[1,2,3]);
-    bars(ctx,P,[1,2,3],[0.2,0.5,0.3],function(){return C.a('accent',.8);});
-    [[1,0.2],[2,0.5],[3,0.3]].forEach(function(b){T(ctx,String(b[1]),P.X(b[0]),P.Y(b[1])-6,C.ink,12,'center',700);});
-    if(s>=1)vline(ctx,P,2.1,C.warn,'μ = 2.1',{top:P.t+2});
-    T(ctx,'population: number of eyes X',P.l+2,18,C.ink3,11.5);
-    if(s>=2)T(ctx,'σ = 0.7',W-P.r-2,18,C.accent,14,'right',600);
-    return;
+function exQ1Draw(ctx,W,H,s,C,items){
+  var n=items.length,i,cw=Math.min(52,(W-24)/n);
+  for(i=0;i<n;i++){
+    var cx=W/2+(i-(n-1)/2)*cw,on=s>i,cur=s>0&&i===Math.min(s,n)-1;
+    ctx.beginPath();ctx.arc(cx,18,13,0,7);ctx.fillStyle=on?C.a(items[i].v?'good':'bad',0.35):C.surface;ctx.fill();ctx.strokeStyle=cur?C.accent:C.line;ctx.lineWidth=cur?3:1.6;ctx.stroke();
+    T(ctx,on?(items[i].v?'T':'F'):String(i+1),cx,22,on?C[items[i].v?'good':'bad']:C.ink3,12,'center',700);
   }
-  var sd=0.07,zt=[-3,-2,-1,0,1,2,3].map(function(z){return {x:2.1+z*sd,label:String(z)};});
-  drawDensity(ctx,W,H,s,C,{x0:1.85,x1:2.35,ymax:normPDF(2.1,2.1,sd),ticks:[1.9,2,2.1,2.2,2.3],
-    curves:[{f:function(x){return normPDF(x,2.1,sd);},color:'accent',from:3}],
-    shades:[{f:function(x){return normPDF(x,2.1,sd);},a:2.24,b:2.4,color:'bad',alpha:.4,from:5}],
-    vlines:[{x:2.1,label:'μ = 2.1',color:'warn',from:3},{x:2.24,label:'2.24',color:'bad',from:4}],
-    zrow:{from:4,name:'z',ticks:zt},label:{text:'P(X̄ > 2.24) ≈ 0.0228',from:5,color:'bad'},
-    sub:{text:'n = 5: too small, CLT not reliable',from:6,color:'warn'},title:'X̄ ≈ N(2.1, 0.07²), n = 100'});
-}
-function dAQ5(ctx,W,H,s,C){
-  var f=function(x){return Math.exp(-x/8)/8;};
-  drawDensity(ctx,W,H,s,C,{x0:0,x1:40,ymax:0.125,ticks:[0,8,16,24,32,40],
-    curves:[{f:f,color:'sky',from:0}],
-    shades:[{f:f,a:0,b:2,color:'warn',alpha:.3,from:4},{f:f,a:14,b:40,color:'warn',alpha:.3,from:4},{f:f,a:16,b:40,color:'bad',alpha:.45,from:5}],
-    vlines:[{x:8,label:'μ = 8',color:'good',from:1},{x:16,label:'16',color:'bad',from:1},{x:2,label:'8−6',color:'warn',from:3,align:'right'},{x:14,label:'8+6',color:'warn',from:3,align:'left'}],
-    label:{text:'exact P(X ≥ 16) = e⁻² ≈ 0.1353',from:5,color:'bad'},
-    sub:{text:s>=3?'Markov ≤ 0.5    Chebyshev ≤ 0.25':'Markov bound ≤ 0.5',from:2},title:'case (c): Exponential with mean 8'});
-}
-function dAQ6(ctx,W,H,s,C){
-  var ph=s<=1?1:s;
-  if(ph===1){drawPmf(ctx,W,H,s,C,{xs:[0,1,2,3,4,5,6,7,8],pmf:function(k){return ppmf(k,2);},inR:function(k){return k===0;},th:{hi:1,label:1,ov:99,vl:99,shade:99},label:'P(N = 0) = e⁻² ≈ 0.1353',title:'(a) Poisson(2): arrivals in 30 minutes'});return;}
-  if(ph===2){drawPmf(ctx,W,H,s,C,{xs:[0,1,2,3,4,5,6,7,8,9,10,11,12],pmf:function(k){return ppmf(k,4);},inR:function(k){return k>=3;},th:{hi:2,label:2,ov:99,vl:99,shade:99},label:'P(N ≥ 3) ≈ 0.7619',title:'(b) Poisson(4): arrivals in one hour'});return;}
-  if(ph===3){drawPmf(ctx,W,H,s,C,{xs:[0,1,2,3,4,5,6],pmf:function(k){return bpmf(k,6,0.5);},inR:function(k){return k===2;},th:{hi:3,label:3,ov:99,vl:99,shade:99},label:'P = 15/64 ≈ 0.2344',title:'(c) first-hour count ~ Binomial(6, 1/2)'});return;}
-  var f=function(t){return 4*Math.exp(-4*t);};
-  drawDensity(ctx,W,H,s,C,{x0:0,x1:1.5,ymax:4,ticks:[0,0.25,0.5,0.75,1,1.25,1.5],
-    curves:[{f:f,color:'accent',from:0}],shades:[{f:f,a:0,b:0.25,color:'bad',alpha:.4,from:0}],
-    vlines:[{x:0.25,label:'0.25 h',color:'bad',from:0}],label:{text:'P(T ≤ 0.25) = 1 − e⁻¹ ≈ 0.6321',from:0,color:'bad'},title:'(d) T ~ Exponential(4 per hour)'});
-}
-function dAQ7(ctx,W,H,s,C){
-  var side=Math.min(H-116,W*(s>=4?0.40:0.62)),L=44,Tp=46,X=function(v){return L+v*side;},Y=function(v){return Tp+side-v*side;};
-  ctx.save();ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.strokeRect(X(0),Y(1),side,side);ctx.restore();
-  T(ctx,'x₁',X(1),Y(0)+16,C.ink3,12,'right',600);T(ctx,'x₂',X(0)-6,Y(1)+4,C.ink3,12,'right',600);
-  T(ctx,'0',X(0),Y(0)+16,C.ink3,11,'center');T(ctx,'1',X(1),Y(0)+16,C.ink3,11,'center');
-  if(s<4)T(ctx,'(X₁, X₂) is uniform on the unit square',L,22,C.ink3,11.5);
-  if(s>=1){
-    var xs=s>=3?1.4:0.7,pts;
-    if(xs<=1)pts=[[0,0],[xs,0],[0,xs]];else pts=[[0,0],[1,0],[1,xs-1],[xs-1,1],[0,1]];
-    ctx.save();ctx.beginPath();pts.forEach(function(p,i){if(i)ctx.lineTo(X(p[0]),Y(p[1]));else ctx.moveTo(X(p[0]),Y(p[1]));});ctx.closePath();ctx.fillStyle=C.a('accent',.38);ctx.fill();ctx.restore();
-    var a=Math.min(xs,1),b=xs-a;
-    ctx.save();ctx.strokeStyle=C.bad;ctx.lineWidth=2.2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X(a),Y(b));ctx.lineTo(X(b),Y(a));ctx.stroke();ctx.restore();
-    T(ctx,'dashed line: x₁ + x₂ = '+xs,L,Y(0)+34,C.bad,12,'left',600);
-    T(ctx,s>=3?'area = 1 − (2 − x)²/2':'area = x²/2',L,Y(0)+52,C.accent,13,'left',700);
-  }
-  if(s>=4){
-    var P=plot(W,H,{x0:0,x1:2,y1:1.2,l:Math.round(L+side+60),r:18,t:46,b:34});
-    axisX(ctx,P,C,[0,0.5,1,1.5,2]);
-    var f=function(x){return x<=1?x:2-x;};
-    shade(ctx,P,f,0,2,C.a('accent',.2));curve(ctx,P,f,0,2,C.accent,2.6);
-    vline(ctx,P,1,C.warn,'x = 1',{top:P.t+2});
-    T(ctx,s>=5?'f(x) = x  or  2 − x':'pdf of X = X₁ + X₂',W-18,22,s>=5?C.accent:C.ink3,13,'right',600);
+  if(s<1){T(ctx,'Press Start: one picture per statement',W/2,H/2+4,C.ink3,13,'center');return;}
+  var it=items[Math.min(s,n)-1],y0=46,h=H-y0-8,k=it.kind,P,j,pts;
+  if(k==='corr'){
+    P=plot(W,h+y0,{x0:-2.4,x1:2.4,y0:-0.3,y1:4.6,l:30,r:24,t:y0,b:26});
+    axisX(ctx,P,C,[-2,-1,0,1,2]);
+    for(j=-2;j<=2.001;j+=0.2){ctx.beginPath();ctx.arc(P.X(j),P.Y(j*j),4,0,7);ctx.fillStyle=C.a('sky',0.6);ctx.fill();}
+    T(ctx,'Y = X²: correlation 0 but dependent',W/2,y0+6,C.sky,12,'center',700);
+    T(ctx,'zero correlation does not mean independent',W/2,y0+22,C.ink3,11,'center');
+  } else if(k==='scale'){
+    var bw=Math.min(90,W*0.22);
+    T(ctx,'old units',W/2,y0+10,C.ink3,11,'center');
+    ctx.fillStyle=C.a('accent',0.4);ctx.fillRect(W/2-bw/2,y0+18,bw,22);ctx.strokeStyle=C.accent;ctx.lineWidth=2;ctx.strokeRect(W/2-bw/2,y0+18,bw,22);T(ctx,'SD',W/2,y0+34,C.ink,12,'center',700);
+    T(ctx,'new units: every value × f, so SD × f',W/2,y0+66,C.ink3,11,'center');
+    var bw2=Math.min(W-60,bw*3.2);ctx.fillStyle=C.a('good',0.4);ctx.fillRect(W/2-bw2/2,y0+74,bw2,22);ctx.strokeStyle=C.good;ctx.strokeRect(W/2-bw2/2,y0+74,bw2,22);T(ctx,'f × SD  (variance × f²)',W/2,y0+90,C.ink,12,'center',700);
+  } else if(k==='alpha'){
+    P=plot(W,h+y0,{x0:-3.2,x1:6,y1:0.5,l:12,r:12,t:y0+6,b:26});
+    axisX(ctx,P,C,[]);
+    shade(ctx,P,function(x){return normPDF(x,0,1);},1.645,6,C.a('bad',0.45));
+    shade(ctx,P,function(x){return normPDF(x,2.5,1);},-3.2,1.645,C.a('sky',0.35));
+    curve(ctx,P,function(x){return normPDF(x,0,1);},-3.2,6,C.ink2,2);curve(ctx,P,function(x){return normPDF(x,2.5,1);},-3.2,6,C.accent,2);
+    vline(ctx,P,1.645,C.ink,'cutoff',{top:P.t+4});vline(ctx,P,2.33,C.good,'smaller α',{top:P.t+22,align:'left'});
+    T(ctx,'α (red)',P.X(2.1),P.Y(0.03)-6,C.bad,11,'left',700);T(ctx,'β (blue)',P.X(0.6),P.Y(0.2),C.sky,11,'center',700);
+    T(ctx,'H₀',P.X(0),P.Y(0.4)-6,C.ink2,11,'center',700);T(ctx,'Hₐ',P.X(2.5),P.Y(0.4)-6,C.accent,11,'center',700);
+  } else if(k==='sse'){
+    var lines=['n observations','minus k slopes and 1 intercept','residual degrees of freedom','df = n − k − 1','s² = SSE / (n − k − 1)'];
+    lines.forEach(function(L,q){T(ctx,L,W/2,y0+14+q*Math.min(26,h/5.5),q>=3?C.good:C.ink2,q>=3?14:12,'center',q>=3?700:500);});
+    for(j=0;j<12;j++){ctx.beginPath();ctx.arc(W/2-82+j*15,y0+h-8,4.5,0,7);ctx.fillStyle=j<8?C.a('accent',0.6):C.a('bad',0.6);ctx.fill();}
+    T(ctx,'used by the fit (red) vs. left over (blue-green)',W/2,y0+h-22,C.ink3,10.5,'center');
+  } else if(k==='tails'){
+    P=plot(W,h+y0,{x0:-4.5,x1:4.5,y1:0.45,l:12,r:12,t:y0+10,b:26});
+    axisX(ctx,P,C,[-4,-2,0,2,4]);
+    shade(ctx,P,function(x){return tpdf(x,3);},2.4,4.5,C.a('bad',0.35));shade(ctx,P,function(x){return tpdf(x,3);},-4.5,-2.4,C.a('bad',0.35));
+    curve(ctx,P,function(x){return normPDF(x,0,1);},-4.5,4.5,C.accent,2.4);curve(ctx,P,function(x){return tpdf(x,3);},-4.5,4.5,C.sky,2.4,[6,3]);
+    T(ctx,'N(0,1)',P.X(0.6),P.Y(0.36),C.accent,12,'left',700);T(ctx,'t (df = 3): heavier tails',P.X(2.5),P.Y(0.1),C.sky,11,'center',700);
+  } else {
+    P=plot(W,h+y0,{x0:0,x1:1.6,y1:3.6,l:30,r:14,t:y0+8,b:26});
+    axisX(ctx,P,C,[0,0.5,1,1.5]);
+    shade(ctx,P,function(x){return 3*Math.exp(-3*x);},0,1.6,C.a('accent',0.28));
+    curve(ctx,P,function(x){return 3*Math.exp(-3*x);},0,1.6,C.accent,2.6);
+    ctx.save();ctx.strokeStyle=C.bad;ctx.setLineDash([5,4]);ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(P.l,P.Y(1));ctx.lineTo(P.W-P.r,P.Y(1));ctx.stroke();ctx.restore();
+    T(ctx,'f = 1',P.W-P.r,P.Y(1)-5,C.bad,11,'right',700);T(ctx,'f(0) = 3 is above 1, area still 1',P.X(0.5),P.Y(2.6),C.accent,12,'left',700);
   }
 }
-function dAQ8(ctx,W,H,s,C){
-  var g=function(x){return x<1?0:x<3?100:300;};
-  drawDensity(ctx,W,H,s,C,{x0:0,x1:4,ymax:300,ticks:[0,1,2,3,4],
-    curves:[{f:g,color:'accent',from:0}],
-    shades:[{f:g,a:1,b:3,color:'sky',alpha:.35,from:2},{f:g,a:3,b:4,color:'bad',alpha:.35,from:2}],
-    vlines:[{x:1,label:'x = 1',color:'warn',from:1},{x:3,label:'x = 3',color:'warn',from:1}],
-    label:{text:'E[g(X)] = $125',from:3,color:'good'},sub:{text:'payout g: $0, $100, $300   f(x) = 1/4',from:1},title:'warranty payout g(X) on [0, 4]'});
+
+/* ---------- Q2. Chebyshev ---------- */
+function exQ2(){
+  var F=EXAM.fixed,mu,sd,k,lo,hi,p,d,n;
+  if(F){mu=2000;sd=250;lo=1600;hi=2400;p=0.9;d=100;}
+  else{mu=pick([1200,1500,2000,3000]);sd=pick([100,150,200,250,300]);k=pick([1.5,2,2.5,3]);lo=rd(mu-k*sd,0);hi=rd(mu+k*sd,0);p=pick([0.8,0.9,0.95]);d=Math.max(10,Math.round(sd*pick([0.4,0.5,0.6])/10)*10);}
+  k=(hi-mu)/sd;var bound=1-1/(k*k),nreal=sd*sd/((1-p)*d*d);n=Math.ceil(nreal-1e-9);
+  return {
+    story:'A computer lifetime has an average of '+mu+' hours with a typical spread of '+sd+' hours, and we do not know the exact shape. (a) How sure can we be that one computer lasts between '+lo+' and '+hi+' hours? (b) How many computers do we need so their average is close to '+mu+' with probability at least '+p+'?',
+    text:'The lifetime of a computer has a mean of '+mu+' hours with a standard deviation of '+sd+' hours.\n(a) [2 pts] What can you say about the probability that a randomly chosen computer will last between '+lo+' and '+hi+' hours?\n(b) [2 pts] How many computers are needed so as to ensure, with probability of at least '+p+', that their average lifetime would be within '+d+' hours of '+mu+' hours?',
+    pills:['μ = '+mu,'σ = '+sd,'interval ('+lo+', '+hi+')','within '+d,'probability ≥ '+p],
+    steps:[
+      S('Chebyshev’s inequality','The shape of the distribution is not given, so only Chebyshev works. For any random variable with mean μ and variance σ²:','P(|X − μ| < kσ) ≥ 1 − 1/k²'),
+      S('(a) Turn the interval into k','The interval is centered at μ. Find how many standard deviations its half-width is.','half-width = '+hi+' − '+mu+' = '+(hi-mu)+'\nk = '+(hi-mu)+' / '+sd+' = '+nz(rd(k,4)),'k = '+nz(rd(k,4))),
+      S('(a) The bound','Plug k into 1 − 1/k². The answer is a lower bound only, since the true probability depends on the unknown shape.','P('+lo+' < X < '+hi+') ≥ 1 − 1/'+nz(rd(k,4))+'² = 1 − '+fx(1/(k*k),4)+' = '+fx(bound,4),'At least '+fx(bound,3)+' (a lower bound).'),
+      S('(b) Mean and variance of the average','For n independent computers the average X̄ has the same mean and a smaller variance.','E(X̄) = '+mu+'\nVar(X̄) = σ²/n = '+(sd*sd)+'/n'),
+      S('(b) Chebyshev for X̄','We need P(|X̄ − μ| < d) ≥ p. Write Chebyshev with Var(X̄) and solve for n.','P(|X̄ − '+mu+'| < '+d+') ≥ 1 − (σ²/n)/'+d+'² ≥ '+p+'\n⇒ σ²/(n·'+d+'²) ≤ '+fx(1-p,4)+'\n⇒ n ≥ '+(sd*sd)+' / ('+fx(1-p,4)+' × '+(d*d)+') = '+nz(rd(nreal,3))),
+      S('(b) Round up','n must be a whole number, and a larger n only helps, so round up.','n = ⌈'+nz(rd(nreal,3))+'⌉ = '+n,'n = '+n+' computers','good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var ymax=normPDF(mu,mu,sd/Math.sqrt(Math.max(n,1)))*1.1;if(s<4)ymax=normPDF(mu,mu,sd)*1.45;
+      var P=plot(W,H,{x0:mu-4.2*sd,x1:mu+4.2*sd,y1:s>=4?ymax:normPDF(mu,mu,sd)*1.45,t:30,b:34});
+      axisX(ctx,P,C,niceTicks(P.x0,P.x1,6));
+      if(s>=3&&s<4){shade(ctx,P,function(x){return normPDF(x,mu,sd);},lo,hi,C.a('good',0.3));}
+      curve(ctx,P,function(x){return normPDF(x,mu,sd);},P.x0,P.x1,s>=4?C.ink3:C.accent,2.4,s<4?[6,3]:[3,3]);
+      T(ctx,'shape unknown (dashed = just an example)',P.l+2,16,C.ink3,11,'left');
+      vline(ctx,P,mu,C.ink,'μ = '+mu,{top:P.t+4});
+      if(s>=2&&s<4){vline(ctx,P,lo,C.warn,String(lo),{top:P.t+22,align:'right'});vline(ctx,P,hi,C.warn,String(hi),{top:P.t+22,align:'left'});T(ctx,'k = '+nz(rd(k,2))+' standard deviations each side',W/2,H-6,C.warn,11.5,'center',700);}
+      if(s>=3&&s<4)T(ctx,'P ≥ '+fx(bound,3),P.X(mu),P.Y(normPDF(mu,mu,sd)*0.45),C.good,15,'center',800);
+      if(s>=4){
+        var sdb=sd/Math.sqrt(n);
+        curve(ctx,P,function(x){return normPDF(x,mu,sdb);},P.x0,P.x1,C.accent,2.8);
+        shade(ctx,P,function(x){return normPDF(x,mu,sdb);},mu-d,mu+d,C.a('good',0.35));
+        vline(ctx,P,mu-d,C.good,'−'+d,{top:P.t+40,align:'right'});vline(ctx,P,mu+d,C.good,'+'+d,{top:P.t+40,align:'left'});
+        T(ctx,'average of n = '+n+' (spread σ/√n = '+fx(sdb,1)+')',W-14,H-6,C.accent,11.5,'right',700);
+      }
+    }
+  };
 }
-function dAQ9(ctx,W,H,s,C){
-  drawDensity(ctx,W,H,s,C,{x0:-4.5,x1:4.5,ymax:tpdf(0,4),ticks:[-4,-2,0,2,4],
-    curves:[{f:function(x){return tpdf(x,4);},color:'sky',from:0}],
-    shades:[{f:function(x){return tpdf(x,4);},a:1.533,b:5,color:'bad',alpha:.4,from:5}],
-    vlines:[{x:0,label:'H₀',color:'ink3',from:0,dash:[2,3]},{x:1.759,label:'t = 1.759',color:'good',from:4},{x:1.533,label:'1.533',color:'bad',from:5,align:'right'}],
-    label:{text:'t ≥ 1.533: reject H₀',from:6,color:'bad'},title:'t with 4 df under H₀'});
+
+/* ---------- Q3. Poisson approximation, CI and test, PCA ---------- */
+function exQ3(){
+  var F=EXAM.fixed,N,pp,lam,cc,L,m0,ang,l,i,pts=[];
+  if(F){N=800;pp=0.01;cc=2;L=8.5;m0=7;ang=45;l=[6.5,5.5,1.5,0.25,0.25];}
+  else{N=pick([500,800,1000,1200]);pp=pick([0.01,0.005,0.01,0.02]);if(N*pp<3)N=pick([800,1000]);cc=pick([1,2,3]);m0=pick([5,7,10,12]);L=Math.random()<0.6?m0+pick([0.5,1.5,2]):m0-pick([0.5,1,2]);ang=pick([0,45,90,135]);
+    l=[rd(4+Math.random()*4,1)];l.push(rd(l[0]*(0.3+Math.random()*0.65),1));l.push(rd(Math.random()*2+0.5,1));l.push(rd(Math.random()*0.6+0.1,2));l.push(rd(Math.random()*0.6+0.1,2));}
+  lam=N*pp;var q=1-pp,pc=pcdf(cc,lam),ans=1-pc,rej=m0<L,tot=sum(l),sh=(l[0]+l[1])/tot;
+  var VN={0:'V₁',45:'V₂',90:'V₃',135:'V₄'},u=[Math.cos(ang*Math.PI/180),Math.sin(ang*Math.PI/180)],v=[-u[1],u[0]];
+  for(i=0;i<46;i++){var a=rnorm()*2,b=rnorm()*0.45;pts.push([a*u[0]+b*v[0],a*u[1]+b*v[1]]);}
+  var fail=nz(rd(pp*100,2))+'%',okp=nz(rd((1-pp)*100,2))+'%';
+  return {
+    story:'(I) A scanner misses '+fail+' of '+N+' people. How likely is it that more than '+cc+' people get missed? (II) A one-sided 95% range for μ is ('+L+', ∞). What does it say about testing H₀: μ = '+m0+'? (III) Which arrow best follows the stretch of the cloud, and what share of the total spread do the first two main directions carry?',
+    text:'(I) [5 pts] A facial recognition system correctly identifies '+okp+' of the individuals who pass in front of its scanner. Using an appropriate approximation, find the probability that more than '+cc+' individuals will not be correctly recognized out of '+N+' individuals passing through the system.\n(II) [2 pts] Based on a random sample, the 95% one-sided confidence interval for the unknown mean μ is ('+L+', ∞). What can you conclude about this testing: H₀: μ = '+m0+' vs Hₐ: μ > '+m0+'?\n(III) [3 pts] A scatter plot is shown with four possible directions V₁, ..., V₄. Which direction is the first principal component (PC1)? Suppose the eigenvalues of Σₓ are λ₁ = '+l[0]+', λ₂ = '+l[1]+', λ₃ = '+l[2]+', λ₄ = '+l[3]+', λ₅ = '+l[4]+'. What proportion of the total variance is explained by the first two principal components?',
+    pills:['n = '+N,'p(miss) = '+pp,'more than '+cc,'CI ('+L+', ∞)','H₀: μ = '+m0,'λ = ('+l.join(', ')+')'],
+    steps:[
+      S('(I) Recognize the distribution','Let X = number of people not recognized. Each of the '+N+' people is missed with the same small probability, independently, so X is binomial.','X ~ Bin(n = '+N+', p = '+pp+')\nn is large and p is small'),
+      S('(I) Poisson approximation','For large n and small p, Bin(n, p) is close to Poisson(λ) with λ = np.','λ = '+N+' × '+pp+' = '+nz(rd(lam,4))+'\nX ≈ Poisson('+nz(rd(lam,4))+')','X ≈ Poisson('+nz(rd(lam,4))+')'),
+      S('(I) Use the complement','"More than '+cc+'" has many values, so subtract the short list from 1.','P(X > '+cc+') = 1 − P(X ≤ '+cc+')\n= 1 − e^−'+nz(rd(lam,4))+' ('+exTerms(lam,cc+1)+')\n= 1 − '+fx(pc,5)+' = '+fx(ans,5),'P(X > '+cc+') ≈ '+fx(ans,4),'good'),
+      S('(II) One-sided CI and the test','A 95% one-sided lower bound (L, ∞) goes with a one-sided test at α = 5%. H₀: μ = μ₀ is rejected exactly when μ₀ is NOT inside the interval.','L = '+L+',  μ₀ = '+m0+'\n'+m0+(rej?' < ':' ≥ ')+L+'  ⇒  '+m0+(rej?' is outside':' is inside')+' ('+L+', ∞)'),
+      S('(II) Conclusion','Read the position of μ₀ against the interval.',rej?'μ₀ = '+m0+' is below the lower bound '+L+', so it is not a plausible value of μ.':'μ₀ = '+m0+' is inside the interval, so it is still a plausible value of μ.',rej?'Reject H₀ at the 5% level: evidence that μ > '+m0+'.':'Fail to reject H₀ at the 5% level: no evidence that μ > '+m0+'.',rej?'bad':'warn'),
+      S('(III) First principal component','PC1 is the direction along which the data vary the most. Here the points are stretched along one of the four arrows.','Most spread is along '+VN[ang]+'.','PC1 = '+VN[ang],'good'),
+      S('(III) Proportion of variance','The total variance is the sum of all eigenvalues. The first two PCs explain (λ₁ + λ₂) / total.','total = '+l.join(' + ')+' = '+nz(rd(tot,3))+'\n(λ₁ + λ₂)/total = ('+l[0]+' + '+l[1]+') / '+nz(rd(tot,3))+' = '+fx(sh,4),'First two PCs explain '+fx(sh*100,1)+'% of the variance.','good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var i;
+      if(s<=3){
+        var mx=Math.ceil(lam+4.5*Math.sqrt(lam)),xs=[];for(i=0;i<=mx;i++)xs.push(i);
+        var ys=xs.map(function(k){return ppmf(k,lam);}),P=plot(W,H,{x0:-0.8,x1:mx+0.8,y1:Math.max.apply(null,ys)*1.3,t:34,b:34});
+        axisX(ctx,P,C,niceTicks(0,mx,10));
+        bars(ctx,P,xs,ys,function(x){return (s>=3&&x>cc)?C.a('accent',0.85):(s>=3?C.a('ink',0.26):C.a('sky',0.5));});
+        T(ctx,s>=2?'X ≈ Poisson('+nz(rd(lam,4))+')':'X ~ Bin('+N+', '+pp+')',P.l+2,18,C.ink3,12,'left',700);
+        if(s>=3)T(ctx,'P(X > '+cc+') ≈ '+fx(ans,4),W-14,18,C.accent,13,'right',700);
+        return;
+      }
+      if(s<=5){
+        var P2=plot(W,H,{x0:Math.min(m0,L)-3,x1:Math.max(m0,L)+5,y1:1,t:30,b:44});
+        axisX(ctx,P2,C,niceTicks(P2.x0,P2.x1,8));
+        var yb=P2.Y(0.45);ctx.save();ctx.strokeStyle=C.accent;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(P2.X(L),yb);ctx.lineTo(P2.W-P2.r-14,yb);ctx.stroke();
+        ctx.fillStyle=C.accent;ctx.beginPath();ctx.moveTo(P2.W-P2.r,yb);ctx.lineTo(P2.W-P2.r-14,yb-7);ctx.lineTo(P2.W-P2.r-14,yb+7);ctx.closePath();ctx.fill();ctx.restore();
+        ctx.beginPath();ctx.arc(P2.X(L),yb,6,0,7);ctx.fillStyle=C.accent;ctx.fill();T(ctx,'95% CI from '+L+' to ∞',P2.X(L),yb-14,C.accent,12,'left',700);
+        if(s>=5){ctx.beginPath();ctx.arc(P2.X(m0),yb,7,0,7);ctx.fillStyle=C.a(rej?'bad':'good',0.8);ctx.fill();T(ctx,'μ₀ = '+m0,P2.X(m0),yb+26,C[rej?'bad':'good'],13,'center',700);T(ctx,rej?'outside, so reject H₀':'inside, so keep H₀',P2.X(m0),yb+42,C[rej?'bad':'good'],11.5,'center',700);}
+        else T(ctx,'is μ₀ = '+m0+' inside the interval?',W/2,H-8,C.ink3,11.5,'center');
+        return;
+      }
+      var R=3.4,Pp=plot(W,H,{x0:-R,x1:R,y0:-R,y1:R,l:20,r:20,t:24,b:(s>=7?58:22)}),sc=Math.min(Pp.pw,Pp.ph)/(2*R),cx=Pp.X(0),cy=Pp.Y(0);
+      var X=function(a){return cx+a*sc;},Y=function(a){return cy-a*sc;};
+      pts.forEach(function(pt){ctx.beginPath();ctx.arc(X(pt[0]),Y(pt[1]),3.2,0,7);ctx.fillStyle=C.a('sky',0.6);ctx.fill();});
+      [[0,'V₁'],[45,'V₂'],[90,'V₃'],[135,'V₄']].forEach(function(d){
+        var r=d[0]*Math.PI/180,hit=s>=6&&d[0]===ang,L2=R*0.95;ctx.save();ctx.strokeStyle=hit?C.good:C.ink3;ctx.lineWidth=hit?3.4:1.6;ctx.beginPath();ctx.moveTo(X(-Math.cos(r)*L2),Y(-Math.sin(r)*L2));ctx.lineTo(X(Math.cos(r)*L2),Y(Math.sin(r)*L2));ctx.stroke();ctx.restore();
+        T(ctx,d[1],X(Math.cos(r)*L2)+(Math.cos(r)>=0?4:-4),Y(Math.sin(r)*L2)-4,hit?C.good:C.ink2,12,Math.cos(r)>=-0.01?'left':'right',700);
+      });
+      if(s>=7){var bw=Math.min(40,Pp.pw/6),bx=W/2-bw*2.5-6,mm=Math.max.apply(null,l);
+        for(i=0;i<5;i++){var hh=l[i]/mm*28;ctx.fillStyle=C.a(i<2?'good':'ink',i<2?0.7:0.25);ctx.fillRect(bx+i*(bw+3),H-14-hh,bw,hh);T(ctx,'λ'+(i+1),bx+i*(bw+3)+bw/2,H-3,C.ink3,10,'center');}
+        T(ctx,'first two = '+fx(sh*100,1)+'%',W/2,H-48,C.good,12,'center',700);}
+    }
+  };
 }
-function dAQ10(ctx,W,H,s,C){
-  var f=function(x){return fPDF(x,2,33);};
-  drawDensity(ctx,W,H,s,C,{x0:0,x1:6,ymax:1,ticks:[0,1,2,3,4,5,6],
-    curves:[{f:f,color:'sky',from:0}],
-    shades:[{f:f,a:3.28,b:6,color:'bad',alpha:.4,from:6}],
-    vlines:[{x:2.33,label:'F = 2.33',color:'good',from:5},{x:3.28,label:'3.28',color:'bad',from:6,align:'left'}],
-    label:{text:'F < 3.28: fail to reject',from:6,color:'warn'},title:'F with (2, 33) df under H₀'});
+
+/* ---------- Q4. t interval choice and server lifetime ---------- */
+function exQ4(){
+  var F=EXAM.fixed,nn=F?13:pick([9,13,16,21]),df=nn-1,tA=rd(tq(0.96,df),2),tB=rd(tq(0.975,df),2),tC=rd(tq(0.99,df),2);
+  if(F){tA=1.91;tB=2.18;tC=2.68;}
+  var opts=[{l:'A',a:4,b:1,w:rd(tA+tC,2)},{l:'B',a:2.5,b:2.5,w:rd(tB+tB,2)},{l:'C',a:1,b:4,w:rd(tC+tA,2)}];
+  var best=1,m1=F?600:pick([300,600,900]),m2=F?400:pick([200,400,600]),el=F?90:pick([30,60,90]),tt=F?150:pick([100,150,200,250]);
+  var lamS=1/m1+2/m2,mean=1/lamS,pr=Math.exp(-lamS*tt),rate=nz(rd(lamS,6));
+  var lamTxt='1/'+m1+' + 1/'+m2+' + 1/'+m2+' = '+nz(rd(lamS,6))+' = 1/'+nz(rd(mean,3));
+  return {
+    story:'(I) Three ways to split the 5% error chance between the two ends of a t interval for μ. Which gives the shortest, most precise interval? (II) A system works only while 3 servers all work, and their lifetimes are exponential. They have all survived '+el+' days. How much longer will the system last on average, and how likely is it to last at least '+tt+' more days?',
+    text:'(I) [3 pts] Let X₁, ..., X'+nn+' be a random sample from N(μ, σ²) with σ² unknown. Someone intends to obtain a 95% CI of μ: ( X̄ − t₁₋ₐ,df=n−1 √(S²/n), X̄ + t₁₋ᵦ,df=n−1 √(S²/n) ) with a ≥ 0, b ≥ 0 and a + b = 5%. Which of the three choices is best, judged by the precision (width) of the CI?\nA. a = 4% and b = 1%   B. a = 2.5% and b = 2.5%   C. a = 1% and b = 4%\nNote that t₀.₉₆,df='+df+' = '+tA+', t₀.₉₇₅,df='+df+' = '+tB+', t₀.₉₉,df='+df+' = '+tC+'.\n(II) [2 pts] A distributed database system requires 3 servers to remain operational in order to function properly. The lifetime of the primary server is exponentially distributed with a mean of '+m1+' days, while the lifetimes of the other 2 servers are independently exponentially distributed, each with a mean of '+m2+' days. All servers were installed '+el+' days ago and are still functioning. Find the average remaining time that the database system will continue to function and the chance that it will continue to function at least '+tt+' more days. Show detailed work.',
+    pills:['n = '+nn,'df = '+df,'t₀.₉₆ = '+tA,'t₀.₉₇₅ = '+tB,'t₀.₉₉ = '+tC,'means '+m1+', '+m2+', '+m2+' days','survived '+el+' days','at least '+tt+' more'],
+    steps:[
+      S('(I) Width of the interval','The width is upper limit minus lower limit. Only the two t values change with a and b, because S and n are the same for every choice.','width = (t₁₋ₐ + t₁₋ᵦ) × √(S²/n)\nSo compare t₁₋ₐ + t₁₋ᵦ.'),
+      S('(I) Compare A, B and C','Look up the t value for each tail probability and add the two.',opts.map(function(o){return o.l+': a = '+o.a+'%, b = '+o.b+'%  ⇒  '+(o.l==='B'?tB+' + '+tB:o.l==='A'?tA+' + '+tC:tC+' + '+tA)+' = '+fx(o.w,2);}).join('\n')),
+      S('(I) Best choice','The shortest interval has the smallest sum. Because the t quantile grows faster in the tails, splitting the error equally (a = b) always gives the shortest interval.','B: '+fx(opts[1].w,2)+' < '+fx(opts[0].w,2)+' = '+fx(opts[2].w,2),'Choice B (a = b = 2.5%) is best.','good'),
+      S('(II) The system works only while all 3 servers work','The system needs all 3 servers (the primary and the other 2), so it fails at the first failure. Its lifetime is the minimum of 3 exponentials. (The exam says four servers, but only these three are listed, and the numbers only work for them.)','T = min(T₁, T₂, T₃)\nT₁ ~ Exp(1/'+m1+'), T₂ and T₃ ~ Exp(1/'+m2+')'),
+      S('(II) Rate of the minimum','The minimum of independent exponentials is exponential, and its rate is the sum of the rates.','λ = '+lamTxt,'T ~ Exp(λ = '+rate+')'),
+      S('(II) Memoryless property','The servers are still working after '+el+' days, but exponential lifetimes forget the past. The remaining time has the same exponential distribution.','E(remaining) = 1/λ = '+nz(rd(mean,3))+' days\nP(remaining ≥ '+tt+') = e^(−λ·'+tt+') = e^(−'+nz(rd(lamS*tt,4))+') = '+fx(pr,4),'Average remaining time: '+nz(rd(mean,2))+' days. P(at least '+tt+' more days) = '+fx(pr,4)+'.','good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      if(s<=3){
+        var mxw=Math.max.apply(null,opts.map(function(o){return o.w;})),P=plot(W,H,{x0:0.3,x1:3.7,y0:0,y1:mxw*1.25,l:30,r:14,t:30,b:34});
+        axisX(ctx,P,C,[]);T(ctx,'CI width = (t + t) × √(S²/n)',P.l+2,16,C.ink3,11,'left');
+        opts.forEach(function(o,i){
+          if(s<2){T(ctx,o.l,P.X(i+1),P.Y(0)+16,C.ink,13,'center',700);return;}
+          var hh=P.Y(0)-P.Y(o.w),good=s>=3&&i===best,bw=Math.min(70,P.pw/4);
+          ctx.fillStyle=C.a(good?'good':'sky',0.45);ctx.fillRect(P.X(i+1)-bw/2,P.Y(o.w),bw,hh);ctx.strokeStyle=good?C.good:C.sky;ctx.lineWidth=2.2;ctx.strokeRect(P.X(i+1)-bw/2,P.Y(o.w),bw,hh);
+          T(ctx,fx(o.w,2),P.X(i+1),P.Y(o.w)-6,C.ink,12,'center',700);T(ctx,o.l+'  ('+o.a+'%, '+o.b+'%)',P.X(i+1),P.Y(0)+16,good?C.good:C.ink,12,'center',700);
+        });
+        return;
+      }
+      var xm=Math.max(5*mean,tt*1.6),P2=plot(W,H,{x0:0,x1:xm,y1:lamS*1.2,t:34,b:36});
+      axisX(ctx,P2,C,niceTicks(0,xm,6));
+      if(s>=6)shade(ctx,P2,function(x){return lamS*Math.exp(-lamS*x);},tt,xm,C.a('good',0.35));
+      curve(ctx,P2,function(x){return lamS*Math.exp(-lamS*x);},0,xm,C.accent,2.6);
+      T(ctx,'remaining time T ~ Exp(λ = '+rate+')',P2.l+2,18,C.ink3,11.5,'left');
+      if(s>=5)vline(ctx,P2,mean,C.warn,'mean '+nz(rd(mean,1)),{top:P2.t+4,align:'left'});
+      if(s>=6){vline(ctx,P2,tt,C.good,String(tt),{top:P2.t+22,align:'left'});T(ctx,'P(T ≥ '+tt+') = '+fx(pr,4),W-14,18,C.good,13,'right',700);}
+    }
+  };
 }
-function dAQ11(ctx,W,H,s,C){
-  var f=function(y){return y>=0.2&&y<=0.6?2.5:0;};
-  drawDensity(ctx,W,H,s,C,{x0:0,x1:0.8,ymax:2.5,ticks:[0,0.2,0.4,0.6,0.8],
-    curves:[{f:f,color:'accent',from:0}],
-    shades:[{f:f,a:0.2,b:0.6,color:'accent',alpha:.2,from:0}],
-    vlines:[{x:0.4,label:'E(Y) = 0.4',color:'good',from:1}],
-    sub:{text:'Var(Y) = 0.16/12 = 1/75',from:4},label:{text:'Var(X) = 31/75 ≈ 0.4133',from:5,color:'good'},title:'Y ~ U(0.2, 0.6): density 2.5'});
+
+/* ---------- Q5. Poisson process ---------- */
+function exQ5(){
+  var F=EXAM.fixed,lam,a,k,W2,nn,t1,j,e,i;
+  if(F){lam=6;a=20;k=2;W2=30;nn=3;t1=10;j=1;e=10;}
+  else{lam=pick([4,5,6,10,12]);a=pick([15,20,30,40]);k=pick([1,2,3]);W2=pick([30,40,60]);nn=pick([2,3,4]);t1=pick([10,15,20]);if(t1>=W2)t1=Math.round(W2/3);j=pick([1,2].filter(function(v){return v<=nn;}));e=pick([10,15,20]);}
+  var mu=lam*a/60,pa=1-pcdf(k-1,mu),pb=t1/W2,pB=bpmf(j,nn,pb),gap=60/lam,first=exClock(rd(e+gap,2)),tEnd=Math.max(W2,a,e+gap)+4;
+  var dots=[];for(i=0;i<j;i++)dots.push(rd(0.6+Math.random()*(t1-1.2),1));for(i=0;i<nn-j;i++)dots.push(rd(t1+0.6+Math.random()*(W2-t1-1.2),1));
+  dots.sort(function(x,y){return x-y;});
+  var binom=function(n,r){var c=1,q;for(q=1;q<=r;q++)c=c*(n-r+q)/q;return Math.round(c);};
+  return {
+    story:'Requests reach a server at random, on average '+lam+' per hour, starting at 9:00 AM. (a) How likely are at least '+k+' requests in the first '+a+' minutes? (b) If we know exactly '+nn+' arrived in the first '+W2+' minutes, how likely is it that exactly '+j+' came in the first '+t1+' minutes? (c) If none arrived by '+exClock(e)+', when do we expect the first one?',
+    text:'Requests arrive at a server according to a Poisson process at a rate of '+lam+' requests per hour. Observation begins at 9:00 AM.\n(a) [2 pts] What is the probability that at least '+k+' request'+(k>1?'s':'')+' arrive'+(k>1?'':'s')+' during the first '+a+'-minute period?\n(b) [2 pts] Given that exactly '+nn+' requests arrive between 9:00 AM and '+exClock(W2)+', find the probability that exactly '+j+' arrive'+(j>1?'':'s')+' before '+exClock(t1)+'.\n(c) [1 pt] No requests have arrived by '+exClock(e)+'. At what time is the 1st request expected to arrive?',
+    pills:['rate = '+lam+' per hour','first '+a+' min','at least '+k,'given '+nn+' in '+W2+' min','exactly '+j+' before '+exClock(t1),'none until '+exClock(e)],
+    steps:[
+      S('(a) Count over the interval','In a Poisson process the number of arrivals in a window of length t is Poisson(λt). Convert minutes to hours first.','λt = '+lam+' × '+a+'/60 = '+nz(rd(mu,4)),'N ~ Poisson('+nz(rd(mu,4))+')'),
+      S('(a) At least '+k,'Use the complement: P(N ≥ '+k+') = 1 − P(N ≤ '+(k-1)+').','P(N ≥ '+k+') = 1 − e^−'+nz(rd(mu,4))+' ('+exTerms(mu,k)+')\n= 1 − '+fx(1-pa,5)+' = '+fx(pa,5),'P(at least '+k+') ≈ '+fx(pa,4),'good'),
+      S('(b) Given the count, arrivals are uniform','Given exactly '+nn+' arrivals in [0, '+W2+'] minutes, each arrival time is independent and uniform on that window.','Each of the '+nn+' arrivals lands before '+exClock(t1)+' with probability '+t1+'/'+W2+' = '+nz(rd(pb,4))),
+      S('(b) Binomial count','So the number of arrivals before '+exClock(t1)+' is binomial with n = '+nn+' and p = '+nz(rd(pb,4))+'.','Y ~ Bin('+nn+', '+nz(rd(pb,4))+')\nP(Y = '+j+') = C('+nn+','+j+') ('+nz(rd(pb,4))+')^'+j+' ('+nz(rd(1-pb,4))+')^'+(nn-j)+'\n= '+binom(nn,j)+' × '+fx(Math.pow(pb,j),4)+' × '+fx(Math.pow(1-pb,nn-j),4)+' = '+fx(pB,4),'P(exactly '+j+') ≈ '+fx(pB,4),'good'),
+      S('(c) Memoryless waiting time','The time to the next arrival is exponential, and exponentials forget the past. Having no arrivals until '+exClock(e)+' changes nothing.','Mean wait = 1/λ = 60/'+lam+' = '+nz(rd(gap,3))+' minutes\nExpected arrival = '+exClock(e)+' + '+nz(rd(gap,3))+' min = '+first,'The 1st request is expected at '+first+'.','good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var P=plot(W,H,{x0:0,x1:tEnd,y1:1,l:20,r:20,t:30,b:30}),by=P.t+Math.min(100,P.ph*0.42),i2;
+      ctx.save();ctx.strokeStyle=C.ink3;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P.l,by);ctx.lineTo(P.W-P.r,by);ctx.stroke();ctx.restore();
+      niceTicks(0,tEnd,6).forEach(function(v){ctx.beginPath();ctx.moveTo(P.X(v),by-5);ctx.lineTo(P.X(v),by+5);ctx.strokeStyle=C.ink3;ctx.stroke();T(ctx,exClock(v),P.X(v),by+22,C.ink3,10.5,'center');});
+      if(s>=1){ctx.fillStyle=C.a('good',0.3);ctx.fillRect(P.X(0),by-26,P.X(a)-P.X(0),52);ctx.strokeStyle=C.good;ctx.lineWidth=2;ctx.strokeRect(P.X(0),by-26,P.X(a)-P.X(0),52);T(ctx,'N ~ Poisson('+nz(rd(mu,3))+')',P.X(a/2),by+5,C.good,12,'center',700);}
+      if(s>=2)T(ctx,'P(N ≥ '+k+') = '+fx(pa,4),P.X(a/2),by+46,C.good,12,'center',700);
+      if(s>=3){ctx.save();ctx.strokeStyle=C.sky;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(P.X(0),by-34);ctx.lineTo(P.X(0),by+34);ctx.moveTo(P.X(W2),by-34);ctx.lineTo(P.X(W2),by+34);ctx.stroke();ctx.restore();T(ctx,nn+' arrivals in '+W2+' min',P.X(W2/2),by-62,C.sky,11.5,'center',700);
+        dots.forEach(function(d){ctx.beginPath();ctx.arc(P.X(d),by,6,0,7);ctx.fillStyle=C.sky;ctx.fill();ctx.strokeStyle=C.ink;ctx.lineWidth=1.4;ctx.stroke();});}
+      if(s>=4){vline(ctx,P,t1,C.accent,exClock(t1),{top:by-34,align:'center'});T(ctx,'Y ~ Bin('+nn+', '+nz(rd(pb,3))+')',P.X(t1/2),by+64,C.accent,12,'left',700);}
+      if(s>=5){var x0=P.X(e),x1=P.X(e+gap);ctx.save();ctx.strokeStyle=C.warn;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0,by+84);ctx.lineTo(x1,by+84);ctx.stroke();ctx.fillStyle=C.warn;ctx.beginPath();ctx.moveTo(x1,by+84);ctx.lineTo(x1-8,by+78);ctx.lineTo(x1-8,by+90);ctx.closePath();ctx.fill();ctx.restore();
+        T(ctx,'none until '+exClock(e),x0,by+102,C.ink3,11,'left');T(ctx,'+ '+nz(rd(gap,2))+' min = '+first,x1+6,by+88,C.warn,12,'left',700);}
+    }
+  };
 }
-function dAQ12(ctx,W,H,s,C){
-  var b=s>=4,c1=b?47.97:48.04,c2=b?52.03:51.96,a0=b?5:2,b0=b?6:3;
-  var h0=function(x){return normPDF(x,50,1);},h1=function(x){return normPDF(x,54,1);};
-  drawDensity(ctx,W,H,s,C,{x0:45,x1:58,ymax:0.4,ticks:[46,48,50,52,54,56,58],
-    curves:[{f:h0,color:'sky',from:0},{f:h1,color:'good',from:0}],
-    shades:[{f:h0,a:45,b:c1,color:'bad',alpha:.45,from:a0},{f:h0,a:c2,b:58,color:'bad',alpha:.45,from:a0},{f:h1,a:c1,b:c2,color:'warn',alpha:.45,from:b0}],
-    vlines:[{x:50,label:'μ₀ = 50',color:'ink3',from:0,dash:[2,3]},{x:54,label:'μ₁ = 54',color:'ink3',from:0,dash:[2,3]},{x:c1,label:nz(c1),color:'bad',from:b?4:1,align:'right'},{x:c2,label:nz(c2),color:'bad',from:b?4:1,align:'left'}],
-    label:{text:s>=b0?(b?'β ≈ 0.028':'β ≈ 0.0207'):'α = 0.05',from:a0,color:s>=b0?'warn':'bad'},
-    sub:{text:'red = α    yellow = β',from:a0},title:b?'(b) σ unknown: t cutoff 2.030, df = 35':'(a) σ known: z cutoff 1.96'});
+
+/* ---------- Q6. Normal, sample mean, binomial ---------- */
+function exQ6(){
+  var F=EXAM.fixed,mu,sg,x,n,x2,p2,m,cc,zk,d2;
+  if(F){mu=600;sg=122;x=722;n=9;x2=500;p2=0.21;m=9;cc=2;}
+  else{mu=pick([500,600,700]);sg=pick([80,100,122,150]);zk=pick([0.5,1,1.5,2]);x=Math.round(mu+zk*sg);n=pick([4,9,16,25]);d2=pick([0.5,0.8,1]);x2=Math.round(mu-d2*sg);p2=rd(Phi((x2-mu)/sg),2);m=pick([6,8,9,10]);cc=pick([2,3]);}
+  var z=rd((x-mu)/sg,2),pa=r4(1-tbl(z)),sdb=sg/Math.sqrt(n),vb=sg*sg/n,pm=0,j,terms=[];
+  for(j=0;j<cc;j++){var v=bpmf(j,m,p2);pm+=v;terms.push('C('+m+','+j+') ('+p2+')^'+j+' ('+nz(rd(1-p2,2))+')^'+(m-j)+' = '+fx(v,4));}
+  return {
+    story:'Weekly training time of SFU athletes follows a bell curve with average '+mu+' minutes and typical spread '+sg+'. (a) How likely is it that one athlete trains more than '+x+' minutes? (b) What does the average of '+n+' athletes look like? (c) Out of '+m+' athletes, how likely is it that fewer than '+cc+' train for less than '+x2+' minutes?',
+    text:'The time spent training on a weekly basis (in minutes) by student athletes at SFU has a normal distribution with mean '+mu+' and standard deviation '+sg+', i.e. X ~ N('+mu+', '+sg+'²).\n(a) [2 pts] Find the probability that a randomly selected student athlete trains for more than '+x+' minutes per week. Express your answer in terms of Φ(), the CDF of the standard normal distribution.\n(b) [3 pts] Bob independently selects '+n+' student athletes at random. Determine the distribution of their sample mean weekly training time.\n(c) [5 pts] Using P(X < '+x2+') ≈ '+p2+', find the probability that fewer than '+cc+' of the '+m+' selected student athletes train for less than '+x2+' minutes per week.',
+    pills:['μ = '+mu,'σ = '+sg,'x = '+x,'n = '+n,'P(X < '+x2+') ≈ '+p2,m+' athletes','fewer than '+cc],
+    steps:[
+      S('(a) Standardize','Turn x into a z-score: how many standard deviations above the mean.','z = ('+x+' − '+mu+') / '+sg+' = '+nz(z)),
+      S('(a) Upper tail with Φ','P(X > x) = P(Z > z) = 1 − Φ(z).','P(X > '+x+') = 1 − Φ('+nz(z)+') = 1 − '+fx(tbl(z),4)+' = '+fx(pa,4),'= 1 − Φ('+nz(z)+') ≈ '+fx(pa,4),'good'),
+      S('(b) Sample mean of normals','A sample mean of independent normals is exactly normal. It keeps the mean and divides the variance by n.','X̄ ~ N(μ, σ²/n) = N('+mu+', '+sg+'²/'+n+')\nvariance = '+nz(rd(vb,3))+',  SD = '+nz(rd(sdb,3)),'X̄ ~ N('+mu+', '+nz(rd(vb,2))+')','good'),
+      S('(c) Count the athletes below '+x2,'Each athlete is below '+x2+' with probability '+p2+', independently. So the count is binomial.','Y ~ Bin('+m+', '+p2+')'),
+      S('(c) Fewer than '+cc,'"Fewer than '+cc+'" means Y = 0'+(cc>1?(cc>2?', 1 or 2':' or 1'):'')+'. Add those probabilities.',terms.join('\n')+'\nP(Y < '+cc+') = '+fx(pm,4),'P(fewer than '+cc+') ≈ '+fx(pm,4),'good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      if(s>=4){
+        var xs=[];for(j=0;j<=m;j++)xs.push(j);var ys=xs.map(function(k){return bpmf(k,m,p2);}),P=plot(W,H,{x0:-0.8,x1:m+0.8,y1:Math.max.apply(null,ys)*1.3,t:34,b:34});
+        axisX(ctx,P,C,xs);bars(ctx,P,xs,ys,function(k){return (s>=5&&k<cc)?C.a('accent',0.85):C.a('ink',0.26);});
+        T(ctx,'Y ~ Bin('+m+', '+p2+')',P.l+2,18,C.ink3,12,'left',700);if(s>=5)T(ctx,'P(Y < '+cc+') ≈ '+fx(pm,4),W-14,18,C.accent,13,'right',700);return;
+      }
+      var sd1=s>=3?sdb:sg,ym=normPDF(mu,mu,s>=3?sdb:sg)*1.18,P2=plot(W,H,{x0:mu-3.4*sg,x1:mu+3.4*sg,y1:ym,t:30,b:(s>=2?50:34)});
+      axisX(ctx,P2,C,niceTicks(P2.x0,P2.x1,6));
+      if(s>=2)zTicks(mu,sg).forEach(function(t){var px=P2.X(t.x);if(px>=P2.l&&px<=P2.W-P2.r)T(ctx,t.label,px,P2.Y(0)+32,C.sky,10.5,'center',600);});
+      if(s>=2)shade(ctx,P2,function(v){return normPDF(v,mu,sg);},x,P2.x1,C.a('sky',0.4));
+      curve(ctx,P2,function(v){return normPDF(v,mu,sg);},P2.x0,P2.x1,s>=3?C.ink3:C.accent,2.4,s>=3?[4,3]:null);
+      T(ctx,'X ~ N('+mu+', '+sg+'²)',P2.l+2,18,C.ink3,12,'left',700);
+      vline(ctx,P2,x,C.sky,String(x),{top:P2.t+4,align:'left'});
+      if(s>=2)T(ctx,'P(X > '+x+') = '+fx(pa,4),W-14,18,C.sky,13,'right',700);
+      if(s>=3){curve(ctx,P2,function(v){return normPDF(v,mu,sdb);},P2.x0,P2.x1,C.accent,2.8);T(ctx,'X̄ ~ N('+mu+', '+nz(rd(vb,1))+')',W-14,36,C.accent,12,'right',700);}
+    }
+  };
 }
-var genAQ1=asgQ('Q1: min of three uniforms',
-  'For X₁, X₂, X₃ ∼ i.i.d. U[0, θ], let Y = min(X₁, X₂, X₃). Derive the pdf of Y, then find E(Y) and Var(Y).',
-  [S('CDF through the complement','Y > y only if all three Xᵢ > y. They are independent and P(X > y) = 1 − y/θ for U[0, θ].','$$P(Y>y)=\\left(1-\\frac{y}{\\theta}\\right)^3\\;\\Rightarrow\\;F_Y(y)=1-\\left(1-\\frac{y}{\\theta}\\right)^3,\\quad 0\\le y\\le\\theta'),
-   S('Differentiate to get the pdf','Chain rule on the cube.','$$f_Y(y)=\\frac{d}{dy}F_Y(y)=\\frac{3}{\\theta}\\left(1-\\frac{y}{\\theta}\\right)^2,\\quad 0\\le y\\le\\theta','f_Y(y) = (3/θ)(1 − y/θ)²,  0 ≤ y ≤ θ'),
-   S('E(Y)','Substitute u = y/θ so the integral becomes a Beta function: B(a,b) = (a−1)!(b−1)!/(a+b−1)!.','$$E(Y)=\\int_0^\\theta y\\,\\frac{3}{\\theta}\\left(1-\\frac y\\theta\\right)^2dy=3\\theta\\int_0^1u(1-u)^2du=3\\theta\\,B(2,3)=3\\theta\\cdot\\frac{1!\\,2!}{4!}=\\frac{\\theta}{4}','E(Y) = θ/4'),
-   S('E(Y²)','Same substitution, now with u².','$$E(Y^2)=3\\theta^2\\int_0^1u^2(1-u)^2du=3\\theta^2B(3,3)=3\\theta^2\\cdot\\frac{2!\\,2!}{5!}=\\frac{\\theta^2}{10}'),
-   S('Var(Y)','Var(Y) = E(Y²) − [E(Y)]².','$$\\operatorname{Var}(Y)=\\frac{\\theta^2}{10}-\\frac{\\theta^2}{16}=\\frac{8\\theta^2-5\\theta^2}{80}=\\frac{3\\theta^2}{80}','E(Y) = θ/4,   Var(Y) = 3θ²/80')],
-  dAQ1);
-var genAQ2=asgQ('Q2: MLE of σ², μ known',
-  'Let X₁, …, Xₙ be a sample from a N(μ, σ²) population. Determine the maximum likelihood estimator of σ² when μ is known. Is it an unbiased estimator?',
-  [S('Write down the pdf','For X ~ N(μ, σ²), σ² is the unknown parameter and μ is a known constant.','$$f(x;\\,\\sigma^2)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\dfrac{(x-\\mu)^2}{2\\sigma^2}}'),
-   S('Form the likelihood','Observations are i.i.d., so multiply the pdfs and collect the factors.','$$\\begin{aligned}L(\\sigma^2)&=\\prod_{i=1}^{n}\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x_i-\\mu)^2}{2\\sigma^2}}\\\\[6pt]&=(2\\pi\\sigma^2)^{-n/2}\\exp\\!\\left(-\\frac{\\sum(x_i-\\mu)^2}{2\\sigma^2}\\right)\\end{aligned}'),
-   S('Log-likelihood','Take ln. The product becomes a sum and the maximum does not move.','$$\\ell(\\sigma^2)=-\\frac{n}{2}\\ln(2\\pi)-\\frac{n}{2}\\ln(\\sigma^2)-\\frac{\\sum(x_i-\\mu)^2}{2\\sigma^2}'),
-   S('Differentiate in σ² and set to zero','Let v = σ².','$$\\begin{aligned}\\frac{d\\ell}{dv}&=-\\frac{n}{2v}+\\frac{\\sum(x_i-\\mu)^2}{2v^2}=0\\\\[6pt]\\Rightarrow\\quad&\\sum(x_i-\\mu)^2=n\\,v\\\\[4pt]\\Rightarrow\\quad&\\hat{\\sigma}^2=\\frac{\\sum(x_i-\\mu)^2}{n}\\end{aligned}','σ̂² = Σ(Xᵢ − μ)² / n'),
-   S('Check unbiasedness','Each E[(Xᵢ−μ)²] = Var(Xᵢ) = σ² because μ is a known constant.','$$\\begin{aligned}E[\\hat{\\sigma}^2]&=\\frac{1}{n}\\sum_{i=1}^{n}E[(X_i-\\mu)^2]\\\\[4pt]&=\\frac{1}{n}\\cdot n\\sigma^2=\\sigma^2\\quad\\checkmark\\end{aligned}','Yes, unbiased.')],
-  dAQ2);
-var genAQ3=asgQ('Q3: prediction error',
-  'If X₁, …, Xₙ, X_(n+1) is a random sample from a Normal population having unknown mean μ and variance 1. Let X̄_n = (1/n) Σ_(i=1)^n Xᵢ be the average of the first n of them. (i) What is the distribution of X_(n+1) − X̄_n? (ii) What is E[(X_(n+1) − X̄_n)²]?',
-  [S('Each piece is normal','X_(n+1) is not part of X̄_n, so the two are independent. A difference of independent normals is normal.','$$X_{n+1}\\sim N(\\mu,1),\\qquad\\bar X_n\\sim N\\!\\left(\\mu,\\tfrac1n\\right)'),
-   S('Mean of the difference','The unknown μ cancels.','$$E(X_{n+1}-\\bar X_n)=\\mu-\\mu=0'),
-   S('Variance of the difference','Variances add for independent variables, even when you subtract them.','$$\\operatorname{Var}(X_{n+1}-\\bar X_n)=1+\\frac1n=\\frac{n+1}{n}','(i)  X_(n+1) − X̄_n ~ N(0, (n+1)/n)'),
-   S('E of the square','For a variable W with mean 0, E[W²] = Var(W) + [E(W)]² = Var(W).','$$E\\big[(X_{n+1}-\\bar X_n)^2\\big]=\\frac{n+1}{n}','(ii)  E[(X_(n+1) − X̄_n)²] = (n+1)/n')],
-  dAQ3);
-var genAQ4=asgQ('Q4: Xylosian eyes (CLT)',
-  'An astrobiology team visits planet Xylos. Xylosians can have 1, 2, or 3 eyes. The population distribution for the number of eyes X of a randomly selected Xylosian is: P(X=1) = 0.2, P(X=2) = 0.5, P(X=3) = 0.3. (a) Calculate the population mean (μ) and population standard deviation (σ). Show your work. (b) The team takes a random sample of n = 100 Xylosians. Describe the sampling distribution of X̄ (shape, mean, standard error, and why it is valid). (c) What is the approximate probability that X̄ > 2.24? (d) If n = 5 instead, could you still use the same method from (c)? Briefly explain why or why not.',
-  [S('(a) Mean','μ = Σ x·P(X = x).','μ = 1(0.2) + 2(0.5) + 3(0.3) = 0.2 + 1.0 + 0.9','μ = 2.1'),
-   S('(a) Standard deviation','Use σ² = E(X²) − μ².','E(X²) = 1(0.2) + 4(0.5) + 9(0.3) = 4.9\nσ² = 4.9 − 2.1² = 4.9 − 4.41 = 0.49','σ = √0.49 = 0.7'),
-   S('(b) Sampling distribution of X̄','Central Limit Theorem: for n = 100 (≥ 30) the average is approximately normal even though X is not.','E(X̄) = μ = 2.1\nSE = σ/√n = 0.7/√100 = 0.07','X̄ ≈ N(2.1, 0.07²), valid by the CLT (n = 100 is large)'),
-   S('(c) Standardize','z = (x̄ − μ)/SE.','z = (2.24 − 2.1)/0.07 = 0.14/0.07 = 2'),
-   S('(c) Read the table','P(X̄ > 2.24) = P(Z > 2) = 1 − Φ(2).','1 − 0.9772','P ≈ 0.0228'),
-   S('(d) n = 5','The population is discrete and lopsided, not normal. With n = 5 the CLT has not kicked in, so X̄ is not close enough to normal and the z-table answer cannot be trusted.','CLT: X̄ ≈ N(μ, σ²/n) only when n is large (rule of thumb n ≥ 30)','No: n = 5 is too small for the normal approximation.','warn')],
-  dAQ4);
-var genAQ5=asgQ('Q5: wait times (Markov, Chebyshev)',
-  'Customer service wait times. The daily average wait time is μ = 8 min, σ = 3 min (X ≥ 0). (a) Find an upper bound for P(X ≥ 16). (b) Find an upper bound for P(|X − 8| ≥ 6). (c) Suppose X ~ Exponential with mean 8. Calculate the exact probability P(X ≥ 16). Comment on how the exact probability compares to the Markov bound in (a).',
-  [S('(a) Which inequality?','X ≥ 0 and we want a one-sided tail from the mean alone, so use Markov.','','','good','','$$\\text{Markov: }P(X\\ge a)\\le\\frac{E(X)}{a}'),
-   S('(a) Plug in','','$$P(X\\ge16)\\le\\frac{8}{16}','P(X ≥ 16) ≤ 0.5','good','','$$\\text{Markov: }P(X\\ge a)\\le\\frac{E(X)}{a}'),
-   S('(b) Which inequality?','A distance from the mean in both directions, with σ given, is Chebyshev.','','','good','','$$\\text{Chebyshev: }P(|X-\\mu|\\ge k\\sigma)\\le\\frac{1}{k^2}'),
-   S('(b) Find k and plug in','The distance 6 equals kσ = 3k, so k = 2.','$$k=\\frac{6}{3}=2\\quad\\Rightarrow\\quad\\frac{1}{k^2}=\\frac{1}{4}','P(|X − 8| ≥ 6) ≤ 0.25','good','','$$k=\\frac{d}{\\sigma}'),
-   S('(c) Exact probability','Exponential with mean 8 has rate 1/8, and P(X ≥ a) = e^(−a/8).','$$P(X\\ge16)=e^{-16/8}=e^{-2}','P(X ≥ 16) ≈ 0.1353','good','','$$P(X\\ge a)=e^{-a/\\text{mean}}'),
-   S('(c) Compare','The Markov bound 0.5 is true but about 3.7 times too big. Markov only uses the mean, so it is loose when you know the full distribution.','$$0.1353\\le0.5','The exact value is far below the bound.','warn','','$$\\text{Markov: }P(X\\ge a)\\le\\frac{E(X)}{a}')],
-  dAQ5);
-var genAQ6=asgQ('Q6: Emergency Room arrivals (Poisson)',
-  'Emergency Room Arrivals. Patients arrive as a Poisson process at λ = 4 patients/hour. (a) P(no arrivals in a 30-minute period)? (b) P(at least 3 arrivals between 2:00 PM and 3:00 PM)? (c) Given 6 patients arrived between 2:00 PM and 4:00 PM, P(2 of them arrived in the first hour)? (d) Let T = waiting time (hours) until the next patient after 4:00 PM. State the distribution of T and find P(T ≤ 0.25).',
-  [S('(a) Rescale the rate','30 minutes is 0.5 hour, so the count is Poisson with mean λt.','N ~ Poisson(4 × 0.5 = 2)\nP(N = 0) = e^(−2)·2⁰/0!','P ≈ 0.1353','good','','$$N\\sim\\text{Poisson}(\\lambda t),\\quad P(N=k)=\\frac{e^{-\\lambda t}(\\lambda t)^{k}}{k!}'),
-   S('(b) At least 3 in one hour','N ~ Poisson(4). Use the complement.','P(N ≥ 3) = 1 − [P(0) + P(1) + P(2)]\n= 1 − e^(−4)(1 + 4 + 8) = 1 − 13e^(−4)','P ≈ 0.7619','good','','$$P(N\\ge k)=1-\\sum_{j=0}^{k-1}\\frac{e^{-\\lambda t}(\\lambda t)^{j}}{j!}'),
-   S('(c) Condition on the total','Given 6 arrivals in 2 hours, each arrival is equally likely to fall in either hour, independently. So the count in the first hour is Binomial(6, 1/2).','P = C(6,2)(1/2)²(1/2)⁴ = 15/64','P ≈ 0.2344','good','','$$\\text{Binomial: }P(X=k)=\\binom{n}{k}p^{k}(1-p)^{n-k}'),
-   S('(d) Waiting time','Time to the next arrival in a Poisson process is Exponential with the same rate.','T ~ Exponential(λ = 4 per hour)\nP(T ≤ 0.25) = 1 − e^(−4·0.25) = 1 − e^(−1)','P ≈ 0.6321','good','','$$T\\sim\\text{Exp}(\\lambda):\\ P(T\\le t)=1-e^{-\\lambda t}')],
-  dAQ6);
-var genAQ7=asgQ('Q7: sum of two uniforms',
-  'Let X₁ and X₂ be independent U[0, 1]. Find the CDF and pdf of X = X₁ + X₂.',
-  [S('Picture the event','(X₁, X₂) is uniform on the unit square, so F(x) = P(X₁ + X₂ ≤ x) is the area of the part of the square under the line x₁ + x₂ = x.','F(x) = area{(x₁, x₂) in [0,1]² : x₁ + x₂ ≤ x}'),
-   S('Case 0 ≤ x ≤ 1','The region is a right triangle with legs of length x.','F(x) = x²/2'),
-   S('Case 1 < x ≤ 2','Easier through the complement: the missing corner is a triangle with legs 2 − x.','F(x) = 1 − (2 − x)²/2'),
-   S('CDF in full','F is 0 below 0 and 1 above 2.','$$F(x)=\\begin{cases}0&x<0\\\\[2pt]x^2/2&0\\le x\\le1\\\\[2pt]1-(2-x)^2/2&1<x\\le2\\\\[2pt]1&x>2\\end{cases}'),
-   S('Differentiate for the pdf','','$$f(x)=\\begin{cases}x&0\\le x\\le1\\\\[2pt]2-x&1<x\\le2\\\\[2pt]0&\\text{otherwise}\\end{cases}','A triangle-shaped pdf peaking at x = 1.')],
-  dAQ7);
-var genAQ8=asgQ('Q8: warranty payout E[g(X)]',
-  'Device Warranty Payout. X ~ Uniform[0, 4] with f(x) = 1/4 for 0 ≤ x ≤ 4. The warranty payout g(X) is: $0 if 0 ≤ X < 1; $100 if 1 ≤ X < 3; $300 if 3 ≤ X ≤ 4. Calculate E[g(X)].',
-  [S('Which formula?','g(X) is a function of X, so use the law of the unconscious statistician (LOTUS), splitting the integral where g changes.','$$E[g(X)]=\\int g(x)f(x)\\,dx'),
-   S('Split at 1 and 3','','$$E[g(X)]=\\int_0^1 0\\cdot\\tfrac14\\,dx+\\int_1^3 100\\cdot\\tfrac14\\,dx+\\int_3^4 300\\cdot\\tfrac14\\,dx'),
-   S('Evaluate each piece','Each piece is payout × width × 1/4.','0 + 100(2)(1/4) + 300(1)(1/4) = 0 + 50 + 75','E[g(X)] = $125')],
-  dAQ8);
-var genAQ9=asgQ('Q9: battery lifetime (t test)',
-  'A manufacturer claims battery lifetime has mean > 520 hours. Five batteries yielded lifetimes: 500, 510, 580, 620, 650. (Σxᵢ = 2860, Σxᵢ² = 1,653,400.) Do these lifetimes support the claim? Use α = 10%.',
-  [S('Hypotheses','The claim goes in the alternative, since we need evidence for it. σ is unknown and n = 5, so use a one-sample t test.','H₀: μ = 520   vs   H₁: μ > 520'),
-   S('Sample mean','','x̄ = 2860/5','x̄ = 572'),
-   S('Sample variance','Use the shortcut with the sums given.','$$s^2=\\frac{\\sum x_i^2-n\\bar x^2}{n-1}=\\frac{1{,}653{,}400-5(572)^2}{4}=\\frac{17{,}480}{4}=4370','s = √4370 ≈ 66.11'),
-   S('Test statistic','','$$t=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}=\\frac{572-520}{66.11/\\sqrt5}=\\frac{52}{29.56}','t ≈ 1.759'),
-   S('Critical value','One-sided, α = 0.10, df = n − 1 = 4. Reject H₀ if t > t_(0.10, 4).','t_(0.10, 4) = 1.533'),
-   S('Decision','1.759 > 1.533, so t falls in the rejection region. (p-value is between 0.05 and 0.10.)','Reject H₀ if t > t_(0.10, 4) = 1.533   →   1.759 > 1.533','Reject H₀: at α = 10% the data support the claim that mean lifetime exceeds 520 hours.')],
-  dAQ9);
-var genAQ10=asgQ('Q10: three steroids (ANOVA)',
-  'An ER physician tested three inhaled steroids (A, B, C) on 12 patients each to clear a mild asthmatic attack. Steroid A: X̄ = 32, S² = 145. Steroid B: X̄ = 40, S² = 138. Steroid C: X̄ = 30, S² = 150. Test the hypothesis that the mean time to clear is the same for all three steroids. Use α = 5%.',
-  [S('Hypotheses','Three group means, so one-way ANOVA with k = 3 groups, nᵢ = 12 each, N = 36.','H₀: μ_A = μ_B = μ_C   vs   H₁: at least one mean differs'),
-   S('Grand mean','Equal group sizes, so average the three means.','x̄̄ = (32 + 40 + 30)/3','x̄̄ = 34'),
-   S('Between-group (treatment)','SSB = Σ nᵢ(x̄ᵢ − x̄̄)², df = k − 1 = 2.','SSB = 12[(−2)² + 6² + (−4)²] = 12(56) = 672\nMSB = 672/2','MSB = 336'),
-   S('Within-group (error)','SSW = Σ (nᵢ − 1)Sᵢ², df = N − k = 33.','SSW = 11(145 + 138 + 150) = 11(433) = 4763\nMSW = 4763/33','MSW ≈ 144.33'),
-   S('F statistic','','F = MSB/MSW = 336/144.33','F ≈ 2.33'),
-   S('Critical value and decision','F_(0.05) with df (2, 33) is about 3.28 (table: 3.32 at df 2,30). 2.33 < 3.28, so F is not in the rejection region. The p-value is about 0.11.','Reject H₀ if F > F_(0.05; 2, 33) ≈ 3.28   →   2.33 < 3.28','Fail to reject H₀: no significant difference between the three steroids at α = 5%.')],
-  dAQ10);
-var genAQ11=asgQ('Q11: two-step process (iterated E and Var)',
-  'A two-step process: first Y ~ U(0.2, 0.6) is selected; then X | Y = y ~ Poisson(y). (a) Find E(X) using the law of iterated expectations. (b) Find Var(X) using the variance decomposition formula.',
-  [S('(a) Law of iterated expectations','Condition on Y. For a Poisson, the mean is its parameter, so E(X | Y) = Y.','E(X) = E[E(X | Y)] = E(Y) = (0.2 + 0.6)/2','E(X) = 0.4','good','','$$E(X)=E\\big[E(X\\mid Y)\\big],\\quad X\\mid Y\\sim\\text{Poisson}(Y)\\Rightarrow E(X\\mid Y)=Y'),
-   S('(b) Variance decomposition','Var(X) = E[Var(X | Y)] + Var[E(X | Y)].','Var(X | Y) = Y (Poisson variance = parameter)\nE(X | Y) = Y','','good','','$$\\operatorname{Var}(X)=E[\\operatorname{Var}(X\\mid Y)]+\\operatorname{Var}(E[X\\mid Y])'),
-   S('(b) First term','','E[Var(X | Y)] = E(Y) = 0.4'),
-   S('(b) Second term','Var of a uniform is (b − a)²/12.','Var[E(X | Y)] = Var(Y) = (0.6 − 0.2)²/12 = 0.16/12 = 1/75'),
-   S('(b) Add','','Var(X) = 0.4 + 1/75 = 31/75','Var(X) ≈ 0.4133')],
-  dAQ11);
-var genAQ12=asgQ('Q12: Type I and Type II errors',
-  'Consider n = 36 from a normal distribution, with a 5% two-sided test H₀: μ = 50 vs Hₐ: μ = 54. Calculate the Type I and Type II errors for each case: (a) Population variance σ² = 36 (known). (b) Population variance unknown; sample variance s² = 36.',
-  [S('(a) Setup','σ = 6, so the standard error of X̄ is 6/√36 = 1. Reject H₀ when |X̄ − 50| > 1.96.','Reject if X̄ < 48.04 or X̄ > 51.96'),
-   S('(a) Type I error','By construction it is the significance level.','α = P(reject H₀ | μ = 50)','α = 0.05'),
-   S('(a) Type II error','Fail to reject means X̄ lands inside (48.04, 51.96) while the true mean is 54, so X̄ ~ N(54, 1).','β = Φ(51.96 − 54) − Φ(48.04 − 54) = Φ(−2.04) − Φ(−5.96)','β ≈ 0.0207'),
-   S('(b) Setup','σ unknown, so use the t cutoff with df = 35: t_(0.025, 35) = 2.030. Take s = 6, so SE = 1.','Reject if X̄ < 47.97 or X̄ > 52.03'),
-   S('(b) Type I error','The t cutoff is chosen to keep the level at 5%.','α = P(|T| > t_(0.025, 35)) = 0.05','α = 0.05'),
-   S('(b) Type II error','Under μ = 54 the statistic is shifted by (54 − 50)/1 = 4. Fail to reject needs T < 2.030, so shift the cutoff by −4. (The exact value uses a noncentral t; this shift is the standard hand approximation.)','β ≈ P(t_35 < 2.030 − 4) = P(t_35 < −1.97)','β ≈ 0.028 (a bit larger than in (a), since t has heavier tails)')],
-  dAQ12);
+
+/* ---------- Q7. MLE, MME and consistency ---------- */
+function exQ7(){
+  var F=EXAM.fixed,fam=F?'pois':pick(['pois','exp']),n=10,i,samp=[],l0,xb,sx;
+  if(fam==='pois'){l0=F?3:pick([2,3,4]);for(i=0;i<n;i++){var L=Math.exp(-l0),k=0,p=1;do{k++;p*=Math.random();}while(p>L);samp.push(k-1);}}
+  else{l0=pick([0.5,1,2]);for(i=0;i<n;i++)samp.push(-Math.log(1-Math.random())/l0);}
+  sx=sum(samp);xb=sx/n;
+  var P_=fam==='pois',nm=P_?'Poisson(λ)':'Exponential(λ)',est=P_?'X̄':'1/X̄',hat=P_?xb:1/xb;
+  var ll=function(l){return P_?(-n*l+sx*Math.log(l)):(n*Math.log(l)-l*sx);},lmax=ll(hat);
+  return {
+    story:'We see a sample from a '+nm+' distribution with an unknown λ. (a) Find the value of λ that makes the data most likely (MLE). (b) Find the value that matches the sample average to the theoretical average (MME). (c) Show the MLE gets closer and closer to the true λ as the sample grows (consistency).',
+    text:'Let X₁, X₂, ..., Xₙ be a random sample (i.i.d.) from a '+nm+' distribution.\n(a) [4 pts] Find the maximum likelihood estimator (MLE) λ̂_MLE for λ.\n(b) [2 pts] Find the moment method estimator (MME) of λ.\n(c) [4 pts] Show that λ̂_MLE is a consistent estimator for λ.',
+    pills:[P_?'Poisson(λ)':'Exponential(λ)'],
+    steps:[
+      S('(a) Likelihood','Multiply the density (or pmf) of each observation, since they are independent.',P_?'L(λ) = ∏ e^(−λ) λ^xᵢ / xᵢ!\n     = e^(−nλ) λ^(Σxᵢ) / ∏ xᵢ!':'L(λ) = ∏ λ e^(−λxᵢ)\n     = λⁿ e^(−λ Σxᵢ)'),
+      S('(a) Log-likelihood','Take the log so products become sums. The maximizer is the same.',P_?'ℓ(λ) = −nλ + (Σxᵢ) ln λ − Σ ln(xᵢ!)':'ℓ(λ) = n ln λ − λ Σxᵢ'),
+      S('(a) Set the derivative to zero','Differentiate, set equal to 0 and solve. A negative second derivative confirms a maximum.',P_?'ℓ′(λ) = −n + Σxᵢ / λ = 0\n⇒ λ̂ = Σxᵢ / n = X̄\nℓ″(λ) = −Σxᵢ / λ² < 0  (a maximum)':'ℓ′(λ) = n/λ − Σxᵢ = 0\n⇒ λ̂ = n / Σxᵢ = 1/X̄\nℓ″(λ) = −n/λ² < 0  (a maximum)','λ̂_MLE = '+est,'good'),
+      S('(b) Method of moments','Set the population mean E(X) equal to the sample mean X̄ and solve for λ.',P_?'E(X) = λ\nλ = X̄  ⇒  λ̂_MME = X̄':'E(X) = 1/λ\n1/λ = X̄  ⇒  λ̂_MME = 1/X̄','λ̂_MME = '+est+(P_?'  (same as the MLE)':'  (same as the MLE)'),'good'),
+      S('(c) The sample mean settles on its target',P_?'X̄ is unbiased and its variance shrinks as n grows.':'X̄ has mean 1/λ and a variance that shrinks as n grows.',P_?'E(X̄) = λ\nVar(X̄) = λ/n → 0':'E(X̄) = 1/λ\nVar(X̄) = 1/(nλ²) → 0'),
+      S('(c) Consistency','An estimator is consistent if it converges in probability to the true parameter.',P_?'Chebyshev: P(|X̄ − λ| > ε) ≤ λ/(nε²) → 0\nSo X̄ →ᴾ λ (also the Law of Large Numbers).':'LLN: X̄ →ᴾ 1/λ.\nThe map u → 1/u is continuous at 1/λ > 0, so 1/X̄ →ᴾ λ.','λ̂_MLE is a consistent estimator of λ.','good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      if(s<=4){
+        var lo=Math.max(0.05,hat*0.35),hi=hat*2.2,R=Math.max(lmax-ll(lo),lmax-ll(hi))*0.9,g=function(l){return Math.max(0,ll(l)-lmax+R);},P=plot(W,H,{x0:lo,x1:hi,y1:R*1.15,l:20,r:16,t:30,b:30});
+        axisX(ctx,P,C,niceTicks(lo,hi,6));
+        if(s>=2){curve(ctx,P,g,lo,hi,C.accent,2.6);T(ctx,'log-likelihood of this sample',P.l+2,18,C.ink3,11.5,'left');}
+        else T(ctx,'sample ('+n+' values): '+samp.map(function(v){return nz(rd(v,2));}).join(', '),P.l+2,18,C.ink3,10.5,'left');
+        if(s>=3){var px=P.X(hat);ctx.save();ctx.strokeStyle=C.good;ctx.setLineDash([5,4]);ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(px,P.Y(0));ctx.lineTo(px,P.Y(g(hat)));ctx.stroke();ctx.restore();ctx.beginPath();ctx.arc(px,P.Y(g(hat)),6,0,7);ctx.fillStyle=C.good;ctx.fill();T(ctx,'λ̂ = '+est+' = '+nz(rd(hat,3)),px+(px>W/2?-10:10),P.Y(g(hat))+(P.Y(g(hat))<P.t+16?18:-10),C.good,12,px>W/2?'right':'left',700);}
+        if(s>=4)T(ctx,'MME gives the same value',W-14,H-6,C.warn,11.5,'right',700);
+        return;
+      }
+      var sdf=function(nn){return P_?Math.sqrt(l0/nn):Math.sqrt(Math.pow(l0,2)/nn);},xm=l0+3.6*sdf(5),xn=Math.max(0.01,l0-3.6*sdf(5)),Q=plot(W,H,{x0:xn,x1:xm,y1:normPDF(l0,l0,sdf(80))*1.2,l:16,r:16,t:30,b:34});
+      axisX(ctx,Q,C,niceTicks(xn,xm,6));
+      [[5,'ink3'],[20,'sky'],[80,'accent']].forEach(function(c,i2){if(s<5||(s<6&&i2>0))return;curve(ctx,Q,function(v){return normPDF(v,l0,sdf(c[0]));},xn,xm,C[c[1]],2.4);T(ctx,'n = '+c[0],Q.X(l0+(i2+1.2)*sdf(c[0])),Q.Y(normPDF(l0+sdf(c[0])*(i2+1.2),l0,sdf(c[0]))*1.0)-6,C[c[1]],11.5,'left',700);});
+      vline(ctx,Q,l0,C.good,'true λ = '+l0,{top:Q.t+4});
+      T(ctx,'λ̂ for larger and larger n',Q.l+2,18,C.ink3,11.5,'left');
+    }
+  };
+}
+
+/* ---------- Q8. Transformation of a uniform ---------- */
+function exQ8(){
+  var F=EXAM.fixed,lam=F?1:pick([1,2,3]),a=F?2:pick([2,3,4]),b=F?3:pick([2,3,4,5]),c=F?4:pick([1,2,4,5]);
+  var eY2=2/(lam*lam),val=a/2+b*eY2+c,lamS=lam===1?'':'/'+lam,inv=lam===1?'':'/'+lam,yx=function(x){return -Math.log(1-x)/lam;};
+  var yTxt='−ln(1−X)'+(lam===1?'':' / '+lam),ex=nz(rd(1-Math.exp(-lam*(1/lam)),4)),y0=1/lam,x0=1-Math.exp(-1);
+  return {
+    story:'Take a number X that is equally likely anywhere between 0 and 1, and build Y = '+yTxt+'. (a) Find the running-total curve (CDF) of Y. (b) Find its chance curve (pdf). (c) Find the average of '+a+'X + '+b+'Y² + '+c+'.',
+    text:'For X ~ i.i.d. U[0, 1], let Y = '+yTxt+'.\n(a) [3 pts] Derive the CDF of Y.\n(b) [2 pts] Find the pdf of Y.\n(c) [5 pts] Find E('+a+'X + '+b+'Y² + '+c+').',
+    pills:['X ~ U[0, 1]','Y = '+yTxt],
+    steps:[
+      S('(a) Write the CDF of Y in terms of X','F_Y(y) = P(Y ≤ y). Undo the transformation step by step, flipping the inequality when multiplying by a negative.','F_Y(y) = P('+yTxt+' ≤ y)\n= P(ln(1 − X) ≥ −'+(lam===1?'':lam)+'y)\n= P(1 − X ≥ e^(−'+(lam===1?'':lam)+'y))\n= P(X ≤ 1 − e^(−'+(lam===1?'':lam)+'y))'),
+      S('(a) Use the uniform CDF','For X ~ U[0, 1], P(X ≤ t) = t for 0 ≤ t ≤ 1. Here t = 1 − e^(−'+(lam===1?'':lam)+'y) lies in [0, 1) when y ≥ 0.','F_Y(y) = 1 − e^(−'+(lam===1?'':lam)+'y),  y ≥ 0\n(and 0 for y < 0)','Y ~ Exponential('+lam+')','good'),
+      S('(b) Differentiate the CDF','The pdf is the derivative of the CDF.','f_Y(y) = F_Y′(y) = '+(lam===1?'':lam)+'e^(−'+(lam===1?'':lam)+'y),  y ≥ 0','f_Y(y) = '+(lam===1?'':lam)+'e^(−'+(lam===1?'':lam)+'y) for y ≥ 0','good'),
+      S('(c) Linearity of expectation','Expectation is linear, so split the sum and pull out the constants.','E('+a+'X + '+b+'Y² + '+c+') = '+a+'·E(X) + '+b+'·E(Y²) + '+c),
+      S('(c) The two moments','E(X) = 1/2 for U[0, 1]. For Y ~ Exp('+lam+'), E(Y) = 1/'+lam+' and Var(Y) = 1/'+lam+'², so E(Y²) = Var + (E Y)².','E(X) = 1/2\nE(Y²) = 1/'+lam+'² + (1/'+lam+')² = '+nz(rd(eY2,4))),
+      S('(c) Put it together','','= '+a+'(1/2) + '+b+'('+nz(rd(eY2,4))+') + '+c+'\n= '+nz(rd(a/2,4))+' + '+nz(rd(b*eY2,4))+' + '+c+' = '+nz(rd(val,4)),'E = '+nz(rd(val,4)),'good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      if(s<=2){
+        var P=plot(W,H,{x0:0,x1:1.05,y0:0,y1:yx(0.97)*1.1,l:30,r:16,t:30,b:30});
+        axisX(ctx,P,C,[0,0.25,0.5,0.75,1]);T(ctx,'Y = '+yTxt+' as a function of X',P.l+2,18,C.ink3,11.5,'left');
+        curve(ctx,P,yx,0.001,0.965,C.accent,2.6);
+        if(s>=1){ctx.save();ctx.strokeStyle=C.warn;ctx.setLineDash([5,4]);ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(P.X(0),P.Y(y0));ctx.lineTo(P.X(x0),P.Y(y0));ctx.lineTo(P.X(x0),P.Y(0));ctx.stroke();ctx.restore();
+          T(ctx,'y = '+nz(rd(y0,3)),P.l+4,P.Y(y0)-5,C.warn,11.5,'left',700);T(ctx,'x = 1 − e^(−'+(lam===1?'':lam)+'y) = '+fx(x0,3),P.X(x0)-6,P.Y(0)-8,C.warn,11.5,'right',700);
+          ctx.fillStyle=C.a('warn',0.25);ctx.fillRect(P.X(0),P.Y(0)-4,P.X(x0)-P.X(0),4);}
+        if(s>=2)T(ctx,'P(Y ≤ y) = P(X ≤ x) = x',W-14,36,C.good,12,'right',700);
+        return;
+      }
+      var xm=6/lam,P2=plot(W,H,{x0:0,x1:xm,y1:lam*1.2,t:34,b:34});
+      axisX(ctx,P2,C,niceTicks(0,xm,6));
+      if(s>=3)shade(ctx,P2,function(v){return lam*Math.exp(-lam*v);},0,1/lam,C.a('accent',0.25));
+      curve(ctx,P2,function(v){return lam*Math.exp(-lam*v);},0,xm,C.accent,2.6);
+      T(ctx,'f(y) = '+(lam===1?'':lam)+'e^(−'+(lam===1?'':lam)+'y)  (exponential)',P2.l+2,18,C.ink3,12,'left',700);
+      if(s>=5){vline(ctx,P2,1/lam,C.warn,'E(Y) = '+nz(rd(1/lam,3)),{top:P2.t+4,align:'left'});T(ctx,'E(Y²) = '+nz(rd(eY2,3)),W-14,36,C.warn,12,'right',700);}
+    }
+  };
+}
+
+/* ---------- Q9. One-way ANOVA ---------- */
+function exQ9(){
+  var F=EXAM.fixed,n,means,vars,i;
+  if(F){n=20;means=[20,22,27];vars=[80,84,96];}
+  else{n=pick([12,15,20,25]);var m0=rnd(15,40);means=[m0,m0+pick([1,2,3]),m0+pick([4,5,7,9])];var b=pick([60,80,100]);vars=[b,b+pick([-8,0,4,8]),b+pick([8,12,16,20])];}
+  var ns=[n,n,n],sds=vars.map(Math.sqrt),A=aovBuild(null,ns,means,sds),nm=['A','B','C'],ratio=Math.max.apply(null,sds)/Math.min.apply(null,sds);
+  var fcT=fx(A.fc,3),rej=A.F>A.fc,k=3;
+  var detail=function(f,v){return fx(f,v);};
+  return {
+    story:'Three groups of '+n+' people each (A, B, C) were measured. Their averages are '+means.join(', ')+'. (a) Are the spreads similar enough to compare? (b) Run the overall test for whether all three averages are equal. (c) Decide using the critical value.',
+    text:'Three independent groups (A, B, C) each with n = '+n+' observations, drawn from normal populations. Sample means: '+means.join(', ')+'. Sample variances: '+vars.join(', ')+'.\n(a) [2 pts] Is the assumption of equal standard deviations reasonable? Use the rule of thumb.\n(b) [6 pts] Test H₀: μ₁ = μ₂ = μ₃ against Hₐ: not all equal. Compute SSB, MSB, SSW, MSE and the F statistic.\n(c) [4 pts] Using F(0.05, '+A.d1+', '+A.d2+') = '+fcT+', state the conclusion at the 5% level.',
+    pills:['n = '+n+' each','means '+means.join(' / '),'variances '+vars.join(' / '),'F* = '+fcT],
+    steps:[
+      S('(a) Check the equal-SD rule','Rule of thumb: if the largest sample SD is less than twice the smallest, treat the spreads as equal.','SDs: '+sds.map(function(v,j){return nm[j]+' = √'+vars[j]+' = '+fx(v,3);}).join(',  ')+'\nlargest / smallest = '+fx(Math.max.apply(null,sds),3)+' / '+fx(Math.min.apply(null,sds),3)+' = '+fx(ratio,3)+(ratio<2?' < 2':' ≥ 2'),ratio<2?'Ratio '+fx(ratio,2)+' < 2, so equal SDs is reasonable.':'Ratio ≥ 2, so equal SDs is NOT reasonable.',ratio<2?'good':'warn'),
+      S('(b) Hypotheses and sizes','The test asks whether the group averages differ by more than random noise would allow.','H₀: μ₁ = μ₂ = μ₃\nHₐ: not all equal\nk = 3 groups,  N = 3 × '+n+' = '+A.N),
+      S('(b) Grand mean','With equal group sizes it is just the average of the three means.','x̄.. = ('+means.join(' + ')+') / 3 = '+fx(A.gm,3),'x̄.. = '+fx(A.gm,3)),
+      S('(b) SSB and MSB','Between-group variation: each group mean against the grand mean, weighted by the group size. Divide by k − 1.',means.map(function(m,j){return n+' × ('+m+' − '+fx(A.gm,2)+')² = '+fx(n*Math.pow(m-A.gm,2),3);}).join('\n')+'\nSSB = '+fx(A.ssb,3)+'\nMSB = SSB / (k − 1) = '+fx(A.ssb,3)+' / '+A.d1+' = '+fx(A.msb,3),'SSB = '+fx(A.ssb,2)+',  MSB = '+fx(A.msb,2)),
+      S('(b) SSW and MSE','Within-group variation: (n − 1) × variance for each group. Divide by N − k.',vars.map(function(v,j){return '('+n+' − 1) × '+v+' = '+fx((n-1)*v,2);}).join('\n')+'\nSSW = '+fx(A.ssw,2)+'\nMSE = SSW / (N − k) = '+fx(A.ssw,2)+' / '+A.d2+' = '+fx(A.msw,3),'SSW = '+fx(A.ssw,2)+',  MSE = '+fx(A.msw,3)),
+      S('(b) The F statistic','F is the between-group mean square over the within-group mean square.','F = MSB / MSE = '+fx(A.msb,3)+' / '+fx(A.msw,3)+' = '+fx(A.F,3),'F = '+fx(A.F,3)),
+      S('(c) Decision','Reject H₀ only if F lands beyond the critical value F* in the upper tail of F('+A.d1+', '+A.d2+').','F = '+fx(A.F,3)+(rej?' > ':' < ')+'F* = '+fcT+'\np-value ≈ '+rP(A.p),rej?'Reject H₀: the group means are not all equal.':'Fail to reject H₀: not enough evidence that the group means differ.',rej?'bad':'warn')
+    ],
+    draw:function(ctx,W,H,s,C){drawAnovaFig(ctx,W,H,s,C,{mode:'sum',A:A,fr:{groups:1,means:3,between:4,within:99,fcurve:6,tail:7}});}
+  };
+}
+
+/* ---------- Q10. Regression output ---------- */
+function exQ10(){
+  var F=EXAM.fixed,b0,b1,b2,se0,se1,se2,rse,n,sy2,sg,fb,yh_a=10,yh_b=5,yact,i;
+  if(F){b0=109.3082;b1=1.005;b2=-3.7442;se0=6.3913;se1=0.6546;se2=0.8346;rse=15.42;n=36;sy2=720;sg=10;fb=5;yact=120;}
+  else{b0=rd(rnd(60,150)+Math.random(),4);b1=rd(Math.random()*2.2-0.4,4);b2=rd(-(Math.random()*4+1),4);se0=rd(rnd(30,90)/10,4);se1=rd(rnd(3,10)/10,4);se2=rd(rnd(4,12)/10,4);rse=rd(rnd(80,200)/10,2);n=pick([30,36,40,50]);sy2=rnd(400,900);sg=pick([6,8,10,12]);fb=pick([2,4,5,6]);yact=null;}
+  var df=n-3,t=[b0/se0,b1/se1,b2/se2],pv=t.map(function(v){return 2*(1-tCDF(Math.abs(v),df));}),names=['Intercept','Sugar','Fiber'];
+  var yh=b0+b1*sg+b2*fb;if(yact===null)yact=Math.round(yh+rnd(-20,20));
+  var res=yact-yh,sse=df*rse*rse,sst=(n-1)*sy2,ssr=sst-sse,r2=1-sse/sst;
+  var f4=function(v){return fx(v,4);},sgn=function(v){return v>=0?'+ '+f4(v):'− '+f4(-v);};
+  var sig=pv.map(function(p){return p<0.05;});
+  return {
+    story:'A model predicts a cereal’s calories from its sugar and fiber. The computer printout gives the numbers. Use them to write the equation, predict one cereal, say which inputs matter, and find how much of the variation the model explains.',
+    text:'A regression of Calories on Sugar and Fiber for n = '+n+' cereals gives this R output (Estimate, Std. Error, t value, Pr(>|t|)):\nIntercept: '+fx(b0,4)+', '+fx(se0,4)+', '+fx(t[0],3)+', '+rP(pv[0])+'\nSugar: '+fx(b1,4)+', '+fx(se1,4)+', '+fx(t[1],3)+', '+rP(pv[1])+'\nFiber: '+fx(b2,4)+', '+fx(se2,4)+', '+fx(t[2],3)+', '+rP(pv[2])+'\nResidual standard error: '+rse+' on '+df+' degrees of freedom. The sample variance of Calories is '+sy2+'.\n(a) [2 pts] Write the fitted model.\n(b) [2 pts] A cereal has Sugar = '+sg+', Fiber = '+fb+' and actual Calories = '+yact+'. Find its predicted value and residual.\n(c) [2 pts] Which predictors are significant at the 5% level?\n(d) [2 pts] Find R².',
+    pills:['n = '+n,'df = '+df,'RSE = '+rse,'s²(Calories) = '+sy2,'Sugar = '+sg+', Fiber = '+fb,'actual = '+yact],
+    steps:[
+      S('(a) Read the Estimate column','The Estimate column holds the fitted coefficients, in the order Intercept, Sugar, Fiber.','Calories-hat = '+f4(b0)+' '+sgn(b1)+' × Sugar '+sgn(b2)+' × Fiber','ŷ = '+f4(b0)+' '+sgn(b1)+'·Sugar '+sgn(b2)+'·Fiber','good'),
+      S('(b) Predicted value','Plug the cereal’s Sugar and Fiber into the fitted model.','ŷ = '+f4(b0)+' + '+f4(b1)+'('+sg+') '+(b2<0?'−':'+')+' '+f4(Math.abs(b2))+'('+fb+')\n  = '+f4(yh),'ŷ = '+f4(yh)),
+      S('(b) Residual','Residual = actual − predicted. Positive means the model undershot.','e = y − ŷ = '+yact+' − '+f4(yh)+' = '+f4(res),'residual = '+f4(res),'good'),
+      S('(c) Which predictors matter','Compare each p-value with 0.05 (equivalently |t| with the t critical value). The Intercept is not a predictor.',names.slice(1).map(function(nm,j){return nm+': p = '+rP(pv[j+1])+(sig[j+1]?' < 0.05, significant':' > 0.05, not significant');}).join('\n'),names.slice(1).filter(function(_,j){return sig[j+1];}).join(' and ')?'Significant: '+names.slice(1).filter(function(_,j){return sig[j+1];}).join(' and ')+'.':'Neither predictor is significant.','good'),
+      S('(d) SSE and SST','SSE comes from the residual standard error (RSE² × df). SST comes from the sample variance of Calories (variance × (n − 1)).','SSE = '+df+' × '+rse+'² = '+fx(sse,1)+'\nSST = ('+n+' − 1) × '+sy2+' = '+fx(sst,1)),
+      S('(d) R²','R² is the fraction of the total variation the model removes.','R² = 1 − SSE/SST = 1 − '+fx(sse,1)+' / '+fx(sst,1)+' = '+fx(r2,4),'R² ≈ '+fx(r2,4)+'  ('+fx(r2*100,1)+'% of the variation explained)','good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var i;
+      if(s<=1){
+        var cols=[0.02,0.31,0.5,0.68,0.84],hd=['','Estimate','Std.Err','t','p'],rowH=Math.min(34,(H-40)/5),y0=24;
+        hd.forEach(function(h,j){T(ctx,h,W*cols[j]+(j?0:0),y0,C.ink3,10.5,'left',700);});
+        names.forEach(function(nm,r){var y=y0+rowH*(r+1)+4;
+          if(s>=1){ctx.fillStyle=C.a('good',0.18);ctx.fillRect(W*cols[1]-6,y-rowH*0.65,W*(cols[2]-cols[1])-2,rowH*0.85);}
+          var vals=[nm,fx([b0,b1,b2][r],4),fx([se0,se1,se2][r],4),fx(t[r],2),rP(pv[r])];
+          vals.forEach(function(v,j){T(ctx,v,W*cols[j],y,j===1?C.good:C.ink,11.5,'left',j===1?700:500);});});
+        T(ctx,'Residual standard error: '+rse+' on '+df+' df',W*0.02,y0+rowH*4.6,C.ink3,11,'left');
+        T(ctx,'ŷ = '+f4(b0)+' '+sgn(b1)+' Sugar '+sgn(b2)+' Fiber',W/2,H-10,C.good,11.5,'center',700);
+        return;
+      }
+      if(s<=3){
+        var lo=Math.min(yh,yact)-30,hi=Math.max(yh,yact)+30,P=plot(W,H,{x0:lo,x1:hi,y1:1,l:20,r:20,t:30,b:36}),by=P.Y(0.45);
+        axisX(ctx,P,C,niceTicks(lo,hi,7));
+        T(ctx,'Calories',P.l,16,C.ink3,11,'left');
+        ctx.beginPath();ctx.arc(P.X(yh),by,8,0,7);ctx.fillStyle=C.a('accent',0.8);ctx.fill();T(ctx,'ŷ = '+fx(yh,2),P.X(yh),by-16,C.accent,12,'center',700);
+        if(s>=3){ctx.beginPath();ctx.arc(P.X(yact),by,8,0,7);ctx.fillStyle=C.a('warn',0.85);ctx.fill();T(ctx,'actual '+yact,P.X(yact),by-16,C.warn,12,'center',700);
+          ctx.save();ctx.strokeStyle=C.bad;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(P.X(yh),by+18);ctx.lineTo(P.X(yact),by+18);ctx.stroke();ctx.restore();T(ctx,'residual = '+fx(res,2),(P.X(yh)+P.X(yact))/2,by+36,C.bad,12,'center',700);}
+        return;
+      }
+      if(s===4){drawTcoefFig(ctx,W,H,4,C,{df:df,t:t,p:pv,names:names});return;}
+      var bx0=24,bx1=W-24,by2=H*0.48,bh=Math.min(46,H*0.22),wS=(bx1-bx0)*sse/sst;
+      ctx.fillStyle=C.a('good',0.4);ctx.fillRect(bx0,by2-bh/2,(bx1-bx0)-wS,bh);ctx.strokeStyle=C.good;ctx.lineWidth=2;ctx.strokeRect(bx0,by2-bh/2,(bx1-bx0)-wS,bh);
+      ctx.fillStyle=C.a('bad',0.3);ctx.fillRect(bx1-wS,by2-bh/2,wS,bh);ctx.strokeStyle=C.bad;ctx.strokeRect(bx1-wS,by2-bh/2,wS,bh);
+      T(ctx,'SST = '+fx(sst,1)+' (all the variation)',W/2,by2-bh/2-10,C.ink3,11.5,'center',700);
+      T(ctx,'SSR = '+fx(ssr,1),bx0+((bx1-bx0)-wS)/2,by2+4,C.ink,11.5,'center',700);T(ctx,'SSE',bx1-wS/2,by2+4,C.ink,11.5,'center',700);
+      T(ctx,'SSE = '+fx(sse,1),bx1-wS/2,by2+bh/2+18,C.bad,11.5,'center',700);
+      if(s>=6)T(ctx,'R² = SSR/SST = '+fx(r2,4),W/2,H-10,C.good,13,'center',700);
+    }
+  };
+}
+
+/* ---------- Q11. One-sided t test, critical value, Type II error ---------- */
+function exQ11(){
+  var F=EXAM.fixed,n,xb,sd,m0,ma,i;
+  if(F){n=25;xb=10;sd=4;m0=12;ma=10;}
+  else{n=pick([16,25,36]);sd=pick([3,4,5,6]);m0=pick([10,12,15,20]);var se0=sd/Math.sqrt(n);xb=rd(m0-pick([2.2,2.5,3,3.5])*se0,2);ma=pick([xb,rd(m0-2*se0,2)]);}
+  var df=n-1,tc=rd(tq(0.95,df),3),se=sd/Math.sqrt(n),tt=(xb-m0)/se,rej=tt<-tc,c=m0-tc*se,tb=(c-ma)/se,beta=1-tCDF(tb,df);
+  return {
+    story:'Someone claims the average is '+m0+'. You think it is lower. With '+n+' measurements (average '+xb+', spread '+sd+') you test that at the 5% level. Then you find the cutoff on the average itself, and the chance of missing a real drop to '+ma+'.',
+    text:'A random sample of n = '+n+' from a normal population gives x̄ = '+xb+' and s = '+sd+'. Test H₀: μ = '+m0+' against Hₐ: μ < '+m0+' at α = 5%. Use t₀.₀₅, df='+df+' = −'+tc+'.\n(a) [4 pts] Compute the test statistic and state the conclusion.\n(b) [2 pts] Give the rejection region in the form {X̄ ≤ c}, with the value of c.\n(c) [4 pts] Suppose the true mean is μ = '+ma+' and the sample variance is '+(sd*sd)+'. Derive the Type II error probability, in the form P(T > a) with the distribution named (evaluating it is a bonus).',
+    pills:['n = '+n,'x̄ = '+xb,'s = '+sd,'H₀: μ = '+m0,'Hₐ: μ < '+m0,'α = 5%','t* = −'+tc,'true μ = '+ma],
+    steps:[
+      S('(a) The t statistic','Standardize the sample mean using the estimated standard error s/√n.','SE = s/√n = '+sd+'/√'+n+' = '+fx(se,4)+'\nt = (x̄ − μ₀)/SE = ('+xb+' − '+m0+') / '+fx(se,4)+' = '+fx(tt,3),'t = '+fx(tt,3)),
+      S('(a) Decision','Lower-tail test: reject H₀ when t is below −t*.','t = '+fx(tt,3)+(rej?' < ':' > ')+'−'+tc,rej?'Reject H₀: evidence that μ < '+m0+'.':'Fail to reject H₀.',rej?'bad':'warn'),
+      S('(b) Cutoff on the average','Rejecting when t ≤ −t* is the same as rejecting when X̄ is small enough. Solve (c − μ₀)/SE = −t* for c.','c = μ₀ − t* × SE = '+m0+' − '+tc+' × '+fx(se,4)+'\n  = '+fx(c,3),'Reject H₀ if X̄ ≤ '+fx(c,3),'good'),
+      S('(c) What a Type II error is','A Type II error means we FAIL to reject H₀ even though the true mean is '+ma+'. That happens when X̄ lands above the cutoff c.','β = P(X̄ > c | μ = '+ma+')'),
+      S('(c) Standardize under the true mean','Under μ = '+ma+', (X̄ − '+ma+')/SE follows a t-distribution with '+df+' df.','β = P( T > (c − '+ma+')/SE )\n  = P( T > ('+fx(c,3)+' − '+ma+') / '+fx(se,4)+' ) = P( T > '+fx(tb,3)+' )'),
+      S('(c) The probability','Use the upper tail of the t-distribution with '+df+' degrees of freedom.','β = 1 − F_t,'+df+'('+fx(tb,3)+') ≈ '+fx(beta,3),'Type II error ≈ '+fx(beta,3)+'  (power ≈ '+fx(1-beta,3)+')','good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var spread=Math.max(Math.abs(m0-ma),3*se)+3.2*se,lo=Math.min(m0,ma)-3.4*se,hi=Math.max(m0,ma)+3.4*se,ym=tpdf(0,df)/se*1.2;
+      var P=plot(W,H,{x0:lo,x1:hi,y1:ym,t:34,b:34}),fN=function(x){return tpdf((x-m0)/se,df)/se;},fA=function(x){return tpdf((x-ma)/se,df)/se;};
+      axisX(ctx,P,C,niceTicks(lo,hi,7));
+      if(s>=2)shade(ctx,P,fN,lo,Math.min(c,hi),C.a('bad',0.35));
+      if(s>=6)shade(ctx,P,fA,c,hi,C.a('warn',0.4));
+      curve(ctx,P,fN,lo,hi,C.accent,2.6);T(ctx,'H₀: μ = '+m0,P.X(m0),P.Y(fN(m0))-6,C.accent,11.5,'center',700);
+      if(s>=4){curve(ctx,P,fA,lo,hi,C.sky,2.6);T(ctx,'true μ = '+ma,P.X(ma),P.Y(fA(ma))-6,C.sky,11.5,'center',700);}
+      vline(ctx,P,xb,C.ink,'x̄ = '+xb,{top:P.t+(s>=3?22:4),align:xb<c?'right':'left'});
+      if(s>=3)vline(ctx,P,c,C.good,'c = '+fx(c,2),{top:P.t+4,align:'left'});
+      if(s>=2)T(ctx,'α = 5% (red)',P.l+2,16,C.bad,11.5,'left',700);
+      if(s>=6)T(ctx,'β ≈ '+fx(beta,3)+' (orange)',W-12,16,C.warn,12,'right',700);
+    }
+  };
+}
+
+/* ---------- Q12. Joint density, marginal and conditional ---------- */
+function exQ12(){
+  var F=EXAM.fixed,b=F?2:pick([2,3,4]),y0=b/2,x1=y0+(b-y0)/2;
+  var gcd=function(a,c){return c?gcd(c,a%c):a;},den=b*b*b,g=gcd(2,den),cn=2/g,cd=den/g,cS=cn+'/'+cd,c=2/den;
+  var fy=function(y){return c*(b*b/2+y*b-1.5*y*y);},fy0=fy(y0),cond=function(x){return c*(x+y0)/fy0;};
+  var pr=c*((x1*x1-y0*y0)/2+y0*(x1-y0))/fy0,a0=b*b/2,p=function(v){return nz(rd(v,4));};
+  var triPts=function(P){return [[P.X(0),P.Y(0)],[P.X(b),P.Y(b)],[P.X(b),P.Y(0)]];};
+  return {
+    story:'Two linked measurements X and Y live in the triangle 0 < y < x < '+b+', and the chance of each spot is '+cS+' × (x + y). (a) Find the density of Y alone, and its value at y = '+y0+'. (b) Given Y = '+y0+', find how X is spread. (c) Given Y = '+y0+', find the chance X < '+x1+'.',
+    text:'The joint pdf of (X, Y) is f(x, y) = ('+cS+')(x + y) for 0 < y < x < '+b+', and 0 otherwise.\n(a) [4 pts] Find the marginal pdf f_Y(y) and evaluate f_Y('+y0+').\n(b) [3 pts] Find the conditional pdf f(x | Y = '+y0+').\n(c) [3 pts] Find P(X < '+x1+' | Y = '+y0+').',
+    pills:['f = ('+cS+')(x + y)','0 < y < x < '+b,'Y = '+y0,'X < '+x1],
+    steps:[
+      S('(a) Integrate out x','For a fixed y, x runs from y up to '+b+' (since y < x < '+b+').','f_Y(y) = ∫ f(x, y) dx from x = y to '+b+'\n= ('+cS+') ∫ (x + y) dx'),
+      S('(a) Evaluate the integral','Antiderivative of (x + y) in x is x²/2 + y x. Evaluate between y and '+b+', then expand.','= ('+cS+') [ ('+b+'²/2 + '+b+'y) − (y²/2 + y²) ]\n= ('+cS+') ( '+p(a0)+' + '+b+'y − 1.5y² ),  0 < y < '+b,'f_Y(y) = ('+cS+')('+p(a0)+' + '+b+'y − 1.5y²)','good'),
+      S('(a) Value at y = '+y0,'Substitute y = '+y0+'.','f_Y('+y0+') = ('+cS+')('+p(a0)+' + '+p(b*y0)+' − '+p(1.5*y0*y0)+') = '+p(fy0),'f_Y('+y0+') = '+p(fy0),'good'),
+      S('(b) Conditional density','Divide the joint pdf by the marginal at the fixed y. The range of x is y < x < '+b+'.','f(x | y = '+y0+') = f(x, '+y0+') / f_Y('+y0+')\n= ('+cS+')(x + '+y0+') / '+p(fy0)+'\n= (x + '+y0+') / '+p(1/(c/fy0)),'f(x | y = '+y0+') = (x + '+y0+') / '+p(fy0/c)+',  '+y0+' < x < '+b,'good'),
+      S('(c) Integrate the conditional density','P(X < '+x1+' | Y = '+y0+') = ∫ from '+y0+' to '+x1+' of (x + '+y0+')/'+p(fy0/c)+' dx.','= [x²/2 + '+y0+'x] from '+y0+' to '+x1+' / '+p(fy0/c)+'\n= ('+p(x1*x1/2+y0*x1)+' − '+p(y0*y0/2+y0*y0)+') / '+p(fy0/c)+' = '+p(pr),'P ≈ '+p(pr),'good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var i;
+      if(s<=1){
+        var P=plot(W,H,{x0:0,x1:b*1.08,y0:0,y1:b*1.08,l:30,r:16,t:20,b:30}),tp=triPts(P);
+        axisX(ctx,P,C,niceTicks(0,b,5));ctx.save();ctx.strokeStyle=C.line;ctx.beginPath();ctx.moveTo(P.l,P.Y(0));ctx.lineTo(P.l,P.t);ctx.stroke();ctx.restore();
+        niceTicks(0,b,4).forEach(function(v){T(ctx,nz(v),P.l-5,P.Y(v)+4,C.ink3,10.5,'right');});
+        ctx.beginPath();ctx.moveTo(tp[0][0],tp[0][1]);ctx.lineTo(tp[1][0],tp[1][1]);ctx.lineTo(tp[2][0],tp[2][1]);ctx.closePath();ctx.fillStyle=C.a('sky',0.25);ctx.fill();ctx.strokeStyle=C.sky;ctx.lineWidth=2;ctx.stroke();
+        T(ctx,'y = x',P.X(b*0.62),P.Y(b*0.62)-8,C.sky,11.5,'right',700);T(ctx,'x = '+b,P.X(b)-4,P.Y(b*0.2),C.sky,11.5,'right',700);
+        var yy=b*0.45;ctx.save();ctx.strokeStyle=C.good;ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(P.X(yy),P.Y(yy));ctx.lineTo(P.X(b),P.Y(yy));ctx.stroke();ctx.restore();
+        T(ctx,'for a fixed y, x runs from y to '+b,P.X(b)-4,P.Y(yy)-8,C.good,11.5,'right',700);T(ctx,'x',P.W-P.r,P.Y(0)+28,C.ink3,11,'right');T(ctx,'y',P.l+6,P.t+10,C.ink3,11,'left');
+        return;
+      }
+      if(s<=3){
+        var ymx=fy(b*0.38>0?b*0.35:0);ymx=Math.max(fy(0),fy(b*0.4),fy(b));var Q=plot(W,H,{x0:0,x1:b,y1:ymx*1.3,l:30,r:16,t:30,b:34});
+        axisX(ctx,Q,C,niceTicks(0,b,6));
+        shade(ctx,Q,fy,0,b,C.a('accent',0.18));curve(ctx,Q,fy,0,b,C.accent,2.6);T(ctx,'f_Y(y) = ('+cS+')('+p(a0)+' + '+b+'y − 1.5y²)',Q.l+2,18,C.ink3,11,'left',700);
+        if(s>=3){var px=Q.X(y0),py=Q.Y(fy0);ctx.save();ctx.strokeStyle=C.good;ctx.setLineDash([5,4]);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(px,Q.Y(0));ctx.lineTo(px,py);ctx.moveTo(Q.l,py);ctx.lineTo(px,py);ctx.stroke();ctx.restore();ctx.beginPath();ctx.arc(px,py,6,0,7);ctx.fillStyle=C.good;ctx.fill();T(ctx,'f_Y('+y0+') = '+p(fy0),px+10,py-8,C.good,12,'left',700);}
+        return;
+      }
+      var m=Math.max(cond(y0),cond(b)),R=plot(W,H,{x0:y0-0.15*(b-y0),x1:b+0.1*(b-y0),y1:m*1.3,l:30,r:16,t:30,b:34});
+      axisX(ctx,R,C,niceTicks(y0,b,6));
+      if(s>=5)shade(ctx,R,cond,y0,x1,C.a('good',0.4));
+      curve(ctx,R,cond,y0,b,C.accent,2.8);T(ctx,'f(x | y = '+y0+') = (x + '+y0+') / '+p(fy0/c),R.l+2,18,C.ink3,11,'left',700);
+      if(s>=5){vline(ctx,R,x1,C.good,String(x1),{top:R.t+4,align:'left'});T(ctx,'P(X < '+x1+') ≈ '+p(pr),W-14,18,C.good,13,'right',700);}
+    }
+  };
+}
+
+/* ---------- module definition ---------- */
+var EXAM_TYPES=[
+  {id:'q1',label:'Q1 · True / False',gen:exQ1},
+  {id:'q2',label:'Q2 · Chebyshev',gen:exQ2},
+  {id:'q3',label:'Q3 · Poisson, CI, PCA',gen:exQ3},
+  {id:'q4',label:'Q4 · t interval, servers',gen:exQ4},
+  {id:'q5',label:'Q5 · Poisson process',gen:exQ5},
+  {id:'q6',label:'Q6 · Normal, X̄, binomial',gen:exQ6},
+  {id:'q7',label:'Q7 · MLE and MME',gen:exQ7},
+  {id:'q8',label:'Q8 · Transform of U[0,1]',gen:exQ8},
+  {id:'q9',label:'Q9 · ANOVA',gen:exQ9},
+  {id:'q10',label:'Q10 · Regression output',gen:exQ10},
+  {id:'q11',label:'Q11 · t test and Type II',gen:exQ11},
+  {id:'q12',label:'Q12 · Joint, conditional',gen:exQ12}
+];
 
 var MODULES=[
   {id:'desc',label:'Descriptive Statistics',week:'Wk 1',blurb:'Frequency tables with pie and bar graphs, histograms, ogives, shape, mean, median and mode, quartiles and boxplots, standard deviation, scatter plots with correlation, and stem-and-leaf plots.',types:[
@@ -3634,17 +3799,17 @@ var MODULES=[
   {id:'prob',label:'Elements of Probability',week:'Wk 2',blurb:'Sample spaces and events, Venn diagrams and set operations, the axioms, conditional probability, the law of total probability with trees, Bayes’ rule, and independence.',types:[
     {id:'space',label:'Sample space & events',gen:genSpace},{id:'venn',label:'Venn diagram',gen:genVenn},{id:'axiom',label:'Axioms',gen:genAxiom},{id:'cond',label:'Conditional probability',gen:genCond},{id:'total',label:'Total probability (tree)',gen:genTotal},{id:'bayes2',label:'Bayes: test result',gen:genBayes2},{id:'bayes3',label:'Bayes: three sources',gen:genBayes3},{id:'indep',label:'Independence',gen:genIndep}]},
   {id:'rv',label:'Random Variables',week:'Wk 3',blurb:'Normalizing a pmf or pdf, reading probabilities from a CDF table, and getting a pdf from a CDF.',types:[
-    {id:'normd',label:'Normalize a pmf',gen:genNormD},{id:'normc',label:'Normalize a pdf',gen:genNormC},{id:'cdfd',label:'CDF table',gen:genCdfD},{id:'pdfcdf',label:'pdf from a CDF',gen:genPdfCdf},{id:'sumunif',label:'Sum of uniforms',gen:genSumUnif}]},
+    {id:'normd',label:'Normalize a pmf',gen:genNormD},{id:'normc',label:'Normalize a pdf',gen:genNormC},{id:'cdfd',label:'CDF table',gen:genCdfD},{id:'pdfcdf',label:'pdf from a CDF',gen:genPdfCdf}]},
   {id:'joint',label:'Joint & Moments',week:'Wk 4\u20135',blurb:'Joint pmf tables, covariance, conditional expectation and variance, variance of sums, Markov and Chebyshev.',types:[
-    {id:'ev',label:'Expectation & variance',gen:genEV},{id:'piecewiseE',label:'E[g(X)] piecewise',gen:genPiecewiseE},{id:'joint',label:'Joint pmf table',gen:genJoint},{id:'jpdf',label:'Joint pdf (integrals)',gen:genJpdf},{id:'iter',label:'Iterated E and Var',gen:genIter},{id:'varsum',label:'Variance of a sum',gen:genVarSum},{id:'cheb',label:'Markov & Chebyshev',gen:genCheb}]},
+    {id:'ev',label:'Expectation & variance',gen:genEV},{id:'joint',label:'Joint pmf table',gen:genJoint},{id:'jpdf',label:'Joint pdf (integrals)',gen:genJpdf},{id:'iter',label:'Iterated E and Var',gen:genIter},{id:'varsum',label:'Variance of a sum',gen:genVarSum},{id:'cheb',label:'Markov & Chebyshev',gen:genCheb}]},
   {id:'poisson',label:'Poisson & Exponential',week:'Wk 6\u20137',blurb:'Splitting and independence in Poisson processes, waiting times, memorylessness and minimum lifetimes.',types:[
-    {id:'split',label:'Poisson splitting',gen:genSplit},{id:'incr',label:'Independent increments',gen:genIncr},{id:'nth',label:'n-th arrival (gamma)',gen:genNth},{id:'memoryless',label:'Memoryless',gen:genMemoryless},{id:'min',label:'Minimum of exponentials',gen:genMin}]},
+    {id:'split',label:'Poisson splitting',gen:genSplit},{id:'indep',label:'Independent increments',gen:genIndep},{id:'nth',label:'n-th arrival (gamma)',gen:genNth},{id:'memoryless',label:'Memoryless',gen:genMemoryless},{id:'min',label:'Minimum of exponentials',gen:genMin}]},
   {id:'normal',label:'Normal & CLT',week:'Wk 6, 8',blurb:'Normal probabilities, sample means, sums, and the normal approximation to discrete counts.',types:[
-    {id:'z',label:'Normal probabilities',gen:genZ},{id:'xbar',label:'Sample mean',gen:genXbar},{id:'sum',label:'Sums (CLT)',gen:genSum},{id:'disc',label:'Normal approximation',gen:genDisc},{id:'cltdisc',label:'CLT: discrete pop',gen:genCLTDiscrete}]},
+    {id:'z',label:'Normal probabilities',gen:genZ},{id:'xbar',label:'Sample mean',gen:genXbar},{id:'sum',label:'Sums (CLT)',gen:genSum},{id:'disc',label:'Normal approximation',gen:genDisc}]},
   {id:'sampling',label:'χ², t & S²',week:'Wk 7\u20138',blurb:'Sampling distributions of S² and of the standardized mean, with table-style bracketing.',types:[
-    {id:'chisq',label:'Chi-square',gen:genChisq},{id:'dist',label:'Distance (sum of squares)',gen:genDist},{id:'s2',label:'Sample variance',gen:genS2},{id:'t',label:'t statistic',gen:genT},{id:'prederror',label:'Prediction error',gen:genPredErr}]},
+    {id:'chisq',label:'Chi-square',gen:genChisq},{id:'dist',label:'Distance (sum of squares)',gen:genDist},{id:'s2',label:'Sample variance',gen:genS2},{id:'t',label:'t statistic',gen:genT}]},
   {id:'est',label:'Estimation',week:'Wk 9',blurb:'Method of moments and maximum likelihood, worked step by step.',types:[
-    {id:'mom',label:'Method of moments',gen:genMom},{id:'mle',label:'Maximum likelihood',gen:genMle},{id:'orderstat',label:'Order statistics',gen:genOrderStat}]},
+    {id:'mom',label:'Method of moments',gen:genMom},{id:'mle',label:'Maximum likelihood',gen:genMle}]},
   {id:'ci',label:'Confidence Intervals',week:'Wk 9',blurb:'z, t and chi-square intervals, one-sided bounds, and sample size.',types:[
     {id:'ciz',label:'Mean, σ known',gen:genCIz},{id:'cit',label:'Mean, σ unknown',gen:genCIt},{id:'civ',label:'Variance',gen:genCIvar},{id:'cin',label:'Sample size',gen:genCIn}]},
   {id:'tests',label:'Hypothesis Testing',week:'Wk 10',blurb:'Setting up tests, z and t tests with p-values, Type I and II error and power, and the link to confidence intervals.',types:[
@@ -3655,8 +3820,8 @@ var MODULES=[
     {id:'aovraw',label:'From raw data',gen:genAovRaw},{id:'aovuneq',label:'Unequal sizes',gen:genAovUneq},{id:'aovsum',label:'From summaries',gen:genAovSum},{id:'aovtbl',label:'Complete the table',gen:genAovTbl}]}
   ,{id:'pca',label:'PCA',week:'Wk 13',blurb:'Variance explained and scree plots, principal components of a covariance matrix, projections, and the link to SVD.',types:[
     {id:'scree',label:'Scree plot',gen:genScree},{id:'pc2',label:'PCs of a 2×2 matrix',gen:genPc2},{id:'proj',label:'Project a point',gen:genProj},{id:'svd',label:'PCA & SVD',gen:genSvd}]}
-  ,{id:'asg',label:'Assignment',week:'Replace Quiz 3',blurb:'The 12 assignment questions with their exact wording and full worked solutions.',types:[{id:'aq1',label:'Q1',gen:genAQ1},{id:'aq2',label:'Q2',gen:genAQ2},{id:'aq3',label:'Q3',gen:genAQ3},{id:'aq4',label:'Q4',gen:genAQ4},{id:'aq5',label:'Q5',gen:genAQ5},{id:'aq6',label:'Q6',gen:genAQ6},{id:'aq7',label:'Q7',gen:genAQ7},{id:'aq8',label:'Q8',gen:genAQ8},{id:'aq9',label:'Q9',gen:genAQ9},{id:'aq10',label:'Q10',gen:genAQ10},{id:'aq11',label:'Q11',gen:genAQ11},{id:'aq12',label:'Q12',gen:genAQ12}]}
   ,{id:'quiz',label:'Quiz',week:'MC · T/F',blurb:'Concept check: multiple choice and true/false questions from the lectures, problem sets and tutorials. Pick an answer to see why.',types:[],quiz:true}
+  ,{id:'exam',label:'Practice Exam',week:'Exam',blurb:'The 12 questions of the practice final, each with a worked solution and a picture per step. Choose the exam\u2019s own numbers or fresh random numbers. Wording is condensed, so check the PDF for the exact text.',types:EXAM_TYPES,exam:true}
 ];
 
 /* ================= sub-type chips: each regex picks one variant of a type ================= */
@@ -3689,25 +3854,25 @@ var VARIANTS={
 MODULES.forEach(function(m){m.types.forEach(function(t){var v=VARIANTS[m.id+'/'+t.id];if(v)t.variants=v.map(function(x,i){return {id:'v'+i,label:x[0],re:x[1]};});});});
 (function(){
   var T={};MODULES.forEach(function(m){m.types.forEach(function(t){T[t.id]=t;});});
-  var quiz=MODULES.filter(function(m){return m.quiz;})[0];
+  var quiz=MODULES.filter(function(m){return m.quiz;})[0],exam=MODULES.filter(function(m){return m.exam;})[0];
   var W=[
    ['w1','1','Descriptive Statistics','Frequency tables with pie and bar graphs, histograms, ogives, shape, mean, median and mode, quartiles and boxplots, standard deviation, scatter plots with correlation, stem-and-leaf plots and linear transformations.',['freq','hist','ogive','shape','center','quart','sdev','corr','stem','transform']],
    ['w2','2','Elements of Probability','Sample spaces and events, Venn diagrams and set operations, the axioms, conditional probability, the law of total probability with trees, Bayes’ rule and independence.',['space','venn','axiom','cond','total','bayes2','bayes3','indep']],
-   ['w3','3','Random Variables','Normalizing a pmf or pdf, reading probabilities from a CDF table, and getting a pdf from a CDF.',['normd','normc','cdfd','pdfcdf','sumunif']],
-   ['w4','4','Joint Distributions','Joint pmf tables, joint pdfs and double integrals, marginals, conditionals and independence, and expectation and variance.',['joint','jpdf','ev','piecewiseE']],
+   ['w3','3','Random Variables','Normalizing a pmf or pdf, reading probabilities from a CDF table, and getting a pdf from a CDF.',['normd','normc','cdfd','pdfcdf']],
+   ['w4','4','Joint Distributions','Joint pmf tables, joint pdfs and double integrals, marginals, conditionals and independence, and expectation and variance.',['joint','jpdf','ev']],
    ['w5','5','Moments & Covariance','Variance of a sum, iterated expectation and variance, and the Markov and Chebyshev inequalities.',['varsum','iter','cheb']],
    ['w6','6','Poisson & Normal','Splitting a Poisson stream and normal probabilities.',['split','z']],
-   ['w7','7','Exponential & Chi-square','Independent increments, the n-th arrival time, memorylessness, minimum of exponentials, chi-square and distance.',['incr','nth','memoryless','min','chisq','dist']],
-   ['w8','8','Sampling & CLT','Sample means and sums, the normal approximation to the binomial and Poisson, the sample variance and the t statistic.',['xbar','sum','disc','s2','t','prederror','cltdisc']],
-   ['w9','9','Estimation & Intervals','Method of moments, maximum likelihood, and confidence intervals for means, variances and sample size.',['mom','mle','orderstat','ciz','cit','civ','cin']],
+   ['w7','7','Exponential & Chi-square','Independent increments, the n-th arrival time, memorylessness, minimum of exponentials, chi-square and distance.',['indep','nth','memoryless','min','chisq','dist']],
+   ['w8','8','Sampling & CLT','Sample means and sums, the normal approximation to the binomial and Poisson, the sample variance and the t statistic.',['xbar','sum','disc','s2','t']],
+   ['w9','9','Estimation & Intervals','Method of moments, maximum likelihood, and confidence intervals for means, variances and sample size.',['mom','mle','ciz','cit','civ','cin']],
    ['w10','10','Hypothesis Testing','Setting up tests, z and t tests with p-values, Type I and II error and power, and the link to confidence intervals.',['setup','tz','tt','power','dual']],
    ['w11','11','Linear Regression','Fitting the least-squares line, prediction and extrapolation, reading R output, R² and adjusted R², and multiple regression.',['regfit','regpred','regout','r2','mlr']],
    ['w12','12','ANOVA','One-way ANOVA from raw data and from summary statistics, unequal group sizes, and completing the ANOVA table.',['aovraw','aovuneq','aovsum','aovtbl']],
-   ['w13','13','PCA','Variance explained and scree plots, principal components of a covariance matrix, projections, and the link to SVD.',['scree','pc2','proj','svd']],
-   ['asg','A','Assignment · Replace Quiz 3','The 12 questions from the assignment, exact wording, each with a full step-by-step solution.',['aq1','aq2','aq3','aq4','aq5','aq6','aq7','aq8','aq9','aq10','aq11','aq12']]
+   ['w13','13','PCA','Variance explained and scree plots, principal components of a covariance matrix, projections, and the link to SVD.',['scree','pc2','proj','svd']]
   ];
   MODULES.length=0;
   W.forEach(function(w){MODULES.push({id:w[0],num:w[1],label:w[2],week:'Wk '+w[1],title:'Week '+w[1]+' · '+w[2],blurb:w[3],types:w[4].map(function(id){return T[id];}).filter(Boolean)});});
+  if(exam){exam.num='★';exam.title='Practice Exam · STAT 271 final';MODULES.push(exam);}
   if(quiz){quiz.num='✓';quiz.title='Quiz · Concept check';MODULES.push(quiz);}
 })();
 
@@ -3739,6 +3904,7 @@ var FV_BY={jpdf:FV_RIGHT,joint:FV_RIGHT,varsum:{X:'apples',Y:'oranges'},iter:{X:
   normd:{X:'amount',x:'amount',c:'scale'},normc:{X:'amount',x:'amount',c:'scale'},cdfd:{X:'amount',x:'amount'},pdfcdf:{X:'amount',x:'amount'},ev:{X:'amount',x:'amount'},
   disc:{},chisq:{X:'amount',Y:'other amount'}};
 function fvMap(tid){return FV_BY[tid]||{X:'amount'};}
+EXAM_TYPES.forEach(function(t){FV_BY[t.id]={};});
 function friendlyVars(s,tid){
   if(!state.easy||!s)return s;
   var m=fvMap(tid),out=String(s);
@@ -3968,9 +4134,9 @@ function renderQuiz(){
 /* ================= QUIZ END ================= */
 function mod(){return MODULES.filter(function(m){return m.id===state.id;})[0];}
 function renderRail(){
-  var heads={w1:'Foundations · Wk 1–2',w3:'Distributions · Wk 3–8',w9:'Inference · Wk 9–10',w11:'Models · Wk 11–13',quiz:'Check yourself'};
+  var heads={w1:'Foundations · Wk 1–2',w3:'Distributions · Wk 3–8',w9:'Inference · Wk 9–10',w11:'Models · Wk 11–13',exam:'Check yourself'};
   rail.innerHTML='<div class="rail-brand">STAT 271<br>Study Lab<small>pick a week</small></div>'+MODULES.map(function(m){
-    var h=heads[m.id]?'<div class="rail-h">'+heads[m.id]+'</div>':'',sub=m.quiz?QUIZ.length+' questions':m.types.length+' problem types';
+    var h=heads[m.id]?'<div class="rail-h">'+heads[m.id]+'</div>':'',sub=m.quiz?QUIZ.length+' questions':m.exam?'12 questions · exam or new':m.types.length+' problem types';
     return h+'<button class="tab'+(m.id===state.id?' active':'')+'" data-id="'+m.id+'" role="tab" aria-selected="'+(m.id===state.id)+'"><span class="tab-wk">'+H(m.num||m.week)+'</span><span class="tab-txt"><span class="tab-name">'+H(m.label)+'</span><span class="tab-sub">'+sub+'</span></span></button>';
   }).join('');
   var act=rail.querySelector('.tab.active');
@@ -3979,12 +4145,9 @@ function renderRail(){
 stage.addEventListener('click',function(e){var p=e.target.closest('.mod-head p');if(p)p.classList.toggle('open');var n=e.target.closest('.fnote');if(n)n.classList.toggle('open');var en=e.target.closest('.easy-note');if(en)en.classList.toggle('min');});
 function renderStage(){
   var m=mod();
+  if(m.exam&&state.type==='mixed')state.type='q1';
   if(m.quiz){renderQuiz();return;}
-  if(m.quiz){renderQuiz();return;}
-  if(m.quiz){renderQuiz();return;}
-  if(m.quiz){renderQuiz();return;}
-  if(m.quiz){renderQuiz();return;}
-  stage.innerHTML=pickHTML()+'<div class="mod-head"><h2>'+H(m.title||m.label)+'</h2><p>'+H(m.blurb)+'</p></div>'+
+  stage.innerHTML=pickHTML()+'<div class="mod-head"><h2>'+H(m.title||m.label)+'</h2><p>'+H(m.blurb)+'</p></div>'+(m.exam?'<div class="exam-bar"><div class="seg2" id="exMode" role="group" aria-label="Which numbers"><button type="button" data-ex="fixed">Exam numbers</button><button type="button" data-ex="new">New numbers</button></div></div>':'')+
     '<div class="chips" id="chips"></div><div class="chips vchips" id="vchips" hidden></div>'+
     '<div class="workspace"><div class="left">'+
       '<section class="card q-card"><div class="q-meta" id="qMeta"></div><p class="q-text" id="qText"></p><div class="pills" id="qPills"></div><div class="tip-row"><button type="button" class="btn ghost tipbtn" id="bNums" aria-pressed="false" aria-label="Pull out the numbers"><span class="lg">Pull out the numbers</span><span class="sm">Numbers</span></button><button type="button" class="btn ghost tipbtn" id="bTip" aria-expanded="false">Tips</button><button type="button" class="btn ghost tipbtn" id="easyBtn" aria-pressed="false">Simpler words: off</button></div><div class="tip-box" id="tipBox" hidden></div></section><div class="easy-note" id="easyNote" hidden></div>'+
@@ -3993,11 +4156,13 @@ function renderStage(){
     '</div>'+
     '<section class="card steps-card"><div class="steps-head"><span>Worked solution</span><span id="stepCount"></span></div><div id="steps"></div></section></div>';
   el={chips:document.getElementById('chips'),vchips:document.getElementById('vchips'),meta:document.getElementById('qMeta'),text:document.getElementById('qText'),pills:document.getElementById('qPills'),cv:document.getElementById('cv'),back:document.getElementById('bBack'),next:document.getElementById('bNext'),all:document.getElementById('bAll'),nw:document.getElementById('bNew'),steps:document.getElementById('steps'),count:document.getElementById('stepCount')};
-  var chips=[{id:'mixed',label:'Mixed'}].concat(m.types.map(function(t){return {id:t.id,label:t.label};}));
+  var chips=[{id:'mixed',label:m.exam?'Any question':'Mixed'}].concat(m.types.map(function(t){return {id:t.id,label:t.label};}));
   el.chips.innerHTML=chips.map(function(c){return '<button class="chip'+(c.id===state.type?' active':'')+'" data-t="'+c.id+'">'+H(c.label)+'</button>';}).join('');
   el.chips.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;state.type=b.getAttribute('data-t');state.variant='any';Array.prototype.forEach.call(el.chips.children,function(c){c.classList.toggle('active',c===b);});renderVariants();newQuestion();};
   el.vchips.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;state.variant=b.getAttribute('data-v');Array.prototype.forEach.call(el.vchips.children,function(c){c.classList.toggle('active',c===b);});newQuestion();};
   el.back.onclick=prevStep;el.next.onclick=nextStep;el.nw.onclick=newQuestion;el.all.onclick=function(){state.s=state.q?state.q.steps.length:0;applyStep(true);};
+  var xm=document.getElementById('exMode');
+  if(xm){var xmark=function(){[].forEach.call(xm.children,function(b){var on=(b.getAttribute('data-ex')==='fixed')===EXAM.fixed;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});};xmark();xm.onclick=function(e){var b=e.target.closest('button');if(!b)return;EXAM.fixed=b.getAttribute('data-ex')==='fixed';xmark();newQuestion();};}
   renderEasyNote();newQuestion();updatePick();
 }
 function renderVariants(){
@@ -4009,10 +4174,6 @@ function renderVariants(){
 }
 function newQuestion(){
   if(mod().quiz){quizNext();return;}
-  if(mod().quiz){quizNext();return;}
-  if(mod().quiz){quizNext();return;}
-  if(mod().quiz){quizNext();return;}
-  if(mod().quiz){quizNext();return;}
   var m=mod(),types=state.type==='mixed'?m.types:m.types.filter(function(t){return t.id===state.type;});
   if(!types.length)types=m.types;
   var t=pick(types),q=null,tries=0;
@@ -4020,7 +4181,7 @@ function newQuestion(){
   while(tries<cap&&!(q&&ok)){try{q=t.gen();ok=!vr||vr.re.test(q.text);}catch(e){console.error(e);q=null;}tries++;}
   if(!q){el.text.textContent='Could not build this question. Try New question.';el.steps.innerHTML='';return;}
   q.typeLabel=t.label;state.q=q;state.s=0;state.tip=false;el.text.setAttribute('data-vm',ok?'1':'0');
-  state.metaLabel=m.label+' · '+t.label;q.mid=m.id;q.tid=t.id;
+  state.metaLabel=m.label+' · '+t.label+(m.exam?(EXAM.fixed?' · exam numbers':' · new numbers'):'');q.mid=m.id;q.tid=t.id;
   showQ();
   applyStep(false);
 }
@@ -4035,7 +4196,7 @@ function showQ(){
   var eb=document.getElementById('easyBtn');if(eb)eb.onclick=easyToggle;
   var nb=document.getElementById('bNums');if(nb)nb.onclick=function(){state.nums=!state.nums;try{localStorage.setItem('stat271-nums',state.nums?'1':'0');}catch(e){}renderNums();};
   el.steps.innerHTML=q.steps.map(function(st,i){
-    return '<div class="step" data-i="'+i+'"><div class="step-n">'+(i+1)+'</div><div class="step-b"><h4>'+H(E(st.t))+'</h4><div class="step-x">'+(st.b?'<p>'+H(E(st.b))+'</p>':'')+(st.r?'<div class="rule"><b>Formula</b><div class="rule-f">'+renderF(st.r)+'</div></div>':'')+(st.f?(st.n?'<div class="fwrap"><div class="formula">'+renderF(st.f)+'</div><div class="fnote">'+E(st.n).split('\n').map(function(l,i){return '<div'+(i?'':' class="fn-t"')+'>'+H(l)+'</div>';}).join('')+'</div></div>':'<div class="formula">'+renderF(st.f)+'</div>'):'')+(st.a?'<div class="ans '+st.k+'">'+H(st.a)+'</div>':'')+'</div></div></div>';
+    return '<div class="step" data-i="'+i+'"><div class="step-n">'+(i+1)+'</div><div class="step-b"><h4>'+H(E(st.t))+'</h4><div class="step-x">'+(st.b?'<p>'+H(E(st.b))+'</p>':'')+(st.f?(st.n?'<div class="fwrap"><div class="formula">'+H(st.f)+'</div><div class="fnote">'+E(st.n).split('\n').map(function(l,i){return '<div'+(i?'':' class="fn-t"')+'>'+H(l)+'</div>';}).join('')+'</div></div>':'<div class="formula">'+H(st.f)+'</div>'):'')+(st.a?'<div class="ans '+st.k+'">'+H(st.a)+'</div>':'')+'</div></div></div>';
   }).join('');
 }
 function prevStep(){if(!state.q||state.s<=0)return;state.s--;applyStep(false);}
@@ -4051,7 +4212,7 @@ function applyStep(scroll){
 function draw(){
   if(!state.q||!el.cv)return;
   var cv=el.cv,cw=Math.max(280,cv.clientWidth||cv.parentNode.clientWidth||600),SC=cw>=700?1.3:1.12,w=cw/SC;
-  var h=(state.q&&state.q.tall)?Math.max(380,Math.min(540,Math.round(w*0.9))):Math.max(280,Math.min(420,Math.round(w*0.56)));
+  var h=(state.q&&state.q.tall)?Math.max(330,Math.min(450,Math.round(w*0.9))):Math.max(230,Math.min(340,Math.round(w*0.56)));
   if(window.innerWidth<=700){var cap=Math.max(200,(state.q&&state.q.tall?0.46:0.36)*window.innerHeight/SC);h=Math.min(h,cap);}
   var dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.round(cw*dpr);cv.height=Math.round(h*SC*dpr);cv.style.height=Math.round(h*SC)+'px';document.documentElement.style.setProperty('--vizh',(window.innerWidth<=700?Math.round(h*SC):0)+'px');
@@ -4075,7 +4236,7 @@ try{new MutationObserver(draw).observe(document.documentElement,{attributes:true
 var h0=(location.hash||'').slice(1);if(h0&&MODULES.some(function(m){return m.id===h0;}))state.id=h0;
 function fillHeroStats(){
   var hs=document.getElementById('heroStats');if(!hs)return;
-  var types=0;MODULES.forEach(function(m){if(!m.quiz)types+=m.types.length;});
+  var types=0;MODULES.forEach(function(m){if(!m.quiz&&!m.exam)types+=m.types.length;});
   hs.innerHTML='<div class="stat"><b>13</b><span>weeks</span></div><div class="stat"><b>'+types+'</b><span>problem types</span></div><div class="stat"><b>'+QUIZ.length+'</b><span>quiz questions</span></div>';
 }
 function setRail(open,save){
@@ -4108,7 +4269,7 @@ function openSheet(html){sheet.innerHTML='<div class="sheet-card">'+html+'</div>
 function buildPick(){
   var tabs=[].map.call(rail.querySelectorAll('.tab'),function(t){
     var id=t.getAttribute('data-id'),on=t.classList.contains('active');
-    var num=id==='quiz'?'Quiz':t.querySelector('.tab-wk').textContent,name=id==='quiz'?'Concept check':t.querySelector('.tab-name').textContent;
+    var num=id==='quiz'?'Quiz':id==='exam'?'Exam':t.querySelector('.tab-wk').textContent,name=id==='quiz'?'Concept check':id==='exam'?'Practice final':t.querySelector('.tab-name').textContent;
     return '<button type="button" class="wk'+(on?' on':'')+'" data-tab="'+id+'"><b>'+num+'</b><span>'+name+'</span></button>';
   }).join('');
   var groups=[['Problem type','#chips'],['Variant','#vchips'],['Quiz week','#qzWeeks'],['Question type','#qzKinds']],gh='';
