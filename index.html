@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>STAT 271 Study Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: left-aligned header and a week-tagged topic rail. On wide screens the question and drawing stay pinned left while the worked steps scroll on the right. */
 /* Doodle theme: warm cream, ink outlines, flat colors, hard offset shadows. */
@@ -14,13 +14,13 @@
   --good:#2f7d3a; --good-rgb:47,125,58;
   --bad:#b3261e; --bad-rgb:179,38,30;
   --warn:#b7791f; --warn-rgb:183,121,31;
-  --font-d:'Open Sans',system-ui,sans-serif;
-  --font-b:'Open Sans',system-ui,sans-serif;
+  --font-d:'Nunito',system-ui,sans-serif;
+  --font-b:'Nunito',system-ui,sans-serif;
   --font-m:'JetBrains Mono',ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]):not([data-theme="soft"]){
-    --bg:#000000; --surface:#0C0E0D; --surface-2:#181B1A; --line:rgba(226,234,230,.22); --edge:#E2EAE6; --char:#E2EAE6;
+    --bg:#000000; --surface:#0C0E0D; --surface-2:#181B1A; --line:rgba(226,234,230,.16); --edge:#3C4340; --char:#E2EAE6;
     --ink:#E8EEEB; --ink-rgb:232,238,235; --ink-2:#BCC7C2; --ink-3:#8A9792;
     --accent:#8CC5A5; --accent-rgb:140,197,165; --hl:#8CC5A5; --hl-rgb:140,197,165;
     --sky:#FF7A66; --sky-rgb:255,122,102;
@@ -31,7 +31,7 @@
   }
 }
 :root[data-theme="dark"]{
-  --bg:#000000; --surface:#0C0E0D; --surface-2:#181B1A; --line:rgba(226,234,230,.22); --edge:#E2EAE6; --char:#E2EAE6;
+  --bg:#000000; --surface:#0C0E0D; --surface-2:#181B1A; --line:rgba(226,234,230,.16); --edge:#3C4340; --char:#E2EAE6;
   --ink:#E8EEEB; --ink-rgb:232,238,235; --ink-2:#BCC7C2; --ink-3:#8A9792;
   --accent:#8CC5A5; --accent-rgb:140,197,165; --hl:#8CC5A5; --hl-rgb:140,197,165;
   --sky:#FF7A66; --sky-rgb:255,122,102;
@@ -536,6 +536,24 @@ body.sheet-open{overflow:hidden}
 .sheet-card .theme-seg{display:flex; margin-top:0}
 .sheet-card .theme-seg button{flex:1; min-height:46px; font-size:15px}
 @media (max-width:700px){.hero-l > .theme-seg{display:none}}
+
+/* ===== CMPT201 look: Nunito, dim borders, chunky buttons that press down ===== */
+:root{--btn-edge:var(--edge); --ghost-bd:var(--edge); --ghost-edge:var(--edge)}
+:root[data-theme="dark"]{--btn-edge:#2F5A45; --ghost-bd:#3C4340; --ghost-edge:#1F2321}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="soft"]){--btn-edge:#2F5A45; --ghost-bd:#3C4340; --ghost-edge:#1F2321}}
+body{font-weight:600}
+:root[data-theme="dark"] body{font-weight:500}
+.btn,.btn.ghost{font-weight:800; text-transform:none; letter-spacing:0; font-size:15px; border-radius:14px; min-height:42px; transition:background .15s,transform .1s,box-shadow .15s}
+.btn{border:2px solid var(--btn-edge); box-shadow:0 4px 0 var(--btn-edge)}
+.btn.ghost{border-color:var(--ghost-bd); box-shadow:0 3px 0 var(--ghost-edge)}
+.btn:hover:not(:disabled){box-shadow:0 4px 0 var(--btn-edge)}
+.btn.ghost:hover:not(:disabled){box-shadow:0 3px 0 var(--ghost-edge); border-color:var(--accent)}
+.btn:active:not(:disabled){transform:translateY(3px)!important; box-shadow:0 1px 0 var(--btn-edge)}
+.btn.ghost:active:not(:disabled){box-shadow:0 0 0 var(--ghost-edge)}
+.btn:disabled{box-shadow:none}
+.chip{font-weight:700}
+.chip.active{font-weight:800}
+.opt{font-weight:700; border-bottom-width:4px}
 </style>
 <script>try{var _t=localStorage.getItem('stat271-theme');if(_t==='light'||_t==='soft'||_t==='dark')document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
 
