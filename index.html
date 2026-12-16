@@ -238,6 +238,27 @@ mark.given{background:rgba(var(--hl-rgb),.5); color:inherit; border-radius:4px; 
 .gtag i{font-style:normal; font-family:var(--font-b,inherit); font-weight:500; color:var(--ink-3); margin-left:7px}
 .quiz-score{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; margin:12px 0 10px; font-family:var(--font-m); font-size:14px; color:var(--ink-2)}
 .quiz-card{max-width:900px; padding:18px 22px}
+.pg-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; margin:10px 0 14px}
+.pcard{text-align:left; font:inherit; color:var(--ink); background:var(--surface); border:2px solid var(--edge); border-radius:12px; padding:12px 14px; cursor:pointer; display:grid; gap:7px}
+.pcard:hover{background:var(--surface-2)}
+.pcard .pc-t{font-weight:800; font-size:18px}
+.pcard .pc-n{font-family:var(--font-m); font-size:12.5px; color:var(--ink-2)}
+.pcard.done{border-color:var(--good)}
+.pcard.done .pc-t::after{content:" \2713"; color:var(--good)}
+.pbar{display:flex; flex:1 1 100%; min-width:80px; height:8px; border-radius:6px; background:var(--surface-2); border:1px solid var(--line); overflow:hidden}
+.pbar u{display:block; height:100%; background:var(--good); text-decoration:none}
+.pbar u.bad{background:var(--bad)}
+.pg-hint{font-size:14px; color:var(--ink-3); max-width:640px}
+.pg-top{display:flex; align-items:center; gap:14px; margin:6px 0 8px}
+.pg-top b{font-size:20px}
+.pg-done{color:var(--good); font-weight:800}
+.pg-dots{display:flex; flex-wrap:wrap; gap:5px; margin:0 0 12px}
+.pdot{width:30px; height:30px; border-radius:8px; border:2px solid var(--line); background:var(--surface); font:700 12px var(--font-m); color:var(--ink-2); cursor:pointer; padding:0}
+.pdot.ok{background:rgba(var(--good-rgb),.25); border-color:var(--good)}
+.pdot.no{background:rgba(var(--bad-rgb),.2); border-color:var(--bad)}
+.pdot.cur{outline:3px solid var(--edge); outline-offset:1px}
+.pg-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:24px}
+.pg-actions .btn{flex:1 1 120px}
 .opts{display:grid; gap:10px; margin-top:14px}
 .opts-tf{grid-template-columns:1fr 1fr}
 .opt{display:flex; align-items:center; gap:12px; width:100%; text-align:left; font:inherit; font-size:18px; line-height:1.45; color:var(--ink); background:var(--surface); border:2px solid var(--edge); border-radius:12px; padding:11px 14px; cursor:pointer; box-shadow:3px 3px 0 var(--edge)}
@@ -282,7 +303,7 @@ mark.given{background:rgba(var(--hl-rgb),.5); color:inherit; border-radius:4px; 
 .rail .tab.active{background:var(--hl); color:#111; border:2px solid var(--edge); border-bottom:2px solid var(--edge)}
 .rail .tab.active .tab-wk,.rail .tab.active .tab-name{color:#111}
 .rail .tab.active .tab-wk{background:rgba(255,255,255,.55)}
-.rail .tab[data-id="quiz"],.rail .tab[data-id="exam"],.rail .tab[data-id="a3"]{margin-top:8px; border-style:dashed}
+.rail .tab[data-id="quiz"],.rail .tab[data-id="exam"],.rail .tab[data-id="a3"],.rail .tab[data-id="prog"]{margin-top:8px; border-style:dashed}
 .quiz-card .actions{margin-top:24px}
 .quiz-card .opts{margin-bottom:4px}
 @media (max-width:980px){
@@ -305,7 +326,7 @@ mark.given{background:rgba(var(--hl-rgb),.5); color:inherit; border-radius:4px; 
 .rail .tab .tab-sub{font-family:var(--font-m); font-size:11px; color:var(--ink-3)}
 .rail .tab.active .tab-sub{color:#333}
 .rail .tab.active .tab-wk{background:#fff; color:#111}
-.rail .tab[data-id="quiz"],.rail .tab[data-id="exam"],.rail .tab[data-id="a3"]{margin-top:0; border-style:solid}
+.rail .tab[data-id="quiz"],.rail .tab[data-id="exam"],.rail .tab[data-id="a3"],.rail .tab[data-id="prog"]{margin-top:0; border-style:solid}
 @media (max-width:980px){.rail .tab .tab-wk{width:30px; height:30px; min-width:30px; font-size:14px}.rail-h{margin-top:6px}}
 
 /* ===== sidebar pinned to the far left edge of the window ===== */
@@ -340,9 +361,9 @@ body.rail-off .shell{padding-top:52px}
   .rail .tab{flex:0 0 auto; width:auto; min-width:44px; height:44px; padding:0 12px; justify-content:center; gap:0; border-radius:999px; box-shadow:none; border-width:2px}
   .rail .tab .tab-wk{width:auto; height:auto; min-width:0; border:0; background:none; border-radius:0; font-size:16px; font-weight:800; color:inherit}
   .rail .tab .tab-txt{display:none}
-  .rail .tab[data-id="quiz"] .tab-wk,.rail .tab[data-id="exam"] .tab-wk,.rail .tab[data-id="a3"] .tab-wk{display:none}
-  .rail .tab[data-id="quiz"] .tab-txt,.rail .tab[data-id="exam"] .tab-txt,.rail .tab[data-id="a3"] .tab-txt{display:flex}
-  .rail .tab[data-id="quiz"] .tab-name,.rail .tab[data-id="exam"] .tab-name,.rail .tab[data-id="a3"] .tab-name{font-size:15px}
+  .rail .tab[data-id="quiz"] .tab-wk,.rail .tab[data-id="exam"] .tab-wk,.rail .tab[data-id="a3"] .tab-wk,.rail .tab[data-id="prog"] .tab-wk{display:none}
+  .rail .tab[data-id="quiz"] .tab-txt,.rail .tab[data-id="exam"] .tab-txt,.rail .tab[data-id="a3"] .tab-txt,.rail .tab[data-id="prog"] .tab-txt{display:flex}
+  .rail .tab[data-id="quiz"] .tab-name,.rail .tab[data-id="exam"] .tab-name,.rail .tab[data-id="a3"] .tab-name,.rail .tab[data-id="prog"] .tab-name{font-size:15px}
   .rail .tab.active .tab-wk{background:none}
 }
 @media (max-width:700px){
@@ -400,6 +421,9 @@ body.rail-off .shell{padding-top:52px}
   .quiz-card .actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:18px}
   .quiz-card .actions .btn:only-child{grid-column:1/-1}
   .quiz-score{font-size:13px; margin:4px 0 10px}
+  .pg-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .pdot{width:28px; height:28px}
+  .pg-actions .btn{flex:1 1 90px; padding-left:8px; padding-right:8px}
 }
 /* ===== phone v2: less on screen, one control hub ===== */
 .mob-only{display:none}
@@ -3379,9 +3403,9 @@ function ermQuizAdd(){
   E(R,'•','The population regression line describes:',['The response of every individual','The conditional mean of Y given X','The largest possible value of Y for each X','The random error'],1,'The line gives E(Y | X). Individuals scatter around it by their own random errors.');
 }
 function exQuizAdd(){
-  exQ1Base(true).forEach(function(b){
-    QUIZ.push({w:'Exam',s:'Practice exam, Q1',k:'tf',q:b.t,a:b.v,y:b.w});
-    QUIZ.push({w:'Exam',s:'Practice exam, Q1 (twisted)',k:'tf',q:b.tt,a:b.tv,y:b.tw});
+  exQ1Base(true).forEach(function(b,k){
+    QUIZ.push({w:'Exam',s:'Practice exam, Q1.'+(k+1),k:'tf',q:b.t,a:b.v,y:b.w});
+    QUIZ.push({w:'Exam',s:'Practice exam, Q1.'+(k+1)+' (twisted)',k:'tf',q:b.tt,a:b.tv,y:b.tw});
   });
 }
 
@@ -4354,6 +4378,7 @@ var MODULES=[
     {id:'scree',label:'Scree plot',gen:genScree},{id:'pc2',label:'PCs of a 2×2 matrix',gen:genPc2},{id:'proj',label:'Project a point',gen:genProj},{id:'svd',label:'PCA & SVD',gen:genSvd}]}
   ,{id:'quiz',label:'Quiz',week:'MC · T/F',blurb:'Concept check: multiple choice and true/false questions from the lectures, problem sets and tutorials. Pick an answer to see why.',types:[],quiz:true}
   ,{id:'a3',label:'Assignment 3',week:'A3',blurb:'The 12 questions of Assignment 3 (it replaced quiz 3, and some of these may be adapted for the final). Each has a worked solution with a picture per step. Choose the assignment\u2019s own numbers or fresh random numbers. Wording is condensed, so check the PDF for the exact text.',types:A3_TYPES,exam:true,a3:true}
+  ,{id:'prog',label:'Progress',week:'Track',blurb:'The same quiz questions, but in a fixed order (lecture slides, then problem sets; Final practice follows the Erm PDF) with your answers saved, so you can see which weeks you have finished. Pick a set to start where you left off.',types:[],quiz:true,prog:true}
   ,{id:'exam',label:'Practice Exam',week:'Exam',blurb:'The 12 questions of the practice final, each with a worked solution and a picture per step. Choose the exam\u2019s own numbers or fresh random numbers. Wording is condensed, so check the PDF for the exact text.',types:EXAM_TYPES,exam:true}
 ];
 
@@ -4387,7 +4412,7 @@ var VARIANTS={
 MODULES.forEach(function(m){m.types.forEach(function(t){var v=VARIANTS[m.id+'/'+t.id];if(v)t.variants=v.map(function(x,i){return {id:'v'+i,label:x[0],re:x[1]};});});});
 (function(){
   var T={};MODULES.forEach(function(m){m.types.forEach(function(t){T[t.id]=t;});});
-  var quiz=MODULES.filter(function(m){return m.quiz;})[0],exam=MODULES.filter(function(m){return m.exam&&!m.a3;})[0],a3m=MODULES.filter(function(m){return m.a3;})[0];
+  var quiz=MODULES.filter(function(m){return m.quiz&&!m.prog;})[0],prog=MODULES.filter(function(m){return m.prog;})[0],exam=MODULES.filter(function(m){return m.exam&&!m.a3;})[0],a3m=MODULES.filter(function(m){return m.a3;})[0];
   var W=[
    ['w1','1','Descriptive Statistics','Frequency tables with pie and bar graphs, histograms, ogives, shape, mean, median and mode, quartiles and boxplots, standard deviation, scatter plots with correlation, stem-and-leaf plots and linear transformations.',['freq','hist','ogive','shape','center','quart','sdev','corr','stem','transform']],
    ['w2','2','Elements of Probability','Sample spaces and events, Venn diagrams and set operations, the axioms, conditional probability, the law of total probability with trees, Bayes’ rule and independence.',['space','venn','axiom','cond','total','bayes2','bayes3','indep']],
@@ -4408,6 +4433,7 @@ MODULES.forEach(function(m){m.types.forEach(function(t){var v=VARIANTS[m.id+'/'+
   if(a3m){a3m.num='A3';a3m.title='Assignment 3 · replaces quiz 3';MODULES.push(a3m);}
   if(exam){exam.num='★';exam.title='Practice Exam · STAT 271 final';MODULES.push(exam);}
   if(quiz){quiz.num='✓';quiz.title='Quiz · Concept check';MODULES.push(quiz);}
+  if(prog){prog.num='☑';prog.title='Progress · quizzes in order';MODULES.push(prog);}
 })();
 
 /* ================= Simpler words mode ================= */
@@ -4654,6 +4680,7 @@ function quizAnswer(i){
   quizShow();
 }
 function renderQuiz(){
+  if(mod().prog){renderProg();return;}
   state.q=null;el={};
   var m=mod();
   stage.innerHTML=pickHTML()+'<div class="mod-head"><h2>'+H(m.title||m.label)+'</h2><p>'+H(m.blurb)+'</p></div><div class="chips" id="qzSrc"></div><div class="chips vchips" id="qzWeeks"></div><div class="chips vchips" id="qzKinds"></div><div class="quiz-score" id="qzScore"></div><section class="card quiz-card" id="qzBody"></section>';
@@ -4669,12 +4696,137 @@ function renderQuiz(){
   kc.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;QZ.kind=b.getAttribute('data-k');drawChips();quizDeck();quizNext();};
   quizDeck();quizNext();updatePick();
 }
+/* ================= PROGRESS (ordered quiz with saved progress) ================= */
+var PROG_KEY='stat271-progress';
+var QP={view:'home',set:'fin',src:'all',list:[],pos:0,answered:false,choice:null,only:null,sum:false};
+var PSTORE=(function(){try{return JSON.parse(localStorage.getItem(PROG_KEY)||'{}')||{};}catch(e){return {};}})();
+function pSave(){try{localStorage.setItem(PROG_KEY,JSON.stringify(PSTORE));}catch(e){}}
+function qid(q){return q.s+'|'+q.q.slice(0,70);}
+function ordKey(q){
+  var grp=/^Lecture/.test(q.s)?0:/^Problem/.test(q.s)?1:/^Tutorial/.test(q.s)?2:/^Final/.test(q.s)?3:4,
+      parts=q.s.replace(/\(.*?\)/g,'').split(','),head=parts[0],tail=parts.slice(1).join(',').trim().replace(/^(Q|slide\s*)/i,''),k=[grp],tw=/twisted/.test(q.s)?0.5:0;
+  (head.match(/\d+/g)||[]).forEach(function(n){k.push(+n);});
+  (tail.match(/\d+|[a-z•]/gi)||[]).forEach(function(t){k.push(/\d/.test(t)?+t:t==='•'?99:t.toLowerCase().charCodeAt(0)-96);});
+  k.push(tw);return k;
+}
+function ordCmp(a,b){var n=Math.max(a.k.length,b.k.length),i,x,y;for(i=0;i<n;i++){x=a.k[i]===undefined?-1:a.k[i];y=b.k[i]===undefined?-1:b.k[i];if(x!==y)return x-y;}return a.i-b.i;}
+function pItems(set,src){
+  var arr=QUIZ.map(function(q,i){return {q:q,i:i,k:ordKey(q)};}).filter(function(o){var f=qSrc(o.q)==='fin';return set==='fin'?f:(!f&&o.q.w===set);});
+  if(src&&src!=='all')arr=arr.filter(function(o){return qSrc(o.q)===src;});
+  arr.sort(ordCmp);return arr.map(function(o){return o.q;});
+}
+function pStat(list){var a=0,r=0;list.forEach(function(q){var v=PSTORE[qid(q)];if(v===0||v===1){a++;if(v===1)r++;}});return {n:list.length,a:a,r:r,w:a-r};}
+function pSets(){var s=[{id:'fin',label:'Final practice'}];quizWeeks().forEach(function(w){if(/^Wk/.test(w))s.push({id:w,label:w});});return s;}
+function pLabel(id){return id==='fin'?'Final practice':id;}
+function pBar(st){var n=st.n||1;return '<span class="pbar"><u style="width:'+(st.r/n*100)+'%"></u><u class="bad" style="width:'+(st.w/n*100)+'%"></u></span>';}
+function renderProg(){
+  state.q=null;el={};
+  var m=mod();
+  stage.innerHTML=pickHTML()+'<div class="mod-head"><h2>'+H(m.title||m.label)+'</h2><p>'+H(m.blurb)+'</p></div><div id="pgRoot"></div>';
+  progDraw();
+}
+function progDraw(){if(QP.view==='home')progHome();else progRun();updatePick();}
+function progHome(){
+  var root=document.getElementById('pgRoot'),sets=pSets(),tot={n:0,a:0,r:0},cards='';
+  sets.forEach(function(s){
+    var st=pStat(pItems(s.id,'all'));tot.n+=st.n;tot.a+=st.a;tot.r+=st.r;
+    cards+='<button type="button" class="pcard'+(st.n&&st.a===st.n?' done':'')+'" data-set="'+H(s.id)+'"><span class="pc-t">'+H(s.label)+'</span><span class="pc-n">'+st.a+' / '+st.n+' answered'+(st.a?' · '+st.r+' correct':'')+'</span>'+pBar(st)+'</button>';
+  });
+  root.innerHTML='<div class="quiz-score"><span><b>'+tot.a+'</b> / '+tot.n+' answered</span><span><b>'+tot.r+'</b> correct</span><button type="button" class="linkbtn" id="pgResetAll">Reset all progress</button></div><div class="pg-grid">'+cards+'</div><p class="pg-hint">Questions come in the same order every time (slide order, then problem set order; Final practice follows the Erm PDF). Your answers are saved in this browser only.</p>';
+  root.onclick=function(e){var c=e.target.closest('.pcard');if(c){progOpen(c.getAttribute('data-set'));return;}};
+  progConfirm('pgResetAll','Reset all progress','Tap again to clear everything',function(){PSTORE={};pSave();progDraw();});
+}
+function progConfirm(id,label,ask,fn){
+  var b=document.getElementById(id);if(!b)return;var armed=false,t;
+  b.onclick=function(){if(!armed){armed=true;b.textContent=ask;t=setTimeout(function(){armed=false;b.textContent=label;},3500);return;}clearTimeout(t);fn();};
+}
+function progOpen(set){QP.view='run';QP.set=set;QP.src='all';QP.only=null;QP.sum=false;progBuild(true);progDraw();window.scrollTo(0,0);}
+function progBuild(first){
+  var l=pItems(QP.set,QP.src);if(QP.only==='wrong')l=l.filter(function(q){return PSTORE[qid(q)]===0;});
+  QP.list=l;
+  if(first){var k=-1;l.some(function(q,i){if(PSTORE[qid(q)]===undefined){k=i;return true;}return false;});QP.pos=k<0?0:k;}
+  QP.pos=Math.max(0,Math.min(QP.pos,l.length-1));QP.choice=null;QP.sum=false;
+  var q=l[QP.pos];QP.answered=!QP.only&&!!q&&PSTORE[qid(q)]!==undefined;
+}
+function progGo(i){QP.pos=i;QP.sum=false;QP.choice=null;var q=QP.list[i];QP.answered=!QP.only&&!!q&&PSTORE[qid(q)]!==undefined;progShow();}
+function progNext(){
+  var l=QP.list,n=l.length,i,un=function(k){return PSTORE[qid(l[k])]===undefined;},any=l.some(function(q,k){return un(k);});
+  if(!any){if(QP.pos<n-1)progGo(QP.pos+1);else{QP.sum=true;progShow();}return;}
+  for(i=QP.pos+1;i<n;i++)if(un(i)){progGo(i);return;}
+  for(i=0;i<QP.pos;i++)if(un(i)){progGo(i);return;}
+  QP.sum=true;progShow();
+}
+function progRun(){
+  var root=document.getElementById('pgRoot'),sets=pSets();
+  var chips=sets.map(function(s){var st=pStat(pItems(s.id,'all'));return '<button type="button" class="chip'+(QP.set===s.id?' active':'')+'" data-set="'+H(s.id)+'">'+H(s.label)+(st.n&&st.a===st.n?' ✓':'')+'</button>';}).join('');
+  var srcs=QP.set==='fin'?'':[['all','All'],['lec','Lecture quizzes'],['lab','Lab & problem set quizzes']].map(function(k){return '<button type="button" class="chip'+(QP.src===k[0]?' active':'')+'" data-s="'+k[0]+'">'+H(k[1])+'</button>';}).join('');
+  root.innerHTML='<div class="pg-top"><button type="button" class="linkbtn" id="pgBack">← All sets</button><b>'+H(pLabel(QP.set))+(QP.only?' · retrying wrong answers':'')+'</b></div><div class="chips vchips" id="qzWeeks">'+chips+'</div>'+(srcs?'<div class="chips vchips" id="qzSrc">'+srcs+'</div>':'')+'<div class="quiz-score" id="qzScore"></div><div class="pg-dots" id="pgDots"></div><section class="card quiz-card" id="qzBody"></section>';
+  document.getElementById('pgBack').onclick=function(){QP.view='home';progDraw();window.scrollTo(0,0);};
+  document.getElementById('qzWeeks').onclick=function(e){var b=e.target.closest('.chip');if(b)progOpen(b.getAttribute('data-set'));};
+  var sc=document.getElementById('qzSrc');if(sc)sc.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;QP.src=b.getAttribute('data-s');QP.only=null;progBuild(true);progDraw();};
+  progShow();
+}
+function progScore(){
+  var sc=document.getElementById('qzScore');if(!sc)return;
+  var st=pStat(pItems(QP.set,QP.src)),done=st.n&&st.a===st.n;
+  sc.innerHTML='<span><b>'+st.a+'</b> / '+st.n+' answered</span><span><b>'+st.r+'</b> correct</span>'+(done?'<span class="pg-done">✓ Done</span>':'')+(st.w&&!QP.only?'<button type="button" class="linkbtn" id="pgRetry">Retry the '+st.w+' wrong</button>':'')+(QP.only?'<button type="button" class="linkbtn" id="pgAll">Show all questions</button>':'')+'<button type="button" class="linkbtn" id="pgReset">Reset this set</button>'+pBar(st);
+  var r=document.getElementById('pgRetry');if(r)r.onclick=function(){QP.only='wrong';progBuild(true);progDraw();};
+  var a=document.getElementById('pgAll');if(a)a.onclick=function(){QP.only=null;progBuild(true);progDraw();};
+  progConfirm('pgReset','Reset this set','Tap again to clear',function(){pItems(QP.set,QP.src).forEach(function(q){delete PSTORE[qid(q)];});pSave();QP.only=null;progBuild(true);progDraw();});
+}
+function progDots(){
+  var d=document.getElementById('pgDots');if(!d)return;
+  d.innerHTML=QP.list.map(function(q,i){var v=PSTORE[qid(q)];return '<button type="button" class="pdot'+(v===1?' ok':v===0?' no':'')+(i===QP.pos&&!QP.sum?' cur':'')+'" data-i="'+i+'" aria-label="Question '+(i+1)+(v===1?', correct':v===0?', not correct':', not answered')+'">'+(i+1)+'</button>';}).join('');
+  d.onclick=function(e){var b=e.target.closest('.pdot');if(b)progGo(+b.getAttribute('data-i'));};
+}
+function progShow(){
+  var body=document.getElementById('qzBody');if(!body)return;
+  progScore();progDots();
+  var l=QP.list,q=l[QP.pos];
+  if(QP.sum){
+    var st=pStat(pItems(QP.set,QP.src)),sets=pSets(),ix=0;sets.forEach(function(s,i){if(s.id===QP.set)ix=i;});var nx=sets[ix+1];
+    body.innerHTML='<p class="q-text"><b>'+H(pLabel(QP.set))+' complete ✓</b></p><p>'+st.r+' of '+st.n+' correct ('+Math.round(st.r/Math.max(1,st.n)*100)+'%).'+(st.w?' You can retry the '+st.w+' you missed.':' Nothing missed.')+'</p><div class="pg-actions">'+(st.w?'<button type="button" class="btn" id="pgS1">Retry the wrong ones</button>':'')+(nx?'<button type="button" class="btn ghost" id="pgS2">Next: '+H(nx.label)+'</button>':'')+'<button type="button" class="btn ghost" id="pgS3">All sets</button></div>';
+    var b1=document.getElementById('pgS1');if(b1)b1.onclick=function(){QP.only='wrong';progBuild(true);progDraw();};
+    var b2=document.getElementById('pgS2');if(b2)b2.onclick=function(){progOpen(nx.id);};
+    document.getElementById('pgS3').onclick=function(){QP.view='home';progDraw();window.scrollTo(0,0);};
+    return;
+  }
+  if(!q){body.innerHTML='<p class="q-text">'+(QP.only?'No wrong answers to retry. Nice.':'No questions in this set yet.')+'</p>';return;}
+  var id=qid(q),prev=PSTORE[id],correct=q.k==='tf'?(q.a?0:1):q.a,opts=q.k==='tf'?['True','False']:q.o,L='ABCDEFGH';
+  var html='<div class="q-meta">'+H('Question '+(QP.pos+1)+' of '+l.length+' · '+q.s+' · '+(q.k==='tf'?'True / False':'Multiple choice'))+'</div><p class="q-text">'+H(q.q)+'</p><div class="opts'+(q.k==='tf'?' opts-tf':'')+'">';
+  opts.forEach(function(o,i){
+    var cls='opt';if(QP.answered){if(i===correct)cls+=' correct';else if(i===QP.choice)cls+=' wrong';}
+    html+='<button type="button" class="'+cls+'" data-i="'+i+'"'+(QP.answered?' disabled':'')+'><span class="ol">'+(q.k==='tf'?(i?'F':'T'):L.charAt(i))+'</span><span class="ot">'+H(o)+'</span></button>';
+  });
+  html+='</div>';
+  var nav='<button type="button" class="btn ghost" id="pgPrev"'+(QP.pos?'':' disabled')+'>‹ Previous</button>';
+  if(QP.answered){
+    var ok=QP.choice===null?prev===1:QP.choice===correct;
+    html+='<div class="why '+(ok?'good':'bad')+'"><b>'+(QP.choice===null?(prev===1?'You got this right before.':'You did not get this right before.'):(ok?'Correct.':'Not quite.'))+'</b> The answer is <b>'+H(q.k==='tf'?(q.a?'True':'False'):L.charAt(correct)+') '+opts[correct])+'</b>.<div class="why-t">'+H(q.y)+'</div></div><div class="pg-actions">'+nav+(QP.choice===null?'<button type="button" class="btn ghost" id="pgAgain">Try again</button>':'')+'<button type="button" class="btn" id="pgNext">Next ›</button></div>';
+  } else {
+    html+='<div class="pg-actions">'+nav+'<button type="button" class="btn ghost" id="pgShow">Show answer</button><button type="button" class="btn ghost" id="pgSkip">Skip ›</button></div>';
+  }
+  body.innerHTML=html;
+  Array.prototype.forEach.call(body.querySelectorAll('.opt'),function(b){b.onclick=function(){progAnswer(+b.getAttribute('data-i'));};});
+  var g=function(i,f){var e=document.getElementById(i);if(e)e.onclick=f;};
+  g('pgPrev',function(){if(QP.pos>0)progGo(QP.pos-1);});
+  g('pgNext',function(){progNext();try{window.scrollTo({top:document.getElementById('pgDots').getBoundingClientRect().top+window.scrollY-70});}catch(e){}});
+  g('pgSkip',function(){if(QP.pos<QP.list.length-1)progGo(QP.pos+1);});
+  g('pgShow',function(){PSTORE[id]=0;pSave();QP.answered=true;QP.choice=-1;progShow();});
+  g('pgAgain',function(){delete PSTORE[id];pSave();QP.answered=false;QP.choice=null;progShow();});
+  var n=document.getElementById('pgNext');if(n){try{n.focus({preventScroll:true});}catch(e){}}
+}
+function progAnswer(i){
+  var q=QP.list[QP.pos];if(!q||QP.answered)return;
+  var correct=q.k==='tf'?(q.a?0:1):q.a;
+  PSTORE[qid(q)]=i===correct?1:0;pSave();QP.answered=true;QP.choice=i;progShow();
+}
 /* ================= QUIZ END ================= */
 function mod(){return MODULES.filter(function(m){return m.id===state.id;})[0];}
 function renderRail(){
   var heads={w1:'Foundations · Wk 1–2',w3:'Distributions · Wk 3–8',w9:'Inference · Wk 9–10',w11:'Models · Wk 11–13',a3:'Check yourself'};
   rail.innerHTML='<div class="rail-brand">STAT 271<br>Study Lab<small>pick a week</small></div>'+MODULES.map(function(m){
-    var h=heads[m.id]?'<div class="rail-h">'+heads[m.id]+'</div>':'',sub=m.quiz?QUIZ.length+' questions':m.exam?'12 questions · exam or new':m.types.length+' problem types';
+    var h=heads[m.id]?'<div class="rail-h">'+heads[m.id]+'</div>':'',sub=m.prog?'in order · saved':m.quiz?QUIZ.length+' questions':m.exam?'12 questions · exam or new':m.types.length+' problem types';
     return h+'<button class="tab'+(m.id===state.id?' active':'')+'" data-id="'+m.id+'" role="tab" aria-selected="'+(m.id===state.id)+'"><span class="tab-wk">'+H(m.num||m.week)+'</span><span class="tab-txt"><span class="tab-name">'+H(m.label)+'</span><span class="tab-sub">'+sub+'</span></span></button>';
   }).join('');
   var act=rail.querySelector('.tab.active');
@@ -4711,6 +4863,7 @@ function renderVariants(){
   el.vchips.hidden=false;
 }
 function newQuestion(){
+  if(mod().prog)return;
   if(mod().quiz){quizNext();return;}
   var m=mod(),types=state.type==='mixed'?m.types:m.types.filter(function(t){return t.id===state.type;});
   if(!types.length)types=m.types;
@@ -4799,7 +4952,7 @@ function pickHTML(){var m=mod();return '<button type="button" class="pick mob-on
 function updatePick(){
   var s=document.getElementById('pkSub');if(!s)return;
   var a=function(q){var c=document.querySelector(q+' .chip.active');return c?c.textContent:'';};
-  var t=mod().quiz?[a('#qzSrc'),a('#qzWeeks'),a('#qzKinds')]:[a('#chips'),(el.vchips&&!el.vchips.hidden)?a('#vchips'):''];
+  var t=mod().prog?[QP.view==='run'?pLabel(QP.set):'All sets',QP.view==='run'?a('#qzSrc'):'']:mod().quiz?[a('#qzSrc'),a('#qzWeeks'),a('#qzKinds')]:[a('#chips'),(el.vchips&&!el.vchips.hidden)?a('#vchips'):''];
   s.textContent=t.filter(Boolean).join(' · ')+' · tap to change';
 }
 function closeSheet(){sheet.hidden=true;sheet.innerHTML='';document.body.classList.remove('sheet-open');updatePick();}
@@ -4807,7 +4960,7 @@ function openSheet(html){sheet.innerHTML='<div class="sheet-card">'+html+'</div>
 function buildPick(){
   var tabs=[].map.call(rail.querySelectorAll('.tab'),function(t){
     var id=t.getAttribute('data-id'),on=t.classList.contains('active');
-    var num=id==='quiz'?'Quiz':id==='exam'?'Exam':id==='a3'?'A3':t.querySelector('.tab-wk').textContent,name=id==='quiz'?'Concept check':id==='exam'?'Practice final':id==='a3'?'Replaces quiz 3':t.querySelector('.tab-name').textContent;
+    var num=id==='quiz'?'Quiz':id==='exam'?'Exam':id==='a3'?'A3':id==='prog'?'Track':t.querySelector('.tab-wk').textContent,name=id==='quiz'?'Concept check':id==='exam'?'Practice final':id==='a3'?'Replaces quiz 3':id==='prog'?'Quiz progress':t.querySelector('.tab-name').textContent;
     return '<button type="button" class="wk'+(on?' on':'')+'" data-tab="'+id+'"><b>'+num+'</b><span>'+name+'</span></button>';
   }).join('');
   var groups=[['Problem type','#chips'],['Variant','#vchips'],['Source','#qzSrc'],['Quiz week','#qzWeeks'],['Question type','#qzKinds']],gh='';
