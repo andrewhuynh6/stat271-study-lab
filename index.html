@@ -282,7 +282,7 @@ mark.given{background:rgba(var(--hl-rgb),.5); color:inherit; border-radius:4px; 
 .rail .tab.active{background:var(--hl); color:#111; border:2px solid var(--edge); border-bottom:2px solid var(--edge)}
 .rail .tab.active .tab-wk,.rail .tab.active .tab-name{color:#111}
 .rail .tab.active .tab-wk{background:rgba(255,255,255,.55)}
-.rail .tab[data-id="quiz"],.rail .tab[data-id="exam"]{margin-top:8px; border-style:dashed}
+.rail .tab[data-id="quiz"],.rail .tab[data-id="exam"],.rail .tab[data-id="a3"]{margin-top:8px; border-style:dashed}
 .quiz-card .actions{margin-top:24px}
 .quiz-card .opts{margin-bottom:4px}
 @media (max-width:980px){
@@ -305,7 +305,7 @@ mark.given{background:rgba(var(--hl-rgb),.5); color:inherit; border-radius:4px; 
 .rail .tab .tab-sub{font-family:var(--font-m); font-size:11px; color:var(--ink-3)}
 .rail .tab.active .tab-sub{color:#333}
 .rail .tab.active .tab-wk{background:#fff; color:#111}
-.rail .tab[data-id="quiz"],.rail .tab[data-id="exam"]{margin-top:0; border-style:solid}
+.rail .tab[data-id="quiz"],.rail .tab[data-id="exam"],.rail .tab[data-id="a3"]{margin-top:0; border-style:solid}
 @media (max-width:980px){.rail .tab .tab-wk{width:30px; height:30px; min-width:30px; font-size:14px}.rail-h{margin-top:6px}}
 
 /* ===== sidebar pinned to the far left edge of the window ===== */
@@ -340,9 +340,9 @@ body.rail-off .shell{padding-top:52px}
   .rail .tab{flex:0 0 auto; width:auto; min-width:44px; height:44px; padding:0 12px; justify-content:center; gap:0; border-radius:999px; box-shadow:none; border-width:2px}
   .rail .tab .tab-wk{width:auto; height:auto; min-width:0; border:0; background:none; border-radius:0; font-size:16px; font-weight:800; color:inherit}
   .rail .tab .tab-txt{display:none}
-  .rail .tab[data-id="quiz"] .tab-wk,.rail .tab[data-id="exam"] .tab-wk{display:none}
-  .rail .tab[data-id="quiz"] .tab-txt,.rail .tab[data-id="exam"] .tab-txt{display:flex}
-  .rail .tab[data-id="quiz"] .tab-name,.rail .tab[data-id="exam"] .tab-name{font-size:15px}
+  .rail .tab[data-id="quiz"] .tab-wk,.rail .tab[data-id="exam"] .tab-wk,.rail .tab[data-id="a3"] .tab-wk{display:none}
+  .rail .tab[data-id="quiz"] .tab-txt,.rail .tab[data-id="exam"] .tab-txt,.rail .tab[data-id="a3"] .tab-txt{display:flex}
+  .rail .tab[data-id="quiz"] .tab-name,.rail .tab[data-id="exam"] .tab-name,.rail .tab[data-id="a3"] .tab-name{font-size:15px}
   .rail .tab.active .tab-wk{background:none}
 }
 @media (max-width:700px){
@@ -3881,6 +3881,435 @@ function exQ12(){
 }
 
 /* ---------- module definition ---------- */
+
+/* ================= ASSIGNMENT 3 (replaces quiz 3) ================= */
+function a3gcd(a,b){return b?a3gcd(b,a%b):a;}
+function a3frac(n,d){var g=a3gcd(n,d);return (n/g)+(d/g===1?'':'/'+(d/g));}
+function a3pbar(ctx,C,x0,x1,y,val,color,label){
+  ctx.fillStyle=C.a('ink',0.12);ctx.fillRect(x0,y,x1-x0,16);
+  ctx.fillStyle=C.a(color,0.55);ctx.fillRect(x0,y,(x1-x0)*Math.min(1,val),16);ctx.strokeStyle=C[color];ctx.lineWidth=1.6;ctx.strokeRect(x0,y,x1-x0,16);
+  T(ctx,label,x0,y-5,C[color],11.5,'left',700);
+}
+
+/* ---------- Q1. Minimum of uniforms ---------- */
+function a3Q1(){
+  var n=EXAM.fixed?3:pick([2,3,4,5]);
+  var E=n+1,E2n=(n+1)*(n+2)/2,Vd=Math.pow(n+1,2)*(n+2),Vg=a3gcd(n,Vd);
+  var Es='θ/'+E,E2s='θ²/'+E2n,Vs=(n/Vg===1?'':n/Vg)+'θ²/'+(Vd/Vg);
+  var sv=function(y){return Math.pow(1-y,n);},f=function(y){return n*Math.pow(1-y,n-1);};
+  var m=1/E,sd=Math.sqrt(n/(Math.pow(n+1,2)*(n+2)));
+  return {
+    story:'Draw '+n+' numbers at random between 0 and θ and keep the smallest one, Y. Find its density, its average and its spread.',
+    text:'For X₁, ..., X'+(n>3?'ₙ':'₃')+' ~ i.i.d. U[0, θ] with n = '+n+', let Y = min(X₁, ..., X'+(n===3?'₃':'ₙ')+'). Derive the pdf of Y, then find E(Y) and Var(Y).',
+    pills:['n = '+n,'X ~ U[0, θ]','Y = minimum'],
+    steps:[
+      S('Survival function of the minimum','The minimum exceeds y exactly when every X exceeds y. They are independent, so multiply.','P(Y > y) = P(X₁ > y) ··· P(Xₙ > y)\n= (1 − y/θ)^'+n+',  0 ≤ y ≤ θ'),
+      S('CDF and pdf','CDF = 1 − survival. The pdf is its derivative.','F_Y(y) = 1 − (1 − y/θ)^'+n+'\nf_Y(y) = F_Y′(y) = ('+n+'/θ)(1 − y/θ)^'+(n-1)+',  0 ≤ y ≤ θ','f_Y(y) = ('+n+'/θ)(1 − y/θ)^'+(n-1),'good'),
+      S('E(Y)','Use E(Y) = ∫ P(Y > y) dy, or integrate y f(y) with u = 1 − y/θ.','E(Y) = ∫₀^θ (1 − y/θ)^'+n+' dy = θ/'+E,'E(Y) = '+Es,'good'),
+      S('E(Y²)','Substitute u = 1 − y/θ, so y = θ(1 − u).','E(Y²) = θ² ∫₀¹ (1 − u)² '+n+' u^'+(n-1)+' du\n= θ² '+n+' [1/'+n+' − 2/'+(n+1)+' + 1/'+(n+2)+'] = '+E2s),
+      S('Var(Y)','Var = E(Y²) − (E Y)².','Var(Y) = '+E2s+' − ('+Es+')²\n= '+Vs,'Var(Y) = '+Vs,'good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var P,i;
+      if(s<=1){P=plot(W,H,{x0:0,x1:1,y1:1.15,t:34,b:34});axisX(ctx,P,C,[0,0.25,0.5,0.75,1],function(v){return v===0?'0':v===1?'θ':nz(v)+'θ';});
+        curve(ctx,P,sv,0,1,C.accent,2.6);T(ctx,'P(Y > y) = (1 − y/θ)^'+n,P.l+4,18,C.ink3,12,'left',700);shade(ctx,P,sv,0,1,C.a('accent',0.15));return;}
+      P=plot(W,H,{x0:0,x1:1,y1:n*1.18,t:34,b:34});axisX(ctx,P,C,[0,0.25,0.5,0.75,1],function(v){return v===0?'0':v===1?'θ':nz(v)+'θ';});
+      ctx.save();ctx.strokeStyle=C.ink3;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(P.X(0),P.Y(1));ctx.lineTo(P.X(1),P.Y(1));ctx.stroke();ctx.restore();T(ctx,'one X: density 1/θ',P.X(1),P.Y(1)-5,C.ink3,10.5,'right');
+      shade(ctx,P,f,0,1,C.a('accent',0.2));curve(ctx,P,f,0,1,C.accent,2.6);T(ctx,'f_Y(y), the minimum piles up near 0',P.l+4,18,C.ink3,12,'left',700);
+      if(s>=3)vline(ctx,P,m,C.good,'E(Y) = '+Es,{top:P.t+4,align:'left'});
+      if(s>=5){ctx.save();ctx.strokeStyle=C.warn;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(P.X(Math.max(0,m-sd)),P.Y(0)-10);ctx.lineTo(P.X(Math.min(1,m+sd)),P.Y(0)-10);ctx.stroke();ctx.restore();T(ctx,'± SD',P.X(m),P.Y(0)-16,C.warn,11.5,'center',700);}
+    }
+  };
+}
+
+/* ---------- Q2. MLE of sigma^2 with mu known ---------- */
+function a3Q2(){
+  var F=EXAM.fixed,n=F?8:pick([6,8,10]),mu=F?0:rnd(2,9),sg=F?2:pick([1.5,2,3]),i,x=[];
+  for(i=0;i<n;i++)x.push(rd(mu+sg*rnorm(),2));
+  var Ssq=sum(x.map(function(v){return Math.pow(v-mu,2);})),hat=Ssq/n;
+  var ll=function(v){return -(n/2)*Math.log(v)-Ssq/(2*v);},lmax=ll(hat);
+  var lo=hat*0.35,hi=hat*2.6,R=Math.max(lmax-ll(lo),lmax-ll(hi))*0.9,g=function(v){return Math.max(0,ll(v)-lmax+R);};
+  return {
+    story:'You know the true center μ of a bell-shaped population and want the best estimate of its variance σ² from a sample. Find the value of σ² that makes the data most likely, and check whether it is right on average.',
+    text:'Let X₁, ..., Xₙ be a sample from a N(μ, σ²) population. Determine the maximum likelihood estimator of σ² when μ is known. Is it an unbiased estimator?\nExample data (μ = '+mu+', n = '+n+'): '+x.join(', ')+'. Compute the estimate too.',
+    pills:['μ = '+mu,'n = '+n,'MLE of σ²'],
+    steps:[
+      S('Likelihood','Multiply the normal densities of the independent observations.','L(σ²) = (2πσ²)^(−n/2) exp[ −Σ(xᵢ − μ)² / (2σ²) ]'),
+      S('Log-likelihood','Take logs so the product becomes a sum. The maximizer does not change.','ℓ(σ²) = −(n/2) ln(2π) − (n/2) ln σ² − Σ(xᵢ − μ)² / (2σ²)'),
+      S('Set the derivative to zero','Differentiate with respect to σ² (treat σ² as one variable).','ℓ′ = −n/(2σ²) + Σ(xᵢ − μ)² / (2σ⁴) = 0\n⇒ σ̂² = Σ(xᵢ − μ)² / n'+('\nWith the example data: '+fx(Ssq,3)+' / '+n+' = '+fx(hat,3)),'σ̂² = Σ(Xᵢ − μ)² / n  ('+fx(hat,3)+' for the example)','good','Second derivative at the solution is negative, so it is a maximum.'),
+      S('Is it unbiased?','Each (Xᵢ − μ)² has expectation Var(Xᵢ) = σ² because μ is the true mean.','E(σ̂²) = (1/n) Σ E(Xᵢ − μ)² = (1/n)(n σ²) = σ²','Yes, σ̂² is unbiased.','good','If μ were unknown and replaced by X̄, dividing by n would be biased (E = (n−1)σ²/n), which is why s² divides by n − 1.')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var P;
+      if(s<2){var sx0=mu-4*sg,sx1=mu+4*sg;P=plot(W,H,{x0:sx0,x1:sx1,y1:normPDF(mu,mu,sg)*1.25,l:20,r:16,t:34,b:34});axisX(ctx,P,C,niceTicks(sx0,sx1,8));
+        curve(ctx,P,function(v){return normPDF(v,mu,sg);},sx0,sx1,C.ink3,2,[5,3]);vline(ctx,P,mu,C.good,'μ = '+mu,{top:P.t+4,align:'left'});
+        x.forEach(function(v,k){ctx.beginPath();ctx.arc(P.X(v),P.Y(0)-10-(k%3)*13,6,0,7);ctx.fillStyle=C.a('sky',0.75);ctx.fill();ctx.strokeStyle=C.ink;ctx.lineWidth=1.2;ctx.stroke();});
+        T(ctx,'each observation is a draw from N(μ, σ²); σ² is what we want',P.l+2,18,C.ink3,11.5,'left',700);return;}
+      P=plot(W,H,{x0:lo,x1:hi,y1:R*1.15,l:20,r:16,t:30,b:30});axisX(ctx,P,C,niceTicks(lo,hi,6));
+      curve(ctx,P,g,lo,hi,C.accent,2.6);T(ctx,'log-likelihood of σ² (peak moved to the top)',P.l+2,18,C.ink3,11.5,'left');
+      if(s>=3){var px=P.X(hat);ctx.save();ctx.strokeStyle=C.good;ctx.setLineDash([5,4]);ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(px,P.Y(0));ctx.lineTo(px,P.Y(g(hat)));ctx.stroke();ctx.restore();ctx.beginPath();ctx.arc(px,P.Y(g(hat)),6,0,7);ctx.fillStyle=C.good;ctx.fill();T(ctx,'σ̂² = '+fx(hat,3),px+10,P.Y(0)-12,C.good,12,'left',700);}
+      if(s>=4)T(ctx,'E(σ̂²) = σ²: right on average',W-14,P.Y(0)-14,C.warn,12,'right',700);
+    }
+  };
+}
+
+/* ---------- Q3. X(n+1) minus the sample mean ---------- */
+function a3Q3(){
+  var F=EXAM.fixed,n=F?4:pick([3,4,5,8,10]),v=F?1:pick([1,4,9]),sd=Math.sqrt(v),vd=v*(1+1/n);
+  var N=F?'n':String(n),V=F?'1':String(v);
+  return {
+    story:'You average the first n measurements and then take one more. How far is the new one from the average, typically? (a) What distribution does the gap have? (b) What is its average squared size?',
+    text:'If X₁, ..., Xₙ, Xₙ₊₁ is a random sample from a Normal population with unknown mean μ and variance '+V+'. Let X̄ₙ = ΣXᵢ/n be the average of the first n of them'+(F?'':' (take n = '+n+')')+'.\n• What is the distribution of Xₙ₊₁ − X̄ₙ?\n• What is E[(Xₙ₊₁ − X̄ₙ)²]?',
+    pills:['variance = '+V,'n = '+N],
+    steps:[
+      S('Two independent normals','Xₙ₊₁ is not in the average, so it is independent of X̄ₙ. Both are normal with the same mean μ.','Xₙ₊₁ ~ N(μ, '+V+')\nX̄ₙ ~ N(μ, '+V+'/'+N+')'),
+      S('The difference is normal','A difference of independent normals is normal. Means subtract, variances ADD (the minus sign does not matter for variance).','mean = μ − μ = 0\nvariance = '+V+' + '+V+'/'+N+' = '+(F?'1 + 1/n':nz(rd(vd,4))),'Xₙ₊₁ − X̄ₙ ~ N(0, '+(F?'1 + 1/n':nz(rd(vd,4)))+')','good'),
+      S('Second moment','For a variable D with mean 0, E(D²) = Var(D) + (E D)² = Var(D).','E[(Xₙ₊₁ − X̄ₙ)²] = Var(D) + 0² = '+(F?'1 + 1/n':nz(rd(vd,4))),'E[(Xₙ₊₁ − X̄ₙ)²] = '+(F?'1 + 1/n':nz(rd(vd,4))),'good',F?'Example: n = 4 gives 1.25.':''),
+      S('What it means','This is the expected squared error when the sample mean is used to predict the next observation. It is larger than the variance of a single X because the average itself is also uncertain.','')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var nn=F?4:n,sg=Math.sqrt(v),sb=sg/Math.sqrt(nn),sdd=Math.sqrt(v*(1+1/nn)),P=plot(W,H,{x0:-4*sdd,x1:4*sdd,y1:normPDF(0,0,sb)*1.15,t:30,b:30});
+      axisX(ctx,P,C,niceTicks(P.x0,P.x1,7));
+      curve(ctx,P,function(x){return normPDF(x,0,sg);},P.x0,P.x1,C.ink3,2,[5,3]);T(ctx,'Xₙ₊₁ ~ N(μ, '+v+')',P.l+4,18,C.ink3,11.5,'left',700);
+      curve(ctx,P,function(x){return normPDF(x,0,sb);},P.x0,P.x1,C.accent,2.6);T(ctx,'X̄ₙ is narrower',P.l+4,34,C.accent,11.5,'left',700);
+      if(s>=2){shade(ctx,P,function(x){return normPDF(x,0,sdd);},P.x0,P.x1,C.a('good',0.2));curve(ctx,P,function(x){return normPDF(x,0,sdd);},P.x0,P.x1,C.good,2.8);T(ctx,'D = Xₙ₊₁ − X̄ₙ is wider than either',P.l+4,50,C.good,11.5,'left',700);}
+      if(s>=3)vline(ctx,P,0,C.warn,'E(D²) = '+nz(rd(vd,3)),{top:P.t+4,align:'left'});
+    }
+  };
+}
+
+/* ---------- Q4. Xylosians: CLT ---------- */
+function a3Q4(){
+  var F=EXAM.fixed,pm=F?[0.2,0.5,0.3]:pick([[0.2,0.5,0.3],[0.3,0.4,0.3],[0.1,0.6,0.3],[0.4,0.4,0.2],[0.25,0.5,0.25],[0.15,0.35,0.5]]),n=F?100:pick([50,100,200]),n2=5,i,j;
+  var mu=pm[0]+2*pm[1]+3*pm[2],e2=pm[0]+4*pm[1]+9*pm[2],vr=e2-mu*mu,sg=Math.sqrt(vr),se=sg/Math.sqrt(n);
+  var zk=F?2:pick([1,1.5,2,2.5]),thr=F?2.24:rd(mu+zk*se,2),z=rd((thr-mu)/se,2),pz=r4(1-tbl(z));
+  var dist=[1];for(i=0;i<n2;i++){var nd=[];for(j=0;j<dist.length+2;j++)nd.push(0);dist.forEach(function(p,k){for(var v=0;v<3;v++)nd[k+v]+=p*pm[v];});dist=nd;}
+  var pex=0,ssum=[];dist.forEach(function(p,k){var S5=n2+k;ssum.push(S5/n2);if(S5/n2>thr+1e-9)pex+=p;});
+  var se5=sg/Math.sqrt(n2),pap=1-Phi((thr-mu)/se5);
+  return {
+    story:'On planet Xylos every being has 1, 2 or 3 eyes with probabilities '+pm.join(', ')+'. (a) Find the average and spread of eyes per being. (b) With a sample of '+n+', describe the sample average. (c) How likely is the sample average above '+thr+'? (d) Would the same method work with only '+n2+' beings?',
+    text:'The number of eyes X of a randomly selected Xylosian has P(X=1) = '+pm[0]+', P(X=2) = '+pm[1]+', P(X=3) = '+pm[2]+'.\n(a) Calculate the population mean μ and standard deviation σ. Show your work.\n(b) A random sample of n = '+n+' Xylosians is taken. Describe the sampling distribution of X̄: shape, mean, standard error, and why it is valid.\n(c) What is the approximate probability that the sample average is greater than '+thr+'?\n(d) Suppose only n = '+n2+' were sampled. Could you still use the method of (c)? Explain briefly.',
+    pills:['P(1,2,3) = '+pm.join(', '),'n = '+n,'threshold '+thr,'small n = '+n2],
+    steps:[
+      S('(a) Population mean','Multiply each value by its probability and add.','μ = 1('+pm[0]+') + 2('+pm[1]+') + 3('+pm[2]+') = '+fx(mu,3),'μ = '+fx(mu,3)),
+      S('(a) Population SD','Var = E(X²) − μ², then take the square root.','E(X²) = 1('+pm[0]+') + 4('+pm[1]+') + 9('+pm[2]+') = '+fx(e2,3)+'\nσ² = '+fx(e2,3)+' − '+fx(mu,3)+'² = '+fx(vr,4)+'\nσ = '+fx(sg,4),'σ = '+fx(sg,4),'good'),
+      S('(b) Sampling distribution of X̄','n is large, so by the Central Limit Theorem X̄ is approximately normal, even though X itself is not. Mean stays μ, spread shrinks by √n.','Shape: approximately normal (CLT, n = '+n+' is large)\nMean: E(X̄) = μ = '+fx(mu,3)+'\nSE = σ/√n = '+fx(sg,4)+'/√'+n+' = '+fx(se,4),'X̄ ≈ N('+fx(mu,3)+', '+fx(se,4)+'²)','good'),
+      S('(c) Standardize and read the table','Turn the threshold into a z-score under the sampling distribution.','z = ('+thr+' − '+fx(mu,3)+') / '+fx(se,4)+' = '+nz(z)+'\nP(X̄ > '+thr+') ≈ P(Z > '+nz(z)+') = 1 − Φ('+nz(z)+') = '+fx(pz,4),'P(X̄ > '+thr+') ≈ '+fx(pz,4),'good'),
+      S('(d) Small sample: no','With only '+n2+' beings the CLT has not kicked in. X̄ is discrete and skewed, so the normal curve is a poor model. Compute the exact distribution of the sum instead.','Exact: P(X̄ > '+thr+') = P(sum ≥ '+Math.floor(n2*thr+1e-9+1)+') = '+fx(pex,4)+'\nNormal method would give '+fx(pap,4),'No: the normal approximation is not reliable for n = '+n2+'.','warn')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var P;
+      if(s<=2){var mx=Math.max.apply(null,pm)*1.6;P=plot(W,H,{x0:0.4,x1:3.6,y1:mx,t:34,b:34});axisX(ctx,P,C,[1,2,3]);
+        bars(ctx,P,[1,2,3],pm,function(){return C.a('sky',0.55);});[1,2,3].forEach(function(x,k){T(ctx,String(pm[k]),P.X(x),P.Y(pm[k])-6,C.ink,12,'center',700);});T(ctx,'number of eyes X',P.l+2,18,C.ink3,11.5,'left');
+        if(s>=1)vline(ctx,P,mu,C.good,'μ = '+fx(mu,2),{top:P.t+4,align:'left'});
+        if(s>=2){ctx.save();ctx.strokeStyle=C.warn;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(P.X(mu-sg),P.t+34);ctx.lineTo(P.X(mu+sg),P.t+34);ctx.stroke();ctx.restore();T(ctx,'± σ = '+fx(sg,2),P.X(mu),P.t+28,C.warn,11.5,'center',700);}
+        return;}
+      if(s<=4){P=plot(W,H,{x0:mu-4*se,x1:mu+4*se,y1:normPDF(mu,mu,se)*1.2,t:34,b:34});axisX(ctx,P,C,niceTicks(P.x0,P.x1,6),function(v){return nz(rd(v,3));});
+        if(s>=4)shade(ctx,P,function(x){return normPDF(x,mu,se);},thr,P.x1,C.a('bad',0.4));
+        curve(ctx,P,function(x){return normPDF(x,mu,se);},P.x0,P.x1,C.accent,2.6);T(ctx,'X̄ ≈ N('+fx(mu,2)+', '+fx(se,3)+'²), n = '+n,P.l+2,18,C.ink3,11.5,'left',700);
+        vline(ctx,P,mu,C.ink,'',{top:P.t+4});if(s>=4){vline(ctx,P,thr,C.bad,String(thr),{top:P.t+4,align:'left'});T(ctx,'≈ '+fx(pz,4),W-14,18,C.bad,13,'right',700);}return;}
+      var mnx=Math.max.apply(null,dist);P=plot(W,H,{x0:ssum[0]-0.2,x1:ssum[ssum.length-1]+0.2,y1:Math.max(mnx,normPDF(mu,mu,se5)/n2)*1.3,t:34,b:34});
+      axisX(ctx,P,C,niceTicks(1,3,8),function(v){return nz(rd(v,2));});
+      var wbar=Math.max(3,P.pw/ssum.length*0.7);ssum.forEach(function(x,k){var py=P.Y(dist[k]);ctx.fillStyle=x>thr+1e-9?C.a('bad',0.6):C.a('ink',0.25);ctx.fillRect(P.X(x)-wbar/2,py,wbar,P.Y(0)-py);});
+      curve(ctx,P,function(x){return normPDF(x,mu,se5)*(1/n2);},P.x0,P.x1,C.accent,2.2,[5,3]);
+      T(ctx,'exact X̄ for n = '+n2+' (bars, skewed) vs normal curve (dashed)',P.l+2,18,C.ink3,11,'left',700);vline(ctx,P,thr,C.bad,String(thr),{top:P.t+4,align:'left'});T(ctx,'exact '+fx(pex,3)+' vs normal '+fx(pap,3),P.l+2,P.t+14,C.warn,11.5,'left',700);
+    }
+  };
+}
+
+/* ---------- Q5. Markov, Chebyshev, exponential ---------- */
+function a3Q5(){
+  var F=EXAM.fixed,mu=F?8:pick([5,6,8,10,12]),sg=F?3:pick([2,3,4]),a=2*mu,kk=F?2:pick([1.5,2,2.5,3]),c=F?6:rd(kk*sg,1);
+  var mk=mu/a,ch=sg*sg/(c*c),ex=Math.exp(-a/mu);
+  var lo=mu-c,hi=mu+c;
+  return {
+    story:'Waiting times at a service center average '+mu+' minutes with SD '+sg+'. You do not know the distribution, only these two numbers. How big can the chance of a long wait be?',
+    text:'At a customer service center the wait time X (minutes, X ≥ 0) has mean μ = '+mu+' and standard deviation σ = '+sg+'.\n(a) Find an upper bound for P(X ≥ '+a+').\n(b) Find an upper bound for P(|X − '+mu+'| ≥ '+nz(c)+').\n(c) Now suppose X ~ Exponential with mean '+mu+'. Calculate the exact P(X ≥ '+a+') and compare with the bound in (a).',
+    pills:['μ = '+mu,'σ = '+sg,'threshold '+a,'deviation '+nz(c)],
+    steps:[
+      S('(a) Markov’s inequality','Markov needs only X ≥ 0 and the mean: P(X ≥ a) ≤ μ/a.','P(X ≥ '+a+') ≤ μ / a = '+mu+' / '+a+' = '+nz(r4(mk)),'P(X ≥ '+a+') ≤ '+nz(r4(mk)),'good'),
+      S('(b) Chebyshev’s inequality','Chebyshev bounds a deviation from the mean using the variance: P(|X − μ| ≥ c) ≤ σ²/c².','P(|X − '+mu+'| ≥ '+nz(c)+') ≤ '+sg+'² / '+nz(c)+'² = '+(sg*sg)+' / '+nz(r4(c*c))+' = '+nz(r4(ch)),'P(|X − '+mu+'| ≥ '+nz(c)+') ≤ '+nz(r4(ch)),'good','Both bounds hold for ANY distribution with these numbers.'),
+      S('(c) Exact exponential probability','Exponential with mean '+mu+' has rate 1/'+mu+', so P(X ≥ x) = e^(−x/'+mu+').','P(X ≥ '+a+') = e^(−'+a+'/'+mu+') = e^(−2) = '+fx(ex,4),'P(X ≥ '+a+') = '+fx(ex,4),'good'),
+      S('Compare','The exact value is far below the Markov bound. A bound is guaranteed to hold but is usually loose, because it uses only the mean.','Markov bound '+nz(r4(mk))+'  vs  exact '+fx(ex,4)+'\nThe bound is about '+fx(mk/ex,1)+' times too big.','Markov is a valid but loose upper bound.','warn')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var x1=Math.max(a*1.5,hi*1.1),P=plot(W,H,{x0:0,x1:x1,y1:1/mu*1.15,t:86,b:30});
+      axisX(ctx,P,C,niceTicks(0,x1,6));
+      var f=function(x){return Math.exp(-x/mu)/mu;};
+      if(s>=3){shade(ctx,P,f,a,x1,C.a('bad',0.35));curve(ctx,P,f,0,x1,C.accent,2.4);}
+      vline(ctx,P,mu,C.good,'μ = '+mu,{top:P.t+4,align:'right'});
+      if(s<=1||s>=3)vline(ctx,P,a,C.bad,String(a),{top:P.t+4,align:'left'});
+      if(s===2){ctx.save();ctx.fillStyle=C.a('bad',0.3);if(lo>0)ctx.fillRect(P.X(0),P.t,P.X(lo)-P.X(0),P.Y(0)-P.t);ctx.fillRect(P.X(hi),P.t,P.X(x1)-P.X(hi),P.Y(0)-P.t);ctx.restore();vline(ctx,P,lo,C.bad,'',{top:P.t});vline(ctx,P,hi,C.bad,'',{top:P.t});T(ctx,'|X − μ| ≥ '+nz(c),P.X(hi)+4,P.t+14,C.bad,11.5,'left',700);}
+      var bx0=P.l+2,bx1=W-P.r-2;
+      if(s===1)a3pbar(ctx,C,bx0,bx1,24,mk,'bad','Markov bound '+nz(r4(mk)));
+      if(s===2)a3pbar(ctx,C,bx0,bx1,24,ch,'bad','Chebyshev bound '+nz(r4(ch)));
+      if(s>=3){a3pbar(ctx,C,bx0,bx1,18,mk,'bad','Markov bound '+nz(r4(mk)));a3pbar(ctx,C,bx0,bx1,48-2,ex,'good','Exact '+fx(ex,4));}
+      if(s>=3)T(ctx,'Exponential, mean '+mu,W-P.r-4,P.t+34,C.ink3,11.5,'right',700);
+    }
+  };
+}
+
+/* ---------- Q6. Poisson process, ER arrivals ---------- */
+function a3Q6(){
+  var F=EXAM.fixed,lam=F?4:pick([2,4,6]),k=F?3:pick([2,3,4]),N=F?6:pick([4,6,8]),j=F?2:pick([1,2,3]),m=lam/2;
+  var pa=Math.exp(-m),pb=1-pcdf(k-1,lam),pc=Math.exp(lgamma(N+1)-lgamma(j+1)-lgamma(N-j+1))/Math.pow(2,N),pd=1-Math.exp(-lam/4);
+  var kp=function(){var o=[],i;for(i=0;i<k;i++)o.push(fx(ppmf(i,lam),4));return o.join(' + ');};
+  return {
+    story:'Patients arrive at an emergency room at '+lam+' per hour on average, completely at random. (a) No arrivals in 30 minutes. (b) At least '+k+' in an hour. (c) Of '+N+' patients in 2 hours, exactly '+j+' came in hour 1. (d) The wait until the next one.',
+    text:'Patients arrive at an emergency room according to a Poisson process with rate λ = '+lam+' per hour.\n(a) P(no patients in a given 30-minute period)?\n(b) P(at least '+k+' patients between 2:00 PM and 3:00 PM)?\n(c) Given that '+N+' patients arrived between 2:00 PM and 4:00 PM, what is the probability that '+j+' of them arrived during the first hour?\n(d) Let T be the waiting time (hours) until the next patient after 4:00 PM. State its distribution and find P(T ≤ 0.25).',
+    pills:['λ = '+lam+' per hour','at least '+k,'N = '+N+' in 2 hours','T ≤ 0.25 h'],
+    steps:[
+      S('(a) Poisson count in 30 minutes','Scale the rate to the window: 30 minutes is half an hour, so the mean count is λ/2.','N₃₀ ~ Poisson('+m+')\nP(N₃₀ = 0) = e^(−'+m+') = '+fx(pa,4),'P(no arrivals) = '+fx(pa,4),'good'),
+      S('(b) At least '+k+' in one hour','Use the complement: P(≥ '+k+') = 1 − P(0, ..., '+(k-1)+').','N₆₀ ~ Poisson('+lam+')\nP(N ≤ '+(k-1)+') = '+kp()+' = '+fx(pcdf(k-1,lam),4)+'\nP(N ≥ '+k+') = 1 − '+fx(pcdf(k-1,lam),4)+' = '+fx(pb,4),'P(N ≥ '+k+') = '+fx(pb,4),'good'),
+      S('(c) Conditional on the 2-hour total','Given the total, each arrival independently falls in hour 1 with probability 1/2 (equal-length windows). So the count in hour 1 is Binomial.','N₁ | N₂ₕ = '+N+' ~ Binomial('+N+', 1/2)\nP(N₁ = '+j+') = C('+N+', '+j+') (1/2)^'+N+' = '+fx(pc,4),'P = '+fx(pc,4),'good','The rate λ cancels out: it does not appear in this answer.'),
+      S('(d) Waiting time','The time to the next arrival in a Poisson process is exponential with the same rate.','T ~ Exponential(λ = '+lam+' per hour), mean '+nz(r4(1/lam))+' h\nP(T ≤ 0.25) = 1 − e^(−'+lam+'(0.25)) = 1 − e^(−'+nz(lam/4)+') = '+fx(pd,4),'P(T ≤ 0.25) = '+fx(pd,4),'good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var P,i;
+      if(s===1||s===2){var mm=s===1?m:lam,hi=Math.max(8,Math.ceil(mm*2.4+3)),kk=s===1?0:k;
+        P=plot(W,H,{x0:-0.7,x1:hi+0.7,y1:Math.max(ppmf(Math.floor(mm),mm),ppmf(Math.ceil(mm),mm))*1.3,t:34,b:34});axisX(ctx,P,C,Array.apply(null,{length:hi+1}).map(function(_,q){return q;}));
+        var xs=[],ys=[];for(i=0;i<=hi;i++){xs.push(i);ys.push(ppmf(i,mm));}
+        bars(ctx,P,xs,ys,function(x){return (s===1?x===0:x>=kk)?C.a('good',0.7):C.a('ink',0.22);});
+        T(ctx,s===1?'Poisson('+m+'): P(0) = '+fx(pa,3):'Poisson('+lam+'): P(N ≥ '+k+') = '+fx(pb,3),P.l+2,18,C.ink3,11.5,'left',700);return;}
+      if(s===3){P=plot(W,H,{x0:-0.7,x1:N+0.7,y1:bpmf(N/2,N,0.5)*1.3,t:34,b:34});axisX(ctx,P,C,Array.apply(null,{length:N+1}).map(function(_,q){return q;}));
+        var bx=[],by=[];for(i=0;i<=N;i++){bx.push(i);by.push(bpmf(i,N,0.5));}
+        bars(ctx,P,bx,by,function(x){return x===j?C.a('good',0.7):C.a('ink',0.22);});
+        T(ctx,'Binomial('+N+', 1/2): P(N₁ = '+j+') = '+fx(pc,3),P.l+2,18,C.ink3,11.5,'left',700);T(ctx,'number in the first hour',W-14,H-4,C.ink3,10.5,'right');return;}
+      var xe=Math.min(2,Math.max(0.9,5/lam)),f=function(t){return lam*Math.exp(-lam*t);};
+      P=plot(W,H,{x0:0,x1:xe,y1:lam*1.15,t:34,b:34});axisX(ctx,P,C,niceTicks(0,xe,6));
+      shade(ctx,P,f,0,0.25,C.a('bad',0.35));curve(ctx,P,f,0,xe,C.accent,2.6);vline(ctx,P,0.25,C.bad,'0.25 h',{top:P.t+4,align:'left'});
+      T(ctx,'T ~ Exp('+lam+'): P(T ≤ 0.25) = '+fx(pd,3),P.l+2,18,C.ink3,11.5,'left',700);T(ctx,'hours after 4:00 PM',W-14,H-4,C.ink3,10.5,'right');
+    }
+  };
+}
+
+/* ---------- Q7. Sum of two uniforms ---------- */
+function a3Q7(){
+  var F=EXAM.fixed,b=F?1:pick([1,2,3]),B=nz(b),b2=b*b;
+  var f=function(x){return x<0||x>2*b?0:x<=b?x/b2:(2*b-x)/b2;},Fc=function(x){return x<=0?0:x>=2*b?1:x<=b?x*x/(2*b2):1-Math.pow(2*b-x,2)/(2*b2);};
+  var d2=b2===1?'':'/'+nz(2*b2);
+  return {
+    story:'Pick two random numbers between 0 and '+B+' and add them. Find the CDF and pdf of the total.',
+    text:'Let X₁ and X₂ be independent U['+(b===1?'0,1':'0,'+B)+']. Find the CDF and pdf of X = X₁ + X₂.',
+    pills:['X₁, X₂ ~ U[0, '+B+']','X = X₁ + X₂'],
+    steps:[
+      S('Turn it into an area','(X₁, X₂) is uniform on the square [0, '+B+']². The event X ≤ x is the part of the square below the line x₁ + x₂ = x. Probability = area ÷ '+nz(b2)+'.','F(x) = P(X₁ + X₂ ≤ x) = area below the line / '+nz(b2)),
+      S('Case 0 ≤ x ≤ '+B,'The region is a right triangle with both legs equal to x.','area = x²/2\nF(x) = x² / '+nz(2*b2),'F(x) = x² / '+nz(2*b2),'good'),
+      S('Case '+B+' ≤ x ≤ '+nz(2*b),'Easier to cut off the corner that is NOT below the line: a small triangle with legs (' +nz(2*b)+' − x).','F(x) = 1 − (' +nz(2*b)+' − x)² / '+nz(2*b2),'F(x) = 1 − ('+nz(2*b)+' − x)² / '+nz(2*b2),'good','F(x) = 0 for x < 0 and F(x) = 1 for x > '+nz(2*b)+'.'),
+      S('Differentiate to get the pdf','f(x) = F′(x). The two pieces give a triangle.','f(x) = x / '+nz(b2)+'  for 0 ≤ x ≤ '+B+'\nf(x) = ('+nz(2*b)+' − x) / '+nz(b2)+'  for '+B+' ≤ x ≤ '+nz(2*b),'f(x) triangular, peak 1/'+B+' at x = '+B,'good'),
+      S('Quick check','The triangle has base '+nz(2*b)+' and height 1/'+B+', so area = ½ · '+nz(2*b)+' · (1/'+B+') = 1. The mean is '+B+' (by symmetry), which equals E(X₁) + E(X₂) = '+nz(b/2)+' + '+nz(b/2)+'.','','Checks out.','good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      if(s<=3){
+        var sz=Math.min(H-56,W*0.46),x0=Math.max(40,(W-sz)/2-W*0.12),y0=H-34,xs=s===1?b*0.6:s===2?b*0.7:b*1.4;
+        var X=function(v){return x0+v/b*sz;},Y=function(v){return y0-v/b*sz;};
+        ctx.save();ctx.fillStyle=C.a('sky',0.12);ctx.fillRect(X(0),Y(b),sz,sz);ctx.strokeStyle=C.ink2;ctx.lineWidth=1.4;ctx.strokeRect(X(0),Y(b),sz,sz);
+        ctx.beginPath();ctx.fillStyle=C.a('accent',0.4);
+        if(xs<=b){ctx.moveTo(X(0),Y(0));ctx.lineTo(X(xs),Y(0));ctx.lineTo(X(0),Y(xs));}
+        else{ctx.moveTo(X(0),Y(0));ctx.lineTo(X(b),Y(0));ctx.lineTo(X(b),Y(xs-b));ctx.lineTo(X(xs-b),Y(b));ctx.lineTo(X(0),Y(b));}
+        ctx.closePath();ctx.fill();
+        if(s===3){ctx.beginPath();ctx.fillStyle=C.a('bad',0.35);ctx.moveTo(X(b),Y(xs-b));ctx.lineTo(X(xs-b),Y(b));ctx.lineTo(X(b),Y(b));ctx.closePath();ctx.fill();}
+        ctx.strokeStyle=C.accent;ctx.lineWidth=2.4;ctx.setLineDash([]);ctx.beginPath();
+        var ax=xs<=b?X(xs):X(b),ay=xs<=b?Y(0):Y(xs-b),bx=xs<=b?X(0):X(xs-b),by=xs<=b?Y(xs):Y(b);
+        ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();ctx.restore();
+        T(ctx,'x₁',X(b)+6,Y(0)+4,C.ink3,12,'left');T(ctx,'x₂',X(0)-4,Y(b)-4,C.ink3,12,'right');T(ctx,'0',X(0),Y(0)+16,C.ink3,11,'center');T(ctx,B,X(b),Y(0)+16,C.ink3,11,'center');
+        T(ctx,'line x₁ + x₂ = '+nz(rd(xs,2)),X(b)+14,Y(b/2),C.accent,12,'left',700);
+        T(ctx,s===3?'1 − small corner':'area below the line',X(b)+14,Y(b/2)+18,C.ink3,11.5,'left');
+        if(s===2)T(ctx,'x²/2',X(xs/3),Y(xs/3),C.ink,12,'center',700);
+        if(s===3)T(ctx,'(2b − x)²/2',X(b)-4,Y(b)-6+16,C.bad,11,'right',700);
+        return;}
+      var P=plot(W,H,{x0:0,x1:2*b,y1:1.15,t:34,b:34}),fs=1/b;
+      axisX(ctx,P,C,niceTicks(0,2*b,8),function(v){return nz(v);});
+      shade(ctx,P,function(x){return f(x)*b;},0,2*b,C.a('accent',0.18));curve(ctx,P,function(x){return f(x)*b;},0,2*b,C.accent,2.6,null,400);
+      curve(ctx,P,function(x){return Fc(x);},0,2*b,C.sky,2.2,[6,4],400);
+      T(ctx,'pdf f(x) (solid, drawn ×'+B+')  and CDF F(x) (dashed)',P.l+2,18,C.ink3,11.5,'left',700);
+      vline(ctx,P,b,C.good,'peak 1/'+B,{top:P.t+4,align:'left'});
+    }
+  };
+}
+
+/* ---------- Q8. Warranty payout ---------- */
+function a3Q8(){
+  var F=EXAM.fixed,L=F?4:pick([4,5,6]),c1=1,c2=F?3:pick([2,3]),p1=F?100:pick([100,150,200]),p2=F?300:pick([300,400,500]);
+  var w1=(c2-c1)/L,w2=(L-c2)/L,w0=c1/L,e1=p1*w1,e2=p2*w2,E=e1+e2,gmax=p2*1.25;
+  var g=function(x){return x<c1?0:x<c2?p1:p2;};
+  return {
+    story:'A component lasts a random time between 0 and '+L+' years. The warranty pays $0 if it fails in the first year, $'+p1+' if it fails between years '+c1+' and '+c2+', and $'+p2+' after that. What does the warranty cost on average?',
+    text:'X ~ U[0, '+L+'] is the lifetime (years) of a component, f(x) = 1/'+L+'. The warranty payout is\ng(X) = $0 for 0 ≤ X < '+c1+',  $'+p1+' for '+c1+' ≤ X < '+c2+',  $'+p2+' for '+c2+' ≤ X ≤ '+L+'.\nCalculate E[g(X)].',
+    pills:['X ~ U[0, '+L+']','payouts $0, $'+p1+', $'+p2,'cutoffs '+c1+' and '+c2],
+    steps:[
+      S('Set up E[g(X)]','For a function of a continuous variable, integrate g(x) against the pdf. Because g is a step function, split the integral at the jumps.','E[g(X)] = ∫ g(x) f(x) dx\n= 0·P(0 ≤ X < '+c1+') + '+p1+'·P('+c1+' ≤ X < '+c2+') + '+p2+'·P('+c2+' ≤ X ≤ '+L+')'),
+      S('Probability of each piece','For a uniform distribution, probability = length of the interval ÷ '+L+'.','P(0 ≤ X < '+c1+') = '+c1+'/'+L+' = '+a3frac(c1,L)+'\nP('+c1+' ≤ X < '+c2+') = '+(c2-c1)+'/'+L+' = '+a3frac(c2-c1,L)+'\nP('+c2+' ≤ X ≤ '+L+') = '+(L-c2)+'/'+L+' = '+a3frac(L-c2,L)),
+      S('Weight each payout','Multiply each payout by its probability and add.','E[g(X)] = 0·'+a3frac(c1,L)+' + '+p1+'·'+a3frac(c2-c1,L)+' + '+p2+'·'+a3frac(L-c2,L)+'\n= 0 + '+fx(e1,2)+' + '+fx(e2,2)+' = $'+fx(E,2),'E[g(X)] = $'+fx(E,2),'good','On average the company pays about $'+fx(E,2)+' per device.'),
+      S('Sanity check','The average must lie between the smallest and largest payout, and it should sit closer to the payout that has more probability.','$0 ≤ $'+fx(E,2)+' ≤ $'+p2,'Reasonable.','good')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var hh=Math.floor(H*0.36),P1,P2,x0=0,x1=L;
+      ctx.save();P1=plot(W,hh,{x0:x0,x1:x1,y1:1/L*1.5,t:20,b:20});
+      axisX(ctx,P1,C,[0,1,2,3,4,5,6].filter(function(v){return v<=L;}));
+      shade(ctx,P1,function(){return 1/L;},0,L,C.a('sky',0.3));curve(ctx,P1,function(){return 1/L;},0,L,C.sky,2.4);
+      T(ctx,'f(x) = 1/'+L+' on [0, '+L+']',P1.l+2,13,C.ink3,11,'left',700);
+      [c1,c2].forEach(function(c){vline(ctx,P1,c,C.ink3,'',{top:P1.t});});
+      if(s>=2){[[0,c1,w0],[c1,c2,w1],[c2,L,w2]].forEach(function(r){T(ctx,fx(r[2],2),P1.X((r[0]+r[1])/2),P1.Y(1/L)+16,C.ink,11,'center',700);});}
+      ctx.restore();
+      ctx.save();ctx.translate(0,hh);P2=plot(W,H-hh,{x0:x0,x1:x1,y1:gmax,t:18,b:30});
+      axisX(ctx,P2,C,[0,1,2,3,4,5,6].filter(function(v){return v<=L;}));
+      var segs=[[0,c1,0,'bad'],[c1,c2,p1,'warn'],[c2,L,p2,'good']];
+      segs.forEach(function(sg){var cl=C[sg[3]];ctx.fillStyle=C.a(sg[3],0.28);ctx.fillRect(P2.X(sg[0]),P2.Y(sg[2]),P2.X(sg[1])-P2.X(sg[0]),P2.Y(0)-P2.Y(sg[2]));ctx.strokeStyle=cl;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(P2.X(sg[0]),P2.Y(sg[2]));ctx.lineTo(P2.X(sg[1]),P2.Y(sg[2]));ctx.stroke();});
+      T(ctx,'payout g(x) in dollars',P2.l+2,12,C.ink3,11,'left',700);
+      if(s>=3){T(ctx,'$'+p1+' × '+a3frac(c2-c1,L)+' = '+fx(e1,1),P2.X((c1+c2)/2),P2.Y(p1/2),C.ink,11,'center',700);T(ctx,'$'+p2+' × '+a3frac(L-c2,L)+' = '+fx(e2,1),P2.X((c2+L)/2),P2.Y(p2/2),C.ink,11,'center',700);}
+      if(s>=3){ctx.save();ctx.strokeStyle=C.accent;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(P2.l,P2.Y(E));ctx.lineTo(W-P2.r,P2.Y(E));ctx.stroke();ctx.restore();T(ctx,'E[g] = $'+fx(E,2),W-P2.r-4,P2.Y(E)-5,C.accent,12,'right',700);}
+      ctx.restore();
+    }
+  };
+}
+
+/* ---------- Q9. t test on battery lifetimes ---------- */
+function a3Q9(){
+  var F=EXAM.fixed,i,x,m0=F?520:pick([500,520,540,560]),al=F?0.10:pick([0.05,0.10]);
+  if(F)x=[500,510,580,620,650];
+  else{var cen=m0+pick([20,40,60]);x=[];for(i=0;i<5;i++)x.push(Math.round((cen+rnorm()*55)/10)*10);}
+  var n=5,sx=sum(x),sx2=sum(x.map(function(v){return v*v;})),xb=sx/n,s2=(sx2-n*xb*xb)/(n-1),sd=Math.sqrt(s2),se=sd/Math.sqrt(n),t=(xb-m0)/se,df=n-1,tc=tq(1-al,df),pv=1-tCDF(t,df),rej=t>tc;
+  var lo=Math.min.apply(null,x),hi=Math.max.apply(null,x);
+  return {
+    story:'A maker says its batteries last more than '+m0+' hours. You test 5 batteries and get '+x.join(', ')+' hours. Is that enough evidence to back the claim?',
+    text:'A manufacturer claims the lifetime of its batteries has a mean of more than '+m0+' hours. A test of 5 batteries gave lifetimes '+x.join(', ')+' (Σxᵢ = '+sx+', Σxᵢ² = '+sx2.toLocaleString('en-US')+'). Do these lifetimes provide evidence to support the claim? Use a significance level of '+Math.round(al*100)+'%.',
+    pills:['n = 5','μ₀ = '+m0,'α = '+nz(al),'Σx = '+sx,'Σx² = '+sx2],
+    steps:[
+      S('Hypotheses','The claim is "more than '+m0+'", so it goes in the alternative (we want evidence FOR it).','H₀: μ = '+m0+'   vs   Hₐ: μ > '+m0+'   (upper-tailed)'),
+      S('Sample mean and SD','Use the sums given. σ is unknown and n is small, so we will use a t test.','x̄ = '+sx+' / 5 = '+fx(xb,2)+'\ns² = (Σx² − n x̄²)/(n − 1) = ('+sx2+' − 5·'+fx(xb,2)+'²)/4 = '+fx(s2,2)+'\ns = '+fx(sd,3)+',  SE = s/√5 = '+fx(se,3),'x̄ = '+fx(xb,2)+', s = '+fx(sd,3)),
+      S('Test statistic','Standardize the sample mean with the estimated SE. It follows t with n − 1 = '+df+' degrees of freedom under H₀.','t = (x̄ − μ₀)/SE = ('+fx(xb,2)+' − '+m0+') / '+fx(se,3)+' = '+fx(t,3),'t = '+fx(t,3)+',  df = '+df,'good'),
+      S('Critical value and decision','Upper-tailed test: reject H₀ if t > t(α, '+df+').','t('+nz(al)+', '+df+') = '+fx(tc,3)+'\n'+fx(t,3)+(rej?' > ':' ≤ ')+fx(tc,3)+(rej?'  ⇒  reject H₀':'  ⇒  fail to reject H₀')+'\nP-value ≈ '+fx(pv,4)+(rej?' < ':' ≥ ')+nz(al),rej?'Reject H₀: evidence supports the claim.':'Fail to reject H₀: not enough evidence.',rej?'good':'warn',rej?'At the '+Math.round(al*100)+'% level the data support a mean above '+m0+' hours.':'')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var P;
+      if(s<=2){P=plot(W,H,{x0:Math.min(lo,m0)-40,x1:Math.max(hi,m0)+40,y1:1,t:34,b:34});axisX(ctx,P,C,niceTicks(P.x0,P.x1,7));
+        x.forEach(function(v,k){var cx=P.X(v),cy=P.Y(0)-22-(k%2)*18;ctx.beginPath();ctx.arc(cx,cy,7,0,7);ctx.fillStyle=C.a('sky',0.7);ctx.fill();ctx.strokeStyle=C.ink;ctx.lineWidth=1.3;ctx.stroke();});
+        vline(ctx,P,m0,C.bad,'μ₀ = '+m0,{top:P.t+6,align:'right'});if(s>=2)vline(ctx,P,xb,C.good,'x̄ = '+fx(xb,1),{top:P.t+6,align:'left'});
+        T(ctx,'5 battery lifetimes (hours)',P.l+2,18,C.ink3,11.5,'left',700);return;}
+      var lim=Math.max(4,Math.abs(t)*1.3,tc*1.3);P=plot(W,H,{x0:-lim,x1:lim,y1:tpdf(0,df)*1.18,t:34,b:34});axisX(ctx,P,C,niceTicks(-lim,lim,8),function(v){return nz(rd(v,2));});
+      shade(ctx,P,function(v){return tpdf(v,df);},tc,lim,C.a('bad',0.4));curve(ctx,P,function(v){return tpdf(v,df);},-lim,lim,C.accent,2.6);
+      T(ctx,'t distribution, df = '+df,P.l+2,18,C.ink3,11.5,'left',700);
+      vline(ctx,P,tc,C.bad,'t crit '+fx(tc,3),{top:P.t+4,align:'left'});
+      if(s>=4)vline(ctx,P,t,rej?C.good:C.warn,'t = '+fx(t,2),{top:P.t+22,align:t>tc?'left':'right'});
+      if(s>=4)T(ctx,rej?'REJECT H₀':'fail to reject',W-14,H-6,rej?C.good:C.warn,13,'right',700);
+    }
+  };
+}
+
+/* ---------- Q10. ANOVA from summaries (steroids) ---------- */
+function a3Q10(){
+  var F=EXAM.fixed,n=F?12:pick([10,12,15]),k=3,al=0.05,lab=['A','B','C'];
+  var means=F?[32,40,30]:pick([[32,40,30],[28,35,31],[45,52,44],[20,26,19]]),vars=F?[145,138,150]:pick([[145,138,150],[90,110,100],[60,55,70]]);
+  var N=n*k,gm=sum(means)/k,ssb=n*sum(means.map(function(v){return Math.pow(v-gm,2);})),sse=(n-1)*sum(vars),dfb=k-1,dfe=N-k,msb=ssb/dfb,mse=sse/dfe,Fs=msb/mse,Fc=fQ(1-al,dfb,dfe),pv=1-fCDF(Fs,dfb,dfe),rej=Fs>Fc;
+  return {
+    story:'Three inhaled steroids were tried on '+n+' asthma patients each. Time to clear an attack: A averages '+means[0]+' min, B '+means[1]+', C '+means[2]+'. Are the three average times really different, or is it just noise?',
+    text:'Three inhaled steroids were each given to '+n+' patients. Sample means (minutes) and variances:\nSteroid A: x̄ = '+means[0]+', s² = '+vars[0]+'\nSteroid B: x̄ = '+means[1]+', s² = '+vars[1]+'\nSteroid C: x̄ = '+means[2]+', s² = '+vars[2]+'\nTest whether the mean time to clear a mild attack is the same for all three steroids. Use the 5% level.',
+    pills:['k = 3 groups','n = '+n+' each','α = 0.05'],
+    steps:[
+      S('Hypotheses','One-way ANOVA compares several means at once.','H₀: μ_A = μ_B = μ_C\nHₐ: at least one mean is different'),
+      S('Between-group variation (SSB)','Grand mean first (equal group sizes, so it is the plain average of the means). Then add up the squared distances of each group mean from it, times n.','x̿ = ('+means.join(' + ')+')/3 = '+fx(gm,3)+'\nSSB = '+n+'[('+means[0]+'−'+fx(gm,2)+')² + ('+means[1]+'−'+fx(gm,2)+')² + ('+means[2]+'−'+fx(gm,2)+')²] = '+fx(ssb,2)+'\nMSB = SSB/(k−1) = '+fx(ssb,2)+'/'+dfb+' = '+fx(msb,2),'MSB = '+fx(msb,2)),
+      S('Within-group variation (SSE)','Each group contributes (n − 1)s². Pool them.','SSE = ('+(n-1)+')('+vars.join(' + ')+') = '+fx(sse,2)+'\nMSE = SSE/(N−k) = '+fx(sse,2)+'/'+dfe+' = '+fx(mse,3),'MSE = '+fx(mse,3),'good'),
+      S('F statistic','F is the ratio of between-group to within-group variation. Under H₀ it follows F with ('+dfb+', '+dfe+') degrees of freedom.','F = MSB / MSE = '+fx(msb,2)+' / '+fx(mse,3)+' = '+fx(Fs,3),'F = '+fx(Fs,3)+',  df = ('+dfb+', '+dfe+')','good'),
+      S('Decision','ANOVA rejects only for large F (upper tail).','F(0.05; '+dfb+', '+dfe+') = '+fx(Fc,3)+'\n'+fx(Fs,3)+(rej?' > ':' < ')+fx(Fc,3)+'  ⇒  '+(rej?'reject H₀':'fail to reject H₀')+'\nP-value ≈ '+fx(pv,3),rej?'Reject H₀: the mean times are not all equal.':'Fail to reject H₀: no evidence the steroids differ.',rej?'good':'warn','Group B looks slower, but with this much patient-to-patient variation the gap could be chance.')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var P,i;
+      if(s<=3){var lo=Math.min.apply(null,means)-Math.sqrt(Math.max.apply(null,vars))*1.4,hi=Math.max.apply(null,means)+Math.sqrt(Math.max.apply(null,vars))*1.4;
+        P=plot(W,H,{x0:lo,x1:hi,y1:1,t:34,b:34});axisX(ctx,P,C,niceTicks(lo,hi,7));
+        if(s>=2)vline(ctx,P,gm,C.ink3,'grand mean '+fx(gm,1),{top:P.t+6,align:'left'});
+        var rows=[0,1,2],col=['accent','sky','warn'];
+        rows.forEach(function(r){var y=P.t+22+r*((P.ph-30)/3)+8,sdv=Math.sqrt(vars[r]);
+          if(s>=3){ctx.save();ctx.strokeStyle=C[col[r]];ctx.lineWidth=5;ctx.globalAlpha=0.35;ctx.beginPath();ctx.moveTo(P.X(means[r]-sdv),y);ctx.lineTo(P.X(means[r]+sdv),y);ctx.stroke();ctx.restore();}
+          ctx.beginPath();ctx.arc(P.X(means[r]),y,7,0,7);ctx.fillStyle=C[col[r]];ctx.fill();T(ctx,lab[r]+': '+means[r],P.X(means[r]),y-12,C.ink,11.5,'center',700);});
+        T(ctx,s>=3?'dots = means, bars = ± one SD (within spread)':'group means',P.l+2,18,C.ink3,11.5,'left',700);return;}
+      var xm=Math.max(Fc*1.8,Fs*1.2,4),ymax=0,xv;for(i=1;i<=80;i++){xv=xm*i/80;ymax=Math.max(ymax,fPDF(xv,dfb,dfe));}
+      P=plot(W,H,{x0:0,x1:xm,y1:Math.min(ymax*1.15,1.2),t:34,b:34});axisX(ctx,P,C,niceTicks(0,xm,6),function(v){return nz(rd(v,2));});
+      var fp=function(v){return Math.min(fPDF(Math.max(v,0.02),dfb,dfe),P.Y?9:9);};
+      shade(ctx,P,fp,Fc,xm,C.a('bad',0.4));curve(ctx,P,fp,0.02,xm,C.accent,2.6);
+      T(ctx,'F distribution ('+dfb+', '+dfe+')',P.l+2,18,C.ink3,11.5,'left',700);vline(ctx,P,Fc,C.bad,'crit '+fx(Fc,2),{top:P.t+4,align:'left'});
+      if(s>=5)vline(ctx,P,Fs,rej?C.good:C.warn,'F = '+fx(Fs,2),{top:P.t+22,align:Fs>Fc?'left':'right'});
+    }
+  };
+}
+
+/* ---------- Q11. Poisson with uniform mean ---------- */
+function a3Q11(){
+  var F=EXAM.fixed,ab=F?[0.2,0.6]:pick([[0.2,0.6],[0.1,0.5],[0.4,1],[1,3],[2,4],[0.5,1.5]]),a=ab[0],b=ab[1];
+  var EY=(a+b)/2,VY=Math.pow(b-a,2)/12,EX=EY,VX=EY+VY;
+  var f=function(y){return y>=a&&y<=b?1/(b-a):0;};
+  return {
+    story:'First a rate Y is chosen at random between '+a+' and '+b+'. Then a count X is drawn from a Poisson distribution whose mean is that Y. Find the overall mean and variance of X.',
+    text:'A two-step process: first Y ~ U('+a+', '+b+'). Then, for Y = y, X has a Poisson distribution with mean y.\na) Find E(X) using the law of iterated expectations.\nb) Find Var(X) using the variance decomposition formula.',
+    pills:['Y ~ U('+a+', '+b+')','X | Y = y ~ Poisson(y)'],
+    steps:[
+      S('Facts about the two pieces','For a Poisson with mean y, both the mean and the variance equal y. For Y ~ U(a, b): mean (a+b)/2, variance (b−a)²/12.','E(X | Y) = Y,   Var(X | Y) = Y\nE(Y) = ('+a+' + '+b+')/2 = '+nz(rd(EY,4))+'\nVar(Y) = ('+b+' − '+a+')²/12 = '+fx(VY,5)),
+      S('a) Iterated expectation','E(X) = E[ E(X | Y) ] = E(Y).','E(X) = E(Y) = '+nz(rd(EX,4)),'E(X) = '+nz(rd(EX,4)),'good'),
+      S('b) Variance decomposition','Var(X) = E[Var(X | Y)] + Var(E(X | Y)). First term: average of the conditional variance. Second term: variance of the conditional mean.','Var(X) = E(Y) + Var(Y)\n= '+nz(rd(EY,4))+' + '+fx(VY,5)+' = '+fx(VX,5),'Var(X) = '+fx(VX,5),'good','A plain Poisson would have variance = mean. Here the extra Var(Y) makes X more spread out than Poisson('+nz(rd(EX,3))+').')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var hh=Math.floor(H*0.62),P=plot(W,hh,{x0:Math.max(0,a-(b-a)*0.5),x1:b+(b-a)*0.5,y1:1/(b-a)*1.4,t:30,b:26});
+      axisX(ctx,P,C,niceTicks(P.x0,P.x1,6));shade(ctx,P,f,a,b,C.a('sky',0.3));curve(ctx,P,f,a,b,C.sky,2.4);
+      T(ctx,'Y ~ U('+a+', '+b+')',P.l+2,17,C.ink3,11.5,'left',700);vline(ctx,P,EY,C.good,'E(Y) = '+nz(rd(EY,3)),{top:P.t+4,align:'left'});
+      if(s>=2)T(ctx,'E(X) = E(Y) = '+nz(rd(EX,3)),W-14,17,C.good,12,'right',700);
+      if(s>=3){var by=hh+34,x0=P.l+2,x1=W-P.r-2,tot=x1-x0,w1=tot*EY/VX,w2=tot*VY/VX;
+        ctx.fillStyle=C.a('accent',0.45);ctx.fillRect(x0,by,w1,22);ctx.fillStyle=C.a('warn',0.55);ctx.fillRect(x0+w1,by,w2,22);ctx.strokeStyle=C.ink;ctx.lineWidth=1.4;ctx.strokeRect(x0,by,tot,22);
+        T(ctx,'E(Y) = '+nz(rd(EY,3)),x0+4,by-5,C.accent,11.5,'left',700);T(ctx,'+ Var(Y) = '+fx(VY,4),x1,by-5,C.warn,11.5,'right',700);T(ctx,'Var(X) = '+fx(VX,4),x0+tot/2,by+40,C.ink,13,'center',700);}
+    }
+  };
+}
+
+/* ---------- Q12. Type I and Type II ---------- */
+function a3nct(c,df,delta){ /* P(|T'| < c) for non-central t, by integrating over u = S/sigma */
+  var h=0.002,tot=0,u,pdf,lg=Math.log(2)+(df/2)*Math.log(df/2)-lgamma(df/2);
+  for(u=h/2;u<3;u+=h){pdf=Math.exp(lg+(df-1)*Math.log(u)-df*u*u/2);tot+=(Phi(c*u-delta)-Phi(-c*u-delta))*pdf*h;}
+  return tot;
+}
+function a3Q12(){
+  var F=EXAM.fixed,n=F?36:pick([25,36,49]),sg=F?6:pick([4,6,8]),m0=50,ma=F?54:pick([53,54,55,56]),al=0.05;
+  var se=sg/Math.sqrt(n),zc=1.96,df=n-1,tc=tq(1-al/2,df),delta=(ma-m0)/se;
+  var loz=m0-zc*se,hiz=m0+zc*se,lot=m0-tc*se,hit=m0+tc*se;
+  var bz=Phi((hiz-ma)/se)-Phi((loz-ma)/se),bt=Phi((hit-ma)/se)-Phi((lot-ma)/se),bx=a3nct(tc,df,delta);
+  return {
+    story:'You test H₀: μ = '+m0+' against Hₐ: μ = '+ma+' with a '+n+'-sample at the 5% level. How often do you wrongly reject, and how often do you miss the effect? Do it once with σ known and once with σ estimated.',
+    text:'A sample of size n = '+n+' comes from a normal distribution. The 5% two-sided test is H₀: μ = '+m0+' versus Hₐ: μ = '+ma+'. Calculate the Type I and Type II errors when\na) the population variance is σ² = '+(sg*sg)+';\nb) the population variance is unknown and the sample variance is s² = '+(sg*sg)+'.',
+    pills:['n = '+n,'H₀: μ = '+m0,'Hₐ: μ = '+ma,'σ or s = '+sg],
+    steps:[
+      S('a) Cutoffs when σ is known','SE = σ/√n. A two-sided 5% z test rejects when X̄ is more than 1.96 SE from '+m0+'.','SE = '+sg+'/√'+n+' = '+fx(se,3)+'\nReject H₀ if X̄ < '+fx(loz,3)+' or X̄ > '+fx(hiz,3)),
+      S('a) Type I error','A Type I error is rejecting a TRUE H₀. The test is built so this happens with probability α.','P(Type I) = α = 0.05','Type I = 0.05','good'),
+      S('a) Type II error','A Type II error is NOT rejecting when Hₐ is true (μ = '+ma+'). X̄ ~ N('+ma+', '+fx(se,3)+'²), and we fail to reject when X̄ is between the cutoffs.','β = P('+fx(loz,2)+' < X̄ < '+fx(hiz,2)+' | μ = '+ma+')\n= Φ(('+fx(hiz,2)+' − '+ma+')/'+fx(se,3)+') − Φ(('+fx(loz,2)+' − '+ma+')/'+fx(se,3)+')\n= Φ('+fx((hiz-ma)/se,2)+') − Φ('+fx((loz-ma)/se,2)+') = '+fx(bz,4),'Type II ≈ '+fx(bz,4),'good','Power = 1 − β = '+fx(1-bz,4)+'.'),
+      S('b) Cutoffs when σ is estimated','Replace z by the t value with n − 1 = '+df+' degrees of freedom. Type I is still α.','t(0.025, '+df+') = '+fx(tc,4)+'\nReject H₀ if X̄ < '+fx(lot,3)+' or X̄ > '+fx(hit,3)+'\nType I = 0.05','Type I = 0.05','good'),
+      S('b) Type II error','Textbook approach: treat s as if it were σ, so the same N('+ma+', '+fx(se,3)+'²) curve is used with the wider t cutoffs.','β ≈ Φ(('+fx(hit,2)+' − '+ma+')/'+fx(se,3)+') − Φ(('+fx(lot,2)+' − '+ma+')/'+fx(se,3)+')\n= Φ('+fx((hit-ma)/se,2)+') − Φ('+fx((lot-ma)/se,2)+') = '+fx(bt,4),'Type II ≈ '+fx(bt,4),'good','The exact value uses a non-central t distribution and is a little larger: '+fx(bx,4)+'. Wider cutoffs make β bigger than in (a), because the t test is a bit more cautious.')
+    ],
+    draw:function(ctx,W,H,s,C){
+      var part=s>=4?'b':'a',lo=part==='a'?loz:lot,hi=part==='a'?hiz:hit,bet=part==='a'?bz:bt,x0=m0-4.2*se,x1=ma+4.2*se;
+      var P=plot(W,H,{x0:x0,x1:x1,y1:normPDF(0,0,se)*1.2,t:34,b:34}),h0=function(x){return normPDF(x,m0,se);},ha=function(x){return normPDF(x,ma,se);};
+      axisX(ctx,P,C,niceTicks(x0,x1,8),function(v){return nz(rd(v,2));});
+      if(s===2||s===4||s===5){shade(ctx,P,h0,x0,lo,C.a('bad',0.45));shade(ctx,P,h0,hi,x1,C.a('bad',0.45));}
+      if(s===3||s===5){shade(ctx,P,ha,lo,hi,C.a('warn',0.5));}
+      curve(ctx,P,h0,x0,x1,C.accent,2.4);curve(ctx,P,ha,x0,x1,C.sky,2.4,[6,3]);
+      T(ctx,'H₀: μ = '+m0+' (solid)',P.l+2,18,C.accent,11.5,'left',700);T(ctx,'Hₐ: μ = '+ma+' (dashed)',W-P.r-2,18,C.sky,11.5,'right',700);
+      vline(ctx,P,lo,C.bad,fx(lo,2),{top:P.t+22,align:'right'});vline(ctx,P,hi,C.bad,fx(hi,2),{top:P.t+22,align:'left'});
+      if(s===2||s===4)T(ctx,'Type I = 0.05 (both red tails)',W/2,H-6,C.bad,12,'center',700);
+      if(s===3||s===5)T(ctx,'Type II = '+fx(bet,4)+' (orange, under Hₐ)',W/2,H-6,C.warn,12,'center',700);
+    }
+  };
+}
+
+var A3_TYPES=[
+  {id:'a1',label:'Q1 · Minimum of uniforms',gen:a3Q1},
+  {id:'a2',label:'Q2 · MLE of σ²',gen:a3Q2},
+  {id:'a3',label:'Q3 · Next value vs average',gen:a3Q3},
+  {id:'a4',label:'Q4 · Xylosians, CLT',gen:a3Q4},
+  {id:'a5',label:'Q5 · Markov, Chebyshev',gen:a3Q5},
+  {id:'a6',label:'Q6 · ER arrivals, Poisson',gen:a3Q6},
+  {id:'a7',label:'Q7 · Sum of uniforms',gen:a3Q7},
+  {id:'a8',label:'Q8 · Warranty payout',gen:a3Q8},
+  {id:'a9',label:'Q9 · Battery t test',gen:a3Q9},
+  {id:'a10',label:'Q10 · Steroids ANOVA',gen:a3Q10},
+  {id:'a11',label:'Q11 · Iterated E and Var',gen:a3Q11},
+  {id:'a12',label:'Q12 · Type I and II',gen:a3Q12}
+];
 var EXAM_TYPES=[
   {id:'q1',label:'Q1 · True / False',gen:exQ1},
   {id:'q2',label:'Q2 · Chebyshev',gen:exQ2},
@@ -3924,6 +4353,7 @@ var MODULES=[
   ,{id:'pca',label:'PCA',week:'Wk 13',blurb:'Variance explained and scree plots, principal components of a covariance matrix, projections, and the link to SVD.',types:[
     {id:'scree',label:'Scree plot',gen:genScree},{id:'pc2',label:'PCs of a 2×2 matrix',gen:genPc2},{id:'proj',label:'Project a point',gen:genProj},{id:'svd',label:'PCA & SVD',gen:genSvd}]}
   ,{id:'quiz',label:'Quiz',week:'MC · T/F',blurb:'Concept check: multiple choice and true/false questions from the lectures, problem sets and tutorials. Pick an answer to see why.',types:[],quiz:true}
+  ,{id:'a3',label:'Assignment 3',week:'A3',blurb:'The 12 questions of Assignment 3 (it replaced quiz 3, and some of these may be adapted for the final). Each has a worked solution with a picture per step. Choose the assignment\u2019s own numbers or fresh random numbers. Wording is condensed, so check the PDF for the exact text.',types:A3_TYPES,exam:true,a3:true}
   ,{id:'exam',label:'Practice Exam',week:'Exam',blurb:'The 12 questions of the practice final, each with a worked solution and a picture per step. Choose the exam\u2019s own numbers or fresh random numbers. Wording is condensed, so check the PDF for the exact text.',types:EXAM_TYPES,exam:true}
 ];
 
@@ -3957,7 +4387,7 @@ var VARIANTS={
 MODULES.forEach(function(m){m.types.forEach(function(t){var v=VARIANTS[m.id+'/'+t.id];if(v)t.variants=v.map(function(x,i){return {id:'v'+i,label:x[0],re:x[1]};});});});
 (function(){
   var T={};MODULES.forEach(function(m){m.types.forEach(function(t){T[t.id]=t;});});
-  var quiz=MODULES.filter(function(m){return m.quiz;})[0],exam=MODULES.filter(function(m){return m.exam;})[0];
+  var quiz=MODULES.filter(function(m){return m.quiz;})[0],exam=MODULES.filter(function(m){return m.exam&&!m.a3;})[0],a3m=MODULES.filter(function(m){return m.a3;})[0];
   var W=[
    ['w1','1','Descriptive Statistics','Frequency tables with pie and bar graphs, histograms, ogives, shape, mean, median and mode, quartiles and boxplots, standard deviation, scatter plots with correlation, stem-and-leaf plots and linear transformations.',['freq','hist','ogive','shape','center','quart','sdev','corr','stem','transform']],
    ['w2','2','Elements of Probability','Sample spaces and events, Venn diagrams and set operations, the axioms, conditional probability, the law of total probability with trees, Bayes’ rule and independence.',['space','venn','axiom','cond','total','bayes2','bayes3','indep']],
@@ -3975,6 +4405,7 @@ MODULES.forEach(function(m){m.types.forEach(function(t){var v=VARIANTS[m.id+'/'+
   ];
   MODULES.length=0;
   W.forEach(function(w){MODULES.push({id:w[0],num:w[1],label:w[2],week:'Wk '+w[1],title:'Week '+w[1]+' · '+w[2],blurb:w[3],types:w[4].map(function(id){return T[id];}).filter(Boolean)});});
+  if(a3m){a3m.num='A3';a3m.title='Assignment 3 · replaces quiz 3';MODULES.push(a3m);}
   if(exam){exam.num='★';exam.title='Practice Exam · STAT 271 final';MODULES.push(exam);}
   if(quiz){quiz.num='✓';quiz.title='Quiz · Concept check';MODULES.push(quiz);}
 })();
@@ -4007,7 +4438,7 @@ var FV_BY={jpdf:FV_RIGHT,joint:FV_RIGHT,varsum:{X:'apples',Y:'oranges'},iter:{X:
   normd:{X:'amount',x:'amount',c:'scale'},normc:{X:'amount',x:'amount',c:'scale'},cdfd:{X:'amount',x:'amount'},pdfcdf:{X:'amount',x:'amount'},ev:{X:'amount',x:'amount'},
   disc:{},chisq:{X:'amount',Y:'other amount'}};
 function fvMap(tid){return FV_BY[tid]||{X:'amount'};}
-EXAM_TYPES.forEach(function(t){FV_BY[t.id]={};});
+EXAM_TYPES.forEach(function(t){FV_BY[t.id]={};});A3_TYPES.forEach(function(t){FV_BY[t.id]={};});
 function friendlyVars(s,tid){
   if(!state.easy||!s)return s;
   var m=fvMap(tid),out=String(s);
@@ -4241,7 +4672,7 @@ function renderQuiz(){
 /* ================= QUIZ END ================= */
 function mod(){return MODULES.filter(function(m){return m.id===state.id;})[0];}
 function renderRail(){
-  var heads={w1:'Foundations · Wk 1–2',w3:'Distributions · Wk 3–8',w9:'Inference · Wk 9–10',w11:'Models · Wk 11–13',exam:'Check yourself'};
+  var heads={w1:'Foundations · Wk 1–2',w3:'Distributions · Wk 3–8',w9:'Inference · Wk 9–10',w11:'Models · Wk 11–13',a3:'Check yourself'};
   rail.innerHTML='<div class="rail-brand">STAT 271<br>Study Lab<small>pick a week</small></div>'+MODULES.map(function(m){
     var h=heads[m.id]?'<div class="rail-h">'+heads[m.id]+'</div>':'',sub=m.quiz?QUIZ.length+' questions':m.exam?'12 questions · exam or new':m.types.length+' problem types';
     return h+'<button class="tab'+(m.id===state.id?' active':'')+'" data-id="'+m.id+'" role="tab" aria-selected="'+(m.id===state.id)+'"><span class="tab-wk">'+H(m.num||m.week)+'</span><span class="tab-txt"><span class="tab-name">'+H(m.label)+'</span><span class="tab-sub">'+sub+'</span></span></button>';
@@ -4252,9 +4683,9 @@ function renderRail(){
 stage.addEventListener('click',function(e){var p=e.target.closest('.mod-head p');if(p)p.classList.toggle('open');var n=e.target.closest('.fnote');if(n)n.classList.toggle('open');var en=e.target.closest('.easy-note');if(en)en.classList.toggle('min');});
 function renderStage(){
   var m=mod();
-  if(m.exam&&state.type==='mixed')state.type='q1';
+  if(m.exam&&(state.type==='mixed'||!m.types.some(function(t){return t.id===state.type;})))state.type=m.types[0].id;
   if(m.quiz){renderQuiz();return;}
-  stage.innerHTML=pickHTML()+'<div class="mod-head"><h2>'+H(m.title||m.label)+'</h2><p>'+H(m.blurb)+'</p></div>'+(m.exam?'<div class="exam-bar"><div class="seg2" id="exMode" role="group" aria-label="Which numbers"><button type="button" data-ex="fixed">Exam numbers</button><button type="button" data-ex="new">New numbers</button></div></div>':'')+
+  stage.innerHTML=pickHTML()+'<div class="mod-head"><h2>'+H(m.title||m.label)+'</h2><p>'+H(m.blurb)+'</p></div>'+(m.exam?'<div class="exam-bar"><div class="seg2" id="exMode" role="group" aria-label="Which numbers"><button type="button" data-ex="fixed">'+(m.a3?'Assignment numbers':'Exam numbers')+'</button><button type="button" data-ex="new">New numbers</button></div></div>':'')+
     '<div class="chips" id="chips"></div><div class="chips vchips" id="vchips" hidden></div>'+
     '<div class="workspace"><div class="left">'+
       '<section class="card q-card"><div class="q-meta" id="qMeta"></div><p class="q-text" id="qText"></p><div class="pills" id="qPills"></div><div class="tip-row"><button type="button" class="btn ghost tipbtn" id="bNums" aria-pressed="false" aria-label="Pull out the numbers"><span class="lg">Pull out the numbers</span><span class="sm">Numbers</span></button><button type="button" class="btn ghost tipbtn" id="bTip" aria-expanded="false">Tips</button><button type="button" class="btn ghost tipbtn" id="easyBtn" aria-pressed="false">Simpler words: off</button></div><div class="tip-box" id="tipBox" hidden></div></section><div class="easy-note" id="easyNote" hidden></div>'+
@@ -4288,7 +4719,7 @@ function newQuestion(){
   while(tries<cap&&!(q&&ok)){try{q=t.gen();ok=!vr||vr.re.test(q.text);}catch(e){console.error(e);q=null;}tries++;}
   if(!q){el.text.textContent='Could not build this question. Try New question.';el.steps.innerHTML='';return;}
   q.typeLabel=t.label;state.q=q;state.s=0;state.tip=false;el.text.setAttribute('data-vm',ok?'1':'0');
-  state.metaLabel=m.label+' · '+t.label+(m.exam?(EXAM.fixed?' · exam numbers':' · new numbers'):'');q.mid=m.id;q.tid=t.id;
+  state.metaLabel=m.label+' · '+t.label+(m.exam?(EXAM.fixed?(m.a3?' · assignment numbers':' · exam numbers'):' · new numbers'):'');q.mid=m.id;q.tid=t.id;
   showQ();
   applyStep(false);
 }
@@ -4376,10 +4807,10 @@ function openSheet(html){sheet.innerHTML='<div class="sheet-card">'+html+'</div>
 function buildPick(){
   var tabs=[].map.call(rail.querySelectorAll('.tab'),function(t){
     var id=t.getAttribute('data-id'),on=t.classList.contains('active');
-    var num=id==='quiz'?'Quiz':id==='exam'?'Exam':t.querySelector('.tab-wk').textContent,name=id==='quiz'?'Concept check':id==='exam'?'Practice final':t.querySelector('.tab-name').textContent;
+    var num=id==='quiz'?'Quiz':id==='exam'?'Exam':id==='a3'?'A3':t.querySelector('.tab-wk').textContent,name=id==='quiz'?'Concept check':id==='exam'?'Practice final':id==='a3'?'Replaces quiz 3':t.querySelector('.tab-name').textContent;
     return '<button type="button" class="wk'+(on?' on':'')+'" data-tab="'+id+'"><b>'+num+'</b><span>'+name+'</span></button>';
   }).join('');
-  var groups=[['Problem type','#chips'],['Variant','#vchips'],['Quiz week','#qzWeeks'],['Question type','#qzKinds'],['Source','#qzSrc']],gh='';
+  var groups=[['Problem type','#chips'],['Variant','#vchips'],['Source','#qzSrc'],['Quiz week','#qzWeeks'],['Question type','#qzKinds']],gh='';
   groups.forEach(function(g,gi){
     var c=document.querySelector(g[1]);if(!c||c.hidden||!c.children.length)return;
     gh+='<div class="sheet-h">'+g[0]+'</div><div class="sh-chips">'+[].map.call(c.children,function(ch,i){return '<button type="button" class="chip'+(ch.classList.contains('active')?' active':'')+'" data-g="'+gi+'" data-i="'+i+'">'+ch.textContent+'</button>';}).join('')+'</div>';
@@ -4395,7 +4826,7 @@ sheet.addEventListener('click',function(e){
   var w=e.target.closest('.wk');
   if(w){var t=rail.querySelector('.tab[data-id="'+w.getAttribute('data-tab')+'"]');if(t)t.click();window.scrollTo(0,0);buildPick();return;}
   var c=e.target.closest('.sh-chips .chip');
-  if(c){var g=['#chips','#vchips','#qzWeeks','#qzKinds','#qzSrc'][+c.getAttribute('data-g')],real=document.querySelector(g);if(real&&real.children[+c.getAttribute('data-i')])real.children[+c.getAttribute('data-i')].click();closeSheet();return;}
+  if(c){var g=['#chips','#vchips','#qzSrc','#qzWeeks','#qzKinds'][+c.getAttribute('data-g')],real=document.querySelector(g);if(real&&real.children[+c.getAttribute('data-i')])real.children[+c.getAttribute('data-i')].click();closeSheet();return;}
   var m=e.target.closest('.more-i');
   if(m){var b=document.getElementById(m.getAttribute('data-id'));closeSheet();if(b)b.click();}
 });
